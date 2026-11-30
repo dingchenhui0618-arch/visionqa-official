@@ -1,0 +1,10 @@
+{
+  "name": "VisionQA",
+  "short_name": "VisionQA",
+  "description": "内容团队的判断层。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080a",
+  "theme_color": "#07080a",
+  "icons": [{ "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

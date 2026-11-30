@@ -1,0 +1,68 @@
+{
+  "live-desktop": {
+    "info": {
+      "title": "VisionQA — 内容团队的判断层",
+      "overflow": 0,
+      "unrevealed": 0,
+      "imgs": [
+        {
+          "src": "/assets/img/review-hero.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/app-workbench.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/review-before.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/review-after.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/delivery-sheet.webp",
+          "ok": true
+        }
+      ],
+      "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "h1": "让内容在交付前，\n先被看见。"
+    },
+    "errors": [],
+    "failed": []
+  },
+  "live-mobile": {
+    "info": {
+      "title": "VisionQA — 内容团队的判断层",
+      "overflow": 0,
+      "unrevealed": 0,
+      "imgs": [
+        {
+          "src": "/assets/img/review-hero.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/app-workbench.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/review-before.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/review-after.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/delivery-sheet.webp",
+          "ok": true
+        }
+      ],
+      "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "h1": "让内容在交付前，\n先被看见。"
+    },
+    "errors": [],
+    "failed": []
+  }
+}

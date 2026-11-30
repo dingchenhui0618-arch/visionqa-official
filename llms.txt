@@ -1,0 +1,17 @@
+# VisionQA
+
+> 内容团队的判断层。找爆款、拆结构、复刻画面、视觉评审、交付存档，收进同一条可复查的生产线。
+
+## 事实
+
+- 产品：VisionQA Workbench（版本 0.9.315）
+- 结论只有三种：通过 / 需人工确认 / 不通过。
+- 每条视觉判断带像素锚点；定位不到证据的写「无法判断」。
+- 默认 Mock；真实多模态 Provider 需在本地显式配置。
+- 交付包带 SHA-256、逐条 CRC32 与离线校验页。
+
+## 链接
+
+- 官网：https://visionqa.dionysusding.cn/
+- 源码：https://github.com/dingchenhui0618-arch/VisionQA
+- 文档：https://github.com/dingchenhui0618-arch/VisionQA/tree/main/docs

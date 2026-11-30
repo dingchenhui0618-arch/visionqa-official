@@ -1,0 +1,153 @@
+{
+  "info": {
+    "h1": 1,
+    "h2": 7,
+    "anchors": [
+      {
+        "href": "#main",
+        "ok": true
+      },
+      {
+        "href": "#top",
+        "ok": true
+      },
+      {
+        "href": "#workbench",
+        "ok": true
+      },
+      {
+        "href": "#loop",
+        "ok": true
+      },
+      {
+        "href": "#review",
+        "ok": true
+      },
+      {
+        "href": "#delivery",
+        "ok": true
+      },
+      {
+        "href": "#agent",
+        "ok": true
+      },
+      {
+        "href": "#access",
+        "ok": true
+      },
+      {
+        "href": "#workbench",
+        "ok": true
+      },
+      {
+        "href": "#loop",
+        "ok": true
+      },
+      {
+        "href": "#review",
+        "ok": true
+      },
+      {
+        "href": "#delivery",
+        "ok": true
+      },
+      {
+        "href": "#agent",
+        "ok": true
+      },
+      {
+        "href": "#boundaries",
+        "ok": true
+      },
+      {
+        "href": "#access",
+        "ok": true
+      },
+      {
+        "href": "#access",
+        "ok": true
+      },
+      {
+        "href": "#loop",
+        "ok": true
+      },
+      {
+        "href": "#loop",
+        "ok": true
+      },
+      {
+        "href": "#workbench",
+        "ok": true
+      },
+      {
+        "href": "#loop",
+        "ok": true
+      },
+      {
+        "href": "#review",
+        "ok": true
+      }
+    ],
+    "imgs": [
+      {
+        "src": "/assets/img/review-hero.webp",
+        "ok": true,
+        "w": 760,
+        "h": 1500,
+        "alt": "合成测试素材：灰色针织开衫模特图"
+      },
+      {
+        "src": "/assets/img/app-workbench.webp",
+        "ok": true,
+        "w": 1220,
+        "h": 900,
+        "alt": "VisionQA 工作台：作品、运行记录与模板库的真实界面"
+      },
+      {
+        "src": "/assets/img/review-before.webp",
+        "ok": true,
+        "w": 760,
+        "h": 1166,
+        "alt": "修正前：右胸有额外花朵刺绣"
+      },
+      {
+        "src": "/assets/img/review-after.webp",
+        "ok": true,
+        "w": 760,
+        "h": 1166,
+        "alt": "修正后：多余刺绣已移除"
+      },
+      {
+        "src": "/assets/img/delivery-sheet.webp",
+        "ok": true,
+        "w": 721,
+        "h": 1200,
+        "alt": "VisionQA 导出的两版对照 A4 纸：评审与交付、画布、脚本三段对照"
+      }
+    ],
+    "title": "VisionQA — 内容团队的判断层",
+    "desc": "VisionQA 把找爆款、拆结构、复刻、视觉评审与交付存档收进同一条可复查的生产线。每条判断带证据，每份交付可核对。",
+    "overflow": 0,
+    "height": 8704,
+    "navHeight": 65
+  },
+  "errors": [],
+  "failed": [],
+  "stage_raw": "0",
+  "compare_pos": "20%",
+  "mobile_menu": {
+    "expanded": "true",
+    "hidden": false,
+    "open": "true"
+  },
+  "mobile_menu_after_esc": true,
+  "reduced": "1",
+  "widths": {
+    "320": 0,
+    "390": 0,
+    "768": 0,
+    "1024": 0,
+    "1440": 0,
+    "1920": 0
+  }
+}
