@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 TS=20261130123851
 BASE=/www/wwwroot/visionqa.dionysusding.cn/official
@@ -16,4 +16,5 @@ echo "== files =="
 ls -la "$BASE/current" | head -20
 echo "== local =="
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" -H "Host: visionqa.dionysusding.cn" -k https://127.0.0.1/
-curl -s -o /dev/null -w "%{http_code} %{content_type}\n" -H "Host: visionqa.dionysusding.cn" -k https://127.0.0.1/assets/img/review-hero.webp
+curl -s -o /dev/null -w "%{http_code} %{content_type}\n" -H "Host: visionqa.dionysusding.cn" -k https://127.0.0.1/assets/img/app-workbench.webp
+

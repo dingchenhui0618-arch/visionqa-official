@@ -13,20 +13,18 @@ html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; backgrou
 .grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(circle at 68% 40%, #000, transparent 72%); }
 .brand { position: relative; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 620; letter-spacing: -.03em; }
 .brand svg { width: 26px; height: 26px; }
-.copy { position: relative; max-width: 660px; }
+.copy { position: relative; max-width: 640px; }
 .kicker { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .1em; color: #777c86; text-transform: uppercase; }
-h1 { margin: 18px 0 0; font-size: 82px; line-height: .98; letter-spacing: -.07em; font-weight: 520; }
+h1 { margin: 18px 0 0; font-size: 72px; line-height: .98; letter-spacing: -.07em; font-weight: 520; }
 h1 span { color: #cfcec5; }
 p { margin: 22px 0 0; max-width: 520px; color: #989ca4; font-size: 18px; line-height: 1.65; }
 .foot { position: relative; display: flex; align-items: center; justify-content: space-between; font-family: "Geist Mono", monospace; font-size: 10px; letter-spacing: .04em; color: #5f646d; }
-.panel { position: absolute; right: 64px; top: 118px; width: 360px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; overflow: hidden; background: #0a0b0e; box-shadow: 0 40px 100px rgba(0,0,0,.48); }
-.panel img { width: 100%; height: 410px; object-fit: cover; object-position: 50% 18%; display: block; filter: saturate(.85) contrast(1.02); }
+.panel { position: absolute; right: 64px; top: 132px; width: 424px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; overflow: hidden; background: #0a0b0e; box-shadow: 0 40px 100px rgba(0,0,0,.48); }
+.panel img { width: 100%; height: auto; display: block; }
 .panel .bar { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.1); font-family: "Geist Mono", monospace; font-size: 9px; color: #777c86; }
 .dots { display: flex; gap: 4px; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; background: #2c3037; }
-.verdict { position: absolute; right: 14px; top: 56px; padding: 5px 8px; border: 1px solid rgba(243,201,105,.3); border-radius: 4px; background: rgba(10,11,14,.84); color: #f3c969; font-family: "Geist Mono", monospace; font-size: 9px; letter-spacing: .04em; }
-.bbox { position: absolute; left: 55%; top: 26%; width: 15%; height: 11%; border: 1px solid #ff8080; background: rgba(255,128,128,.07); }
-.bbox b { position: absolute; left: -1px; top: -17px; padding: 1px 4px; background: #ff8080; color: #130809; font-family: "Geist Mono", monospace; font-size: 8px; font-weight: 400; }
+.verdict { position: absolute; right: 14px; top: 54px; padding: 5px 8px; border: 1px solid rgba(127,224,168,.3); border-radius: 4px; background: rgba(10,11,14,.84); color: #7fe0a8; font-family: "Geist Mono", monospace; font-size: 9px; letter-spacing: .04em; }
 </style>
 </head>
 <body>
@@ -43,10 +41,9 @@ p { margin: 22px 0 0; max-width: 520px; color: #989ca4; font-size: 18px; line-he
   </div>
   <div class="foot"><span>内容团队的判断层</span><span>v0.9.315 · LOCAL FIRST</span></div>
   <div class="panel">
-    <div class="bar"><div class="dots"><i></i><i></i><i></i></div>review / SKU-KNIT-001</div>
-    <img src="/assets/img/review-hero.webp" alt="" />
-    <div class="bbox"><b>01</b></div>
-    <div class="verdict">需人工确认</div>
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div>app.visionqa / 画布</div>
+    <img src="/assets/img/og-workbench.webp" alt="" />
+    <div class="verdict">评审就绪</div>
   </div>
 </div>
 </body>

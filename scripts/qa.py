@@ -6,7 +6,6 @@ async def main():
     results = {}
     async with async_playwright() as p:
         b = await p.chromium.launch(headless=True)
-        # desktop functional checks
         ctx = await b.new_context(viewport={"width":1440,"height":1000}, device_scale_factor=1)
         page = await ctx.new_page()
         errors=[]; failed=[]
@@ -16,7 +15,7 @@ async def main():
         await page.goto("http://127.0.0.1:4178/", wait_until="networkidle")
         await page.wait_for_timeout(500)
         await page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
-        await page.wait_for_timeout(1200)
+        await page.wait_for_timeout(1000)
         info = await page.evaluate("""() => {
           const anchors = [...document.querySelectorAll('a[href^="#"]')].map(a=>({href:a.getAttribute('href'), ok: !!document.querySelector(a.getAttribute('href'))}));
           const imgs = [...document.images].map(i=>({src:i.getAttribute('src'), ok:i.complete&&i.naturalWidth>0, w:i.naturalWidth, h:i.naturalHeight, alt:i.getAttribute('alt')}));
@@ -28,21 +27,44 @@ async def main():
             title: document.title,
             desc: document.querySelector('meta[name=description]')?.content,
             overflow: document.documentElement.scrollWidth - innerWidth,
-            height: document.documentElement.scrollHeight,
-            navHeight: document.querySelector('.nav')?.getBoundingClientRect().height
+            height: document.documentElement.scrollHeight
           };
         }""")
         results["info"] = info
         results["errors"] = errors
         results["failed"] = failed
-        # stage toggle
-        await page.click('[data-stage-mode="raw"]')
-        await page.wait_for_timeout(300)
-        results["stage_raw"] = await page.evaluate("getComputedStyle(document.querySelector('.bbox--a')).opacity")
-        await page.click('[data-stage-mode="annotate"]')
-        # compare range
-        await page.evaluate("document.querySelector('[data-compare-range]').value=20; document.querySelector('[data-compare-range]').dispatchEvent(new Event('input',{bubbles:true}))")
-        results["compare_pos"] = await page.evaluate("getComputedStyle(document.querySelector('.compare__viewport')).getPropertyValue('--pos')")
+        # workbench: tabs
+        await page.click('[data-wb-tab="agent"]')
+        await page.wait_for_timeout(200)
+        results["wb_agent_visible"] = await page.is_visible('[data-wb-panel="agent"]')
+        await page.click('[data-wb-tab="review"]')
+        await page.wait_for_timeout(200)
+        results["wb_review_visible"] = await page.is_visible('[data-wb-panel="review"]')
+        results["wb_canvas_hidden"] = not await page.is_visible('[data-wb-panel="canvas"]')
+        await page.click('[data-wb-tab="canvas"]')
+        await page.wait_for_timeout(200)
+        # board select
+        await page.click('.wb__board--player', position={"x": 12, "y": 12})
+        results["wb_side_title"] = await page.inner_text('[data-wb-side-title]')
+        # zoom
+        await page.click('[data-wb-zoom="1"]')
+        await page.wait_for_timeout(700)
+        results["wb_zoom"] = await page.inner_text('[data-wb-zoom-label]')
+        # play
+        await page.click('[data-wb-play]')
+        await page.wait_for_timeout(200)
+        results["wb_playing"] = await page.evaluate("document.querySelector('[data-wb-player]').classList.contains('is-playing')")
+        await page.click('[data-wb-play]')
+        # run steps
+        before = await page.evaluate("document.querySelectorAll('[data-wb-steps] li[data-state=done]').length")
+        await page.click('[data-wb-run]')
+        await page.wait_for_timeout(1000)
+        after = await page.evaluate("document.querySelectorAll('[data-wb-steps] li[data-state=done]').length")
+        results["wb_steps"] = {"before": before, "after": after}
+        # review notes ↔ marker
+        await page.hover('.review-notes .note--block')
+        await page.wait_for_timeout(200)
+        results["marker_hot"] = await page.evaluate("document.querySelector('[data-marker=\"1\"]').classList.contains('is-hot')")
         # mobile menu
         await ctx.close()
         ctx = await b.new_context(viewport={"width":390,"height":844}, device_scale_factor=1)

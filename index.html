@@ -113,72 +113,128 @@
         </dl>
       </div>
 
-      <figure class="stage" aria-label="VisionQA 视觉评审窗口：合成测试毛衣，右胸多余刺绣被标出，结论为需人工确认" data-reveal>
-        <div class="stage__top">
-          <div class="stage__traffic" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="stage__title">
-            <span>review</span>
-            <b>SKU-KNIT-001</b>
+      <div class="wb" data-wb data-reveal aria-label="VisionQA 工作台交互示意：画布、分镜、智能体与评审">
+  <div class="wb__bar">
+    <div class="wb__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="wb__app">app.visionqa <span>/</span> 两版对照 · 雨停之后沿河走</p>
+    <div class="wb__tabs" role="tablist" aria-label="工作台视图">
+      <button type="button" role="tab" aria-selected="true" class="is-active" data-wb-tab="canvas">画布</button>
+      <button type="button" role="tab" aria-selected="false" data-wb-tab="agent">智能体</button>
+      <button type="button" role="tab" aria-selected="false" data-wb-tab="review">评审</button>
+    </div>
+    <div class="wb__zoom" role="group" aria-label="画布缩放">
+      <button type="button" aria-label="缩小画布" data-wb-zoom="-1">−</button>
+      <span data-wb-zoom-label>100%</span>
+      <button type="button" aria-label="放大画布" data-wb-zoom="1">+</button>
+    </div>
+  </div>
+
+  <div class="wb__body">
+    <div class="wb__rail" role="toolbar" aria-label="画布工具">
+      <button type="button" class="is-active" aria-label="选择工具" aria-pressed="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5l8.6 6.4-3.9.5 2 4-1.7.8-2-4L3.4 13z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" aria-label="画框工具">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2v12M11 2v12M2 5h12M2 11h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <button type="button" aria-label="画笔工具">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l1-3 6.5-6.5 2 2L6 12z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" aria-label="文字工具">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10M8 3v10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+      <button type="button" aria-label="智能体工具">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 3.5L13 7l-3.5 1.5L8 12l-1.5-3.5L3 7l3.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="wb__stage">
+      <div class="wb__panel is-active" data-wb-panel="canvas">
+        <div class="wb__canvas">
+          <div class="wb__boards" data-wb-boards>
+            <figure class="wb__board wb__board--strip is-selected" data-wb-board data-title="分镜 · 01–03" data-meta="3 镜 · 9:16 · 由脚本第 2 节生成">
+              <figcaption><b>分镜 · 01–03</b><span>3 × 9:16</span></figcaption>
+              <div class="wb__strip">
+                <div class="wb__mini">
+                  <div class="wb__shot wb__shot--a" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span>01</span>
+                </div>
+                <div class="wb__mini">
+                  <div class="wb__shot wb__shot--b" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span>02</span>
+                </div>
+                <div class="wb__mini">
+                  <div class="wb__shot wb__shot--c" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span>03</span>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="wb__board wb__board--player" data-wb-board data-title="主片 · 第 2 版" data-meta="1198 × 2130 · 24fps · 12.4s">
+              <figcaption><b>主片 · v2</b><span>9:16</span></figcaption>
+              <div class="wb__player" data-wb-player>
+                <div class="wb__shot wb__shot--hero" aria-hidden="true"><i></i><i></i><i></i></div>
+                <button class="wb__play" type="button" aria-label="播放主片" aria-pressed="false" data-wb-play>
+                  <svg class="wb__play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg>
+                  <svg class="wb__pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/></svg>
+                </button>
+                <p class="wb__shot-title">雨停之后</p>
+                <p class="wb__shot-sub">沿河 · 第 2 版</p>
+                <div class="wb__player-bar"><i></i><span>00:04 / 00:12</span></div>
+              </div>
+            </figure>
+
+            <div class="wb__cursor" aria-hidden="true"><span>智能体</span></div>
           </div>
-          <div class="stage__toggle" role="group" aria-label="显示模式">
-            <button type="button" class="is-active" data-stage-mode="annotate">标注</button>
-            <button type="button" data-stage-mode="raw">原图</button>
+          <div class="wb__timeline" aria-hidden="true">
+            <span class="wb__timeline-label">时间线</span>
+            <div class="wb__clips"><i></i><i></i><i></i></div>
+            <span class="wb__timeline-time">00:12</span>
+            <span class="wb__playhead"></span>
           </div>
         </div>
+      </div>
 
-        <div class="stage__canvas" data-stage-canvas>
-          <img src="/assets/img/review-hero.webp" width="1000" height="1500" alt="合成测试素材：灰色针织开衫模特图" />
-          <div class="stage__grid" aria-hidden="true"></div>
-          <div class="stage__scan" aria-hidden="true"></div>
+      <div class="wb__panel" data-wb-panel="agent" hidden>
+        <ul class="wb__thread">
+          <li><span class="wb__who">你</span>按「雨停之后」重排第二版，保留沿河 3 个镜头。</li>
+          <li><span class="wb__who wb__who--agent">智能体</span>解析脚本 2 节，生成 3 个 9:16 分镜；关键帧抽取中。</li>
+          <li class="wb__tool"><code>frames.extract</code><span>3 镜 · 62%</span></li>
+          <li class="wb__tool"><code>review.contract</code><span>待运行</span></li>
+        </ul>
+        <p class="wb__panel-note">每个节点都有输入、输出和耗时；没有数据的节点写「还没有」。</p>
+      </div>
 
-          <div class="bbox bbox--a" data-annotate>
-            <span class="bbox__no">01</span>
-            <span class="bbox__label">右胸 · 多余刺绣</span>
-          </div>
-          <div class="bbox bbox--b" data-annotate>
-            <span class="bbox__no">02</span>
-            <span class="bbox__label">下摆 · 起翘</span>
-          </div>
+      <div class="wb__panel" data-wb-panel="review" hidden>
+        <ul class="wb__verdicts">
+          <li class="wb__verdict wb__verdict--block"><span>01</span><div><b>第 2 镜 · 沿河步道</b><small>右侧出现模板没有的灯柱 · bbox 0.61 / 0.38 / 0.08 / 0.30</small></div><em>阻断</em></li>
+          <li class="wb__verdict wb__verdict--warn"><span>02</span><div><b>第 3 镜 · 过桥</b><small>字幕距画面底部 12px，低于模板 24px · 需人工判断</small></div><em>需确认</em></li>
+          <li class="wb__verdict wb__verdict--muted"><span>—</span><div><b>第 1 镜 · 开场水纹</b><small>分辨率不足以判断水纹是否一致 · 不生成结论</small></div><em>无法判断</em></li>
+        </ul>
+      </div>
+    </div>
 
-          <div class="stage__panel">
-            <div class="stage__panel-head">
-              <span>VERDICT</span>
-              <span class="verdict verdict--warn">需人工确认</span>
-            </div>
-            <div class="stage__issues">
-              <div class="issue">
-                <span class="issue__no">01</span>
-                <div><b>右胸多余刺绣</b><small>阻断 · 置信 0.93 · bbox 0.52 / 0.24 / 0.12 / 0.10</small></div>
-              </div>
-              <div class="issue">
-                <span class="issue__no">02</span>
-                <div><b>下摆起翘</b><small>需确认 · 置信 0.81 · bbox 0.46 / 0.72 / 0.16 / 0.12</small></div>
-              </div>
-              <div class="issue issue--muted">
-                <span class="issue__no">—</span>
-                <div><b>袖口材质</b><small>无法判断 · 证据不足，不生成结论</small></div>
-              </div>
-            </div>
-            <div class="stage__panel-foot">
-              <span>repair · 1 条</span>
-              <span>人工批准后执行</span>
-            </div>
-          </div>
-        </div>
+    <aside class="wb__side" aria-label="智能体与运行步骤">
+      <div class="wb__side-head"><b>智能体</b><span>本地 / Mock</span></div>
+      <p class="wb__side-title" data-wb-side-title>分镜 · 01–03</p>
+      <p class="wb__side-meta" data-wb-side-meta>3 镜 · 9:16 · 由脚本第 2 节生成</p>
+      <ol class="wb__steps" data-wb-steps>
+        <li data-state="done"><span>01</span>解析脚本<b>完成</b></li>
+        <li data-state="done"><span>02</span>生成分镜<b>完成</b></li>
+        <li data-state="running"><span>03</span>抽取关键帧<b>运行中</b></li>
+        <li data-state="todo"><span>04</span>视觉评审<b>待运行</b></li>
+      </ol>
+      <button class="wb__run" type="button" data-wb-run>继续运行<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="wb__run-note">写入运行记录 · 可逐节点对照</p>
+    </aside>
+  </div>
 
-        <div class="stage__bottom">
-          <div class="stage__rev">
-            <span class="stage__rev-label">REVISION</span>
-            <div class="stage__rev-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <span class="stage__rev-value">v03 <em>·</em> 2 处待确认</span>
-          </div>
-          <div class="stage__hash" title="示例值">SHA-256 9f2c…e41a</div>
-        </div>
-
-        <figcaption class="stage__caption">
-          合成测试素材 · 非客户案例 · 结论与坐标只用于说明 VisualReview 契约
-        </figcaption>
-      </figure>
+  <div class="wb__status">
+    <span data-wb-status>2 / 4 节点完成 · 抽取关键帧 62%</span>
+    <span class="wb__status-right"><i aria-hidden="true"></i>本地 / Mock · v03</span>
+  </div>
+</div>
+<p class="wb__hint">可交互示意 · 点画布节点、切视图、运行下一步</p>
     </div>
 
     <div class="hero__ruler" aria-hidden="true">
@@ -330,43 +386,51 @@
       </div>
 
       <div class="review-layout">
-        <div class="compare" data-compare data-reveal>
-          <div class="compare__viewport">
-            <img class="compare__img compare__img--before" src="/assets/img/review-before.webp" width="760" height="1166" alt="修正前：右胸有额外花朵刺绣" loading="eager" />
-            <div class="compare__clip" data-compare-clip>
-              <img class="compare__img" src="/assets/img/review-after.webp" width="760" height="1166" alt="修正后：多余刺绣已移除" loading="eager" />
-            </div>
-            <div class="compare__handle" aria-hidden="true"><span></span></div>
-            <div class="compare__bbox" aria-hidden="true"><b>01</b><span>右胸 · 多余刺绣</span></div>
-            <div class="compare__labels" aria-hidden="true">
-              <span class="compare__label compare__label--before">BEFORE · 右胸多余刺绣</span>
-              <span class="compare__label compare__label--after">AFTER · 已移除</span>
-            </div>
-          </div>
-          <label class="compare__control">
-            <span>拖动对比</span>
-            <input type="range" min="0" max="100" value="58" aria-label="拖动查看修正前后对比" data-compare-range />
-          </label>
-          <p class="compare__caption">合成测试素材 · 修正前后对比 · 不对应任何真实客户</p>
-        </div>
+        <figure class="rboard" data-reveal aria-label="画布评审示意：三个分镜框，两个带像素标记，一个无法判断">
+  <div class="rboard__bar">
+    <div class="wb__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span>app.visionqa / 画布 · 评审视图</span>
+    <span class="rboard__chip">review</span>
+  </div>
+  <div class="rboard__canvas">
+    <figure class="rboard__frame rboard__frame--a">
+      <div class="wb__shot wb__shot--a" aria-hidden="true"><i></i><i></i><i></i></div>
+      <figcaption>01 · 开场</figcaption>
+    </figure>
+    <figure class="rboard__frame rboard__frame--b" data-marker="1">
+      <div class="wb__shot wb__shot--b" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="rboard__lamp" aria-hidden="true"></span>
+      <figcaption>02 · 沿河</figcaption>
+      <div class="rboard__mark rboard__mark--block"><b>01</b><span>bbox 0.61 / 0.38 / 0.08 / 0.30</span></div>
+    </figure>
+    <figure class="rboard__frame rboard__frame--c" data-marker="2">
+      <div class="wb__shot wb__shot--c" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="rboard__sub" aria-hidden="true">过桥</span>
+      <figcaption>03 · 过桥</figcaption>
+      <div class="rboard__mark rboard__mark--warn"><b>02</b><span>字幕间距 12px / 模板 24px</span></div>
+    </figure>
+    <p class="rboard__hint">三个镜头都在画布上，结论回到坐标</p>
+  </div>
+  <figcaption class="rboard__caption">界面示意 · 坐标与结论来自 VisualReview 契约 · 不对应任何真实客户</figcaption>
+</figure>
 
         <div class="review-notes" data-reveal>
           <article class="note note--block">
             <header><span class="note__no">01</span><span class="note__sev">阻断</span></header>
-            <h3>右胸多余刺绣</h3>
-            <p>画面右侧胸前出现模板里没有的花朵刺绣。建议移除，并保留原片纹理。</p>
-            <footer><span>bbox 0.52 / 0.24 / 0.12 / 0.10</span><span>置信 0.93</span></footer>
+            <h3>第 2 镜 · 沿河步道</h3>
+            <p>画面右侧出现模板里没有的灯柱。建议移除，并把同一位置的树影补回去。</p>
+            <footer><span>bbox 0.61 / 0.38 / 0.08 / 0.30</span><span>置信 0.91</span></footer>
           </article>
           <article class="note note--warn">
             <header><span class="note__no">02</span><span class="note__sev">需确认</span></header>
-            <h3>下摆起翘</h3>
-            <p>下摆左侧边缘高于右侧约 8px，可能是站姿或布料回弹。需要人工判断是否可接受。</p>
-            <footer><span>bbox 0.46 / 0.72 / 0.16 / 0.12</span><span>置信 0.81</span></footer>
+            <h3>第 3 镜 · 过桥</h3>
+            <p>字幕底边距画面底部 12px，模板要求 24px。可能与安全区冲突，需要人工判断是否可接受。</p>
+            <footer><span>bbox 0.00 / 0.88 / 1.00 / 0.08</span><span>置信 0.79</span></footer>
           </article>
           <article class="note note--muted">
             <header><span class="note__no">—</span><span class="note__sev">无法判断</span></header>
-            <h3>袖口材质</h3>
-            <p>当前截图分辨率不足以判断针织纹理是否一致。不生成结论，等更高分辨率素材。</p>
+            <h3>第 1 镜 · 开场水纹</h3>
+            <p>画布里的这一帧只有缩略图分辨率，判断不了水纹是否连贯。不生成结论，等原片进来。</p>
             <footer><span>evidence missing</span><span>不猜</span></footer>
           </article>
           <div class="review-legend">

@@ -90,32 +90,11 @@
     ],
     "imgs": [
       {
-        "src": "/assets/img/review-hero.webp",
-        "ok": true,
-        "w": 760,
-        "h": 1500,
-        "alt": "合成测试素材：灰色针织开衫模特图"
-      },
-      {
         "src": "/assets/img/app-workbench.webp",
         "ok": true,
         "w": 1220,
         "h": 900,
         "alt": "VisionQA 工作台：作品、运行记录与模板库的真实界面"
-      },
-      {
-        "src": "/assets/img/review-before.webp",
-        "ok": true,
-        "w": 760,
-        "h": 1166,
-        "alt": "修正前：右胸有额外花朵刺绣"
-      },
-      {
-        "src": "/assets/img/review-after.webp",
-        "ok": true,
-        "w": 760,
-        "h": 1166,
-        "alt": "修正后：多余刺绣已移除"
       },
       {
         "src": "/assets/img/delivery-sheet.webp",
@@ -128,13 +107,21 @@
     "title": "VisionQA — 内容团队的判断层",
     "desc": "VisionQA 把找爆款、拆结构、复刻、视觉评审与交付存档收进同一条可复查的生产线。每条判断带证据，每份交付可核对。",
     "overflow": 0,
-    "height": 8704,
-    "navHeight": 65
+    "height": 8595
   },
   "errors": [],
   "failed": [],
-  "stage_raw": "0",
-  "compare_pos": "20%",
+  "wb_agent_visible": true,
+  "wb_review_visible": true,
+  "wb_canvas_hidden": true,
+  "wb_side_title": "主片 · 第 2 版",
+  "wb_zoom": "110%",
+  "wb_playing": true,
+  "wb_steps": {
+    "before": 2,
+    "after": 3
+  },
+  "marker_hot": true,
   "mobile_menu": {
     "expanded": "true",
     "hidden": false,

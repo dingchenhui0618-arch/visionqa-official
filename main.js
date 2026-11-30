@@ -91,51 +91,115 @@
     sections.forEach((s) => active.observe(s));
   }
 
-  /* stage annotation toggle */
-  const stage = doc.querySelector("[data-stage-canvas]");
-  const stageButtons = Array.from(doc.querySelectorAll("[data-stage-mode]"));
-  stageButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.stageMode;
-      stageButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-      const frame = btn.closest(".stage");
-      if (frame) frame.dataset.mode = mode;
-    });
-  });
+  /* workbench demo */
+  const wb = doc.querySelector("[data-wb]");
+  if (wb) {
+    const tabs = Array.from(wb.querySelectorAll("[data-wb-tab]"));
+    const panels = Array.from(wb.querySelectorAll("[data-wb-panel]"));
+    const status = wb.querySelector("[data-wb-status]");
+    const sideTitle = wb.querySelector("[data-wb-side-title]");
+    const sideMeta = wb.querySelector("[data-wb-side-meta]");
+    const boardsWrap = wb.querySelector("[data-wb-boards]");
+    const zoomLabel = wb.querySelector("[data-wb-zoom-label]");
+    const boards = Array.from(wb.querySelectorAll("[data-wb-board]"));
+    const steps = Array.from(wb.querySelectorAll("[data-wb-steps] li"));
+    const runBtn = wb.querySelector("[data-wb-run]");
+    let zoom = 100;
+    let running = false;
+    const setStatus = (text) => { if (status) status.textContent = text; };
 
-  /* compare slider */
-  const compare = doc.querySelector("[data-compare]");
-  const range = doc.querySelector("[data-compare-range]");
-  if (compare && range) {
-    const viewport = compare.querySelector(".compare__viewport");
-    const setPos = (v) => {
-      const n = Math.min(100, Math.max(0, Number(v)));
-      if (viewport) viewport.style.setProperty("--pos", n + "%");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", String(on));
+        });
+        panels.forEach((panel) => {
+          const on = panel.dataset.wbPanel === tab.dataset.wbTab;
+          panel.classList.toggle("is-active", on);
+          panel.hidden = !on;
+        });
+        setStatus("视图 · " + tab.textContent.trim());
+      });
+    });
+
+    boards.forEach((board) => {
+      board.addEventListener("click", () => {
+        boards.forEach((b) => b.classList.toggle("is-selected", b === board));
+        if (sideTitle) sideTitle.textContent = board.dataset.title || "";
+        if (sideMeta) sideMeta.textContent = board.dataset.meta || "";
+        setStatus("已选 · " + (board.dataset.title || ""));
+      });
+    });
+
+    wb.querySelectorAll("[data-wb-zoom]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        zoom = Math.min(140, Math.max(60, zoom + Number(btn.dataset.wbZoom) * 10));
+        if (zoomLabel) zoomLabel.textContent = zoom + "%";
+        if (boardsWrap) boardsWrap.style.transform = "scale(" + zoom / 100 + ")";
+        setStatus("缩放 · " + zoom + "%");
+      });
+    });
+
+    const play = wb.querySelector("[data-wb-play]");
+    if (play) {
+      play.addEventListener("click", () => {
+        const player = play.closest("[data-wb-player]");
+        if (!player) return;
+        const on = player.classList.toggle("is-playing");
+        play.setAttribute("aria-pressed", String(on));
+        play.setAttribute("aria-label", on ? "暂停主片" : "播放主片");
+        setStatus(on ? "播放 · 主片 9:16 · 00:12" : "已暂停 · 主片 9:16");
+      });
+    }
+
+    const refreshRun = () => {
+      if (!runBtn) return;
+      const done = steps.filter((s) => s.dataset.state === "done").length;
+      runBtn.disabled = running;
+      runBtn.firstChild.textContent = done >= steps.length ? "重新运行" : running ? "运行中…" : "继续运行";
     };
-    range.addEventListener("input", () => setPos(range.value));
-    setPos(range.value);
-    if (viewport) {
-      let dragging = false;
-      const move = (clientX) => {
-        const rect = viewport.getBoundingClientRect();
-        const v = ((clientX - rect.left) / rect.width) * 100;
-        range.value = String(Math.round(Math.min(100, Math.max(0, v))));
-        setPos(range.value);
-      };
-      viewport.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        viewport.setPointerCapture?.(e.pointerId);
-        move(e.clientX);
+    refreshRun();
+
+    if (runBtn) {
+      runBtn.addEventListener("click", () => {
+        if (running) return;
+        if (steps.every((s) => s.dataset.state === "done")) {
+          steps.forEach((s, i) => { s.dataset.state = i === 0 ? "running" : "todo"; });
+          setStatus("重新运行 · 1 / " + steps.length + " 节点");
+          return;
+        }
+        const current = steps.find((s) => s.dataset.state === "running") || steps.find((s) => s.dataset.state === "todo");
+        if (!current) return;
+        running = true;
+        refreshRun();
+        window.setTimeout(() => {
+          current.dataset.state = "done";
+          const next = steps.find((s) => s.dataset.state === "todo");
+          if (next) next.dataset.state = "running";
+          const done = steps.filter((s) => s.dataset.state === "done").length;
+          setStatus(done >= steps.length ? "评审就绪 · 需人工确认" : "运行中 · " + done + " / " + steps.length + " 节点完成");
+          running = false;
+          refreshRun();
+        }, 760);
       });
-      viewport.addEventListener("pointermove", (e) => {
-        if (dragging) move(e.clientX);
-      });
-      const stop = () => { dragging = false; };
-      viewport.addEventListener("pointerup", stop);
-      viewport.addEventListener("pointercancel", stop);
-      viewport.addEventListener("pointerleave", stop);
     }
   }
+
+  /* review notes ↔ canvas markers */
+  const reviewNotes = Array.from(doc.querySelectorAll(".review-notes .note"));
+  const canvasMarkers = Array.from(doc.querySelectorAll("[data-marker]"));
+  reviewNotes.forEach((note, i) => {
+    const marker = canvasMarkers[i];
+    if (!marker) return;
+    const set = (on) => marker.classList.toggle("is-hot", on);
+    note.setAttribute("tabindex", "0");
+    note.addEventListener("mouseenter", () => set(true));
+    note.addEventListener("mouseleave", () => set(false));
+    note.addEventListener("focusin", () => set(true));
+    note.addEventListener("focusout", () => set(false));
+  });
 
   /* copy buttons */
   doc.querySelectorAll("[data-copy]").forEach((btn) => {

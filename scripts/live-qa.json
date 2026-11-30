@@ -6,19 +6,7 @@
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/review-hero.webp",
-          "ok": true
-        },
-        {
           "src": "/assets/img/app-workbench.webp",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/review-before.webp",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/review-after.webp",
           "ok": true
         },
         {
@@ -39,19 +27,7 @@
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/review-hero.webp",
-          "ok": true
-        },
-        {
           "src": "/assets/img/app-workbench.webp",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/review-before.webp",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/review-after.webp",
           "ok": true
         },
         {
