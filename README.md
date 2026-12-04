@@ -31,6 +31,8 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 ![首页动效区](docs/playground.png)
 
+![手机首屏](docs/mobile-hero.png)
+
 ## 交互
 
 - **Hero 卡片墙**：以 Hero2 的版式为参照——居中标题、两列 + 三张单卡的错落网格；指针在区域内移动时，每张卡片按「与指针的距离」计算 rotateX / rotateY（±18°，弹簧式插值），离开归零。
@@ -83,7 +85,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
     & $py scripts/og.py        # og.png（1200×630）
     & $py scripts/live.py      # docs/live-desktop.png · live-mobile.png · scripts/live-qa.json
 
-截图脚本在强制揭示 `[data-reveal]` 之后等 1.2s 再截，等的是 275ms 阶梯延迟加过渡；不等就会把整块内容截成空白。
+截图脚本先强制揭示 `[data-reveal]`，再以 80% 视口高度滚一遍页面，触发动效区的 IntersectionObserver 与物理落卡，等 2.2s 后回顶部截整页；不滚一遍，动效区会截成空盒子，不揭示则整块内容发黑。
 
 ## 部署
 
@@ -112,6 +114,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 | 横向溢出 | 320 / 390 / 768 / 1024 / 1440 / 1920 六档均为 0 |
 | 控制台错误 / 失败请求 | 0 / 0；14 张图全部加载 |
 | Hero | 7 张卡片全部进场，指针倾斜 transform 生效，波浪 Canvas 1440×1218 |
+| 工作台联系表 | 指针移动后整块倾斜（computed transform 带 perspective），离开复位 |
 | 动效区 | 8 张卡片落位、可拖动、「重新落下」复位 |
 | 404 | 线上未知路径返回 404，静态页无脚本错误 |
 

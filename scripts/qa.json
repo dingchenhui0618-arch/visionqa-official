@@ -165,7 +165,10 @@
     "revealed": 7
   },
   "hero_tilt": true,
-  "sheet_transform": false,
+  "sheet_transform": {
+    "inline": true,
+    "computed": "matrix3d(0.999975, -7.76259e-05, -0.00709103, 3.07988e-06, 2.65868e-05, 0.999974, -0.00719751, 3.12612e-06, 0.00709141, 0.00719714, 0.999949, -0.000434312, 0, 1.17126, 0, 1)"
+  },
   "playground": {
     "cards": 8,
     "moved": 8

@@ -16,7 +16,17 @@ async def main():
             await page.evaluate("document.querySelectorAll('img').forEach(i=>{i.loading='eager'})")
             await page.wait_for_timeout(600)
             await page.evaluate("document.querySelectorAll('[data-reveal]').forEach(e=>e.classList.add('is-revealed'))")
-            await page.wait_for_timeout(1200)
+            # 滚一遍页面，触发 IntersectionObserver 与动效区物理落卡，再回到顶部截整页
+            await page.evaluate("""async () => {
+              const step = Math.round(innerHeight * 0.8);
+              for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+                window.scrollTo(0, y);
+                await new Promise(r => setTimeout(r, 120));
+              }
+            }""")
+            await page.wait_for_timeout(2200)
+            await page.evaluate("window.scrollTo(0, 0)")
+            await page.wait_for_timeout(400)
             await page.screenshot(path=rf"D:\Projects\visionqa-official\docs\{name}.png", full_page=True)
             info = await page.evaluate("""() => ({
               title: document.title,

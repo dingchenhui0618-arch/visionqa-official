@@ -50,11 +50,16 @@ async def main():
 
         sheet = await page.query_selector("[data-sheet]")
         await sheet.scroll_into_view_if_needed()
-        await page.wait_for_timeout(400)
+        await page.wait_for_timeout(600)
         box = await sheet.bounding_box()
-        await page.mouse.move(box["x"] + box["width"] * 0.7, box["y"] + box["height"] * 0.3)
-        await page.wait_for_timeout(250)
-        results["sheet_transform"] = await page.evaluate("document.querySelector('[data-sheet]').style.transform.length > 0")
+        await page.mouse.move(box["x"] + box["width"] * 0.2, box["y"] + box["height"] * 0.2)
+        await page.mouse.move(box["x"] + box["width"] * 0.8, box["y"] + box["height"] * 0.8, steps=8)
+        await page.wait_for_timeout(300)
+        results["sheet_transform"] = await page.evaluate("""() => {
+          const el = document.querySelector('[data-sheet]');
+          return { inline: el.style.transform.length > 0, computed: getComputedStyle(el).transform };
+        }""")
+        await page.mouse.move(10, 10)
 
         play = await page.query_selector("#playground")
         await play.scroll_into_view_if_needed()
