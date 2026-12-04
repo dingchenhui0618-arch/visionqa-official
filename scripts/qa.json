@@ -76,79 +76,79 @@
       {
         "src": "/assets/img/reel/radar.svg",
         "ok": true,
-        "alt": "爆款雷达"
+        "alt": "违禁词扫描"
       },
       {
         "src": "/assets/img/reel/templates.svg",
         "ok": true,
-        "alt": "模板库"
+        "alt": "规则库"
       },
       {
         "src": "/assets/img/reel/replicate.svg",
         "ok": true,
-        "alt": "一键复刻"
+        "alt": "条款比对"
       },
       {
         "src": "/assets/img/reel/studio.svg",
         "ok": true,
-        "alt": "画布与出片"
+        "alt": "证据截图"
       },
       {
         "src": "/assets/img/reel/review.svg",
         "ok": true,
-        "alt": "视觉评审"
+        "alt": "合规评审"
       },
       {
         "src": "/assets/img/reel/metrics.svg",
         "ok": true,
-        "alt": "数据看板"
+        "alt": "风险看板"
       },
       {
         "src": "/assets/img/reel/delivery.svg",
         "ok": true,
-        "alt": "交付校验"
+        "alt": "评审单"
       },
       {
         "src": "/assets/img/shots/home.webp",
         "ok": true,
-        "alt": "工作台首页：欢迎区、作品、模板与最近运行"
+        "alt": "评审台首页：待审样本、规则库与最近评审"
       },
       {
         "src": "/assets/img/shots/radar.webp",
         "ok": true,
-        "alt": "爆款雷达：平台、关键词与时间范围筛选"
+        "alt": "违禁词扫描：全文与逐帧命中列表"
       },
       {
         "src": "/assets/img/shots/flow.webp",
         "ok": true,
-        "alt": "工作流：节点编排与逐步运行"
+        "alt": "规则比对：法条与平台规则逐条核对"
       },
       {
         "src": "/assets/img/shots/canvas.webp",
         "ok": true,
-        "alt": "画布：素材与步骤面板"
+        "alt": "证据截图：命中区域框选与原图对照"
       },
       {
         "src": "/assets/img/shots/review.webp",
         "ok": true,
-        "alt": "视觉评审：三分类结论与证据"
+        "alt": "合规评审：三分类结论与条款依据"
       },
       {
         "src": "/assets/img/shots/metrics.webp",
         "ok": true,
-        "alt": "数据看板：成本、播放与每万播放成本"
+        "alt": "风险看板：命中数、风险等级与整改状态"
       },
       {
         "src": "/assets/img/shots/review.webp",
         "ok": true,
-        "alt": "视觉评审界面：三分类结论、证据说明与评审记录"
+        "alt": "合规评审界面：三分类结论、条款依据与整改记录"
       }
     ],
-    "title": "VisionQA — 有据可查的内容工作台",
+    "title": "VisionQA — 有据可查的合规评审工作台",
     "overflow": 0,
-    "height": 8013,
+    "height": 8269,
     "waveW": 1440,
-    "waveH": 1218,
+    "waveH": 1248,
     "sections": [
       "top",
       "gallery",
@@ -184,7 +184,7 @@
     "fallback": null,
     "children": 4,
     "overflowX": 0,
-    "label": "01 / CONTACT SHEET",
+    "label": "01 / RISK SAMPLES",
     "flowing": null
   },
   "gallery_debug": {
@@ -192,14 +192,14 @@
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 14,
+  "gallery_frames_advance": 12,
   "sheet_transform": {
     "inline": true,
-    "computed": "matrix3d(0.999954, -0.000105594, -0.0095488, 4.83758e-06, 1.44049e-05, 0.999954, -0.00954937, 4.83787e-06, 0.00954937, 0.0095488, 0.999909, -0.000506571, 0, 3.36105, 0, 1)"
+    "computed": "matrix3d(0.990539, -9.04334e-05, -0.0085371, 3.90355e-06, 1.68513e-05, 0.990539, -0.00853756, 3.90376e-06, 0.00861878, 0.00861832, 0.999926, -0.000457212, 0, 20.1044, 0, 1)"
   },
   "scroll_bottom": {
-    "y": 7013,
-    "max": 7013
+    "y": 7269,
+    "max": 7269
   },
   "nav_current": 1,
   "mobile_menu": {

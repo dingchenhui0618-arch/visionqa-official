@@ -1,7 +1,7 @@
 {
   "live-desktop": {
     "info": {
-      "title": "VisionQA — 有据可查的内容工作台",
+      "title": "VisionQA — 有据可查的合规评审工作台",
       "overflow": 0,
       "unrevealed": 0,
       "imgs": [
@@ -63,7 +63,7 @@
         }
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-      "h1": "让内容在交付前，\n先被看见。",
+      "h1": "先过合规，\n再谈爆款。",
       "scrollBottom": true
     },
     "hero": {
@@ -83,7 +83,7 @@
   },
   "live-mobile": {
     "info": {
-      "title": "VisionQA — 有据可查的内容工作台",
+      "title": "VisionQA — 有据可查的合规评审工作台",
       "overflow": 0,
       "unrevealed": 0,
       "imgs": [
@@ -145,7 +145,7 @@
         }
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-      "h1": "让内容在交付前，\n先被看见。",
+      "h1": "先过合规，\n再谈爆款。",
       "scrollBottom": true
     },
     "hero": {

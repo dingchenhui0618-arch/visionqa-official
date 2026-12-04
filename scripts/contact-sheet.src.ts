@@ -1303,15 +1303,17 @@ const createStream = (
 
 /* ---------------- 原生挂载 ---------------- */
 
+/* 八类高频违规样本：替换成自己的截图时保持同名覆盖即可，
+   title 是风险名，subtitle 是命中依据（条款 / 平台规则 / 缺失材料）。 */
 export const contactItems = [
-  { src: "/assets/img/contact/sienna.webp", alt: "Sienna 的棚拍肖像", title: "Sienna", subtitle: "Design Lead" },
-  { src: "/assets/img/contact/silver.webp", alt: "Silver 的棚拍肖像", title: "Silver", subtitle: "Studio portrait" },
-  { src: "/assets/img/contact/indigo.webp", alt: "Indigo 的棚拍肖像", title: "Indigo", subtitle: "Engineer" },
-  { src: "/assets/img/contact/rose.webp", alt: "Rose 的棚拍肖像", title: "Rose", subtitle: "Studio portrait" },
-  { src: "/assets/img/contact/olive.webp", alt: "Olive 的棚拍肖像", title: "Olive", subtitle: "Product" },
-  { src: "/assets/img/contact/pearl.webp", alt: "Pearl 的棚拍肖像", title: "Pearl", subtitle: "Studio portrait" },
-  { src: "/assets/img/contact/teal.webp", alt: "Teal 的棚拍肖像", title: "Teal", subtitle: "Studio portrait" },
-  { src: "/assets/img/contact/ochre.webp", alt: "Ochre 的棚拍肖像", title: "Ochre", subtitle: "Studio portrait" }
+  { src: "/assets/img/contact/sienna.webp", alt: "绝对化用语样本：极限词命中画面", title: "绝对化用语", subtitle: "广告法 第 9 条 · 极限词" },
+  { src: "/assets/img/contact/silver.webp", alt: "医疗宣称样本：无依据功效表述", title: "医疗宣称", subtitle: "无依据功效 · 需人工确认" },
+  { src: "/assets/img/contact/indigo.webp", alt: "价格对比样本：原价无法提供证明", title: "价格对比", subtitle: "原价无法证明 · 不通过" },
+  { src: "/assets/img/contact/rose.webp", alt: "资质缺失样本：许可证已过期", title: "资质缺失", subtitle: "许可证过期 · 打回补件" },
+  { src: "/assets/img/contact/olive.webp", alt: "版权音乐样本：未授权 BGM", title: "版权音乐", subtitle: "未授权 BGM · 需替换" },
+  { src: "/assets/img/contact/pearl.webp", alt: "肖像授权样本：未成年人出镜", title: "肖像授权", subtitle: "未成年人出镜 · 需监护人" },
+  { src: "/assets/img/contact/teal.webp", alt: "金融承诺样本：保本保收益表述", title: "金融承诺", subtitle: "保本保收益 · 不通过" },
+  { src: "/assets/img/contact/ochre.webp", alt: "导流站外样本：平台规则命中", title: "导流站外", subtitle: "平台规则 3.2 · 限流" }
 ];
 
 const hiddenText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;";

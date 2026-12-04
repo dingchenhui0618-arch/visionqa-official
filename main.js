@@ -60,7 +60,7 @@
     reveals.forEach((el) => {
       const section = el.closest("section") || doc.body;
       const n = groups.get(section) || 0;
-      el.style.setProperty("--reveal-delay", Math.min(n * 55, 275) + "ms");
+      el.style.setProperty("--reveal-delay", Math.min(n * 70, 350) + "ms");
       groups.set(section, n + 1);
     });
     const io = new IntersectionObserver(

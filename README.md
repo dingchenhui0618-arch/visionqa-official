@@ -1,6 +1,6 @@
 # VisionQA 官网
 
-有据可查的视觉评审与内容创作工作台的官网。静态站点，无运行时框架依赖。
+有据可查的合规评审工作台的官网。静态站点，无运行时框架依赖。
 
 - 线上：https://visionqa.dionysusding.cn/
 - 工作台：https://visionqa.cn
@@ -11,25 +11,25 @@
 
 ## 定位
 
-VisionQA 不是「再做一个创作工具」。它是一张内容工作台：找参考、拆结构、出片、评审、上线看数据，每一步都留下证据。
+VisionQA 不是「再做一个内容工具」。它是一张内容合规工作台：收样本、拆风险、对规则、出证据、出结论、交评审单，每一步都留下证据。
 
-结论只有三种——**通过 / 需人工确认 / 不通过**；每条判断必须指向画面上的具体区域（像素锚点）；定位不到证据的，一律写「无法判断」。
+结论只有三种——**通过 / 需人工确认 / 不通过**；每条判断必须指向画面上的具体区域（像素锚点）并给出条款依据；定位不到依据的，一律写「无法判断」。
 
 ## 页面结构
 
 | 区块 | 内容 |
 | --- | --- |
-| Hero（白底） | 居中标题 + 七张工作面卡片墙。**纯白底、只用黑白灰**，卡片去色；waves 画成浅灰。指针在区域内移动时卡片做 3D 倾斜，进场逐张上浮；导航在 Hero 范围内反色为黑字，滚出 Hero 回到深色玻璃 |
-| 01 联系表 | **第二个整屏区块**：WebGL 照片流从中心向外涌出。可拖动、点击放大（Esc 关闭）、方向键推流、空格暂停；滚轮不劫持，停在画面上也能直接滚到下一屏。当前是八张占位人像，替换方式见下文 |
-| 02 工作台 | 六张真实界面截图组成的联系表，指针移动时整块轻微倾斜 |
-| 03 流水线 | 爆款雷达 → 模板库 → 一键复刻 → 画布与出片 → 视觉评审 → 数据看板 |
-| 04 视觉评审 | 真实评审界面 + 三分类结论卡（不通过 / 需人工确认 / 无法判断） |
-| 05 交付 | 复刻 Spec 与交片校验：前 5 步完成、mp4/h264、≤64 MB、时长/比例、首帧非黑 |
-| 06 边界 | 只出预览成片、不承诺 SLA、Beta 边界、不转存原片 |
+| Hero（白底） | 居中标题「先过合规，再谈爆款」+ 七张工作面卡片墙。**纯白底、只用黑白灰**，卡片去色；waves 画成浅灰。指针在区域内移动时卡片做 3D 倾斜，进场逐张上浮；导航在 Hero 范围内反色为黑字，滚出 Hero 回到深色玻璃 |
+| 01 风险样本 | **第二个整屏区块**：WebGL 样本流从中心向外涌出，八类高频违规——绝对化用语 / 医疗宣称 / 价格对比 / 资质缺失 / 版权音乐 / 肖像授权 / 金融承诺 / 导流站外。可拖动、点击放大（Esc 关闭）、方向键推流、空格暂停；滚轮不劫持，停在画面上也能直接滚到下一屏。当前是八张占位人像，替换方式见下文 |
+| 02 工作台 | 六张真实界面截图组成的评审台联系表，指针移动时整块轻微倾斜 |
+| 03 流水线 | 收样本 → 拆风险 → 对规则 → 出证据 → 出结论 → 出评审单 |
+| 04 合规评审 | 真实评审界面 + 三分类结论卡（不通过 / 需人工确认 / 无法判断），每条带区域锚点与条款 |
+| 05 交付 | 评审单 + `review.json` 校验：结论带区域、条款可追溯、整改建议可执行、复查可回看 |
+| 06 边界 | 只给判定不签字、不承诺 SLA、Beta 边界、不转存原片 |
 | 07 入口 | 进入工作台 / GitHub / 反馈（页尾，整页到此结束） |
 | 404 | 静态 404 页：大号描边 404 + 回首页 |
 
-![联系表](docs/gallery.png)
+![风险样本](docs/gallery.png)
 
 ![手机首屏](docs/mobile-hero.png)
 
@@ -37,11 +37,12 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 - **Hero 卡片墙**：以 Hero2 的版式为参照——居中标题、两列 + 三张单卡的错落网格；指针在区域内移动时，每张卡片按「与指针的距离」计算 rotateX / rotateY（±18°，弹簧式插值），离开归零。
 - **导航反色**：`main.js` 的 `heroStage` 按滚动位置切换 `nav.dataset.tone` 与 `body.dataset.navTone`；Hero 内是黑字 / 浅线，滚过后回到深色玻璃。
+- **板块从下方弹出**：每个板块进入视口时整体从下方 64px 处弹出一次（`translateY(64px) scale(.97)` → 原位，`transform-origin: 50% 100%`），同一板块内逐条错开 70ms；`IntersectionObserver` 触发后立即 `unobserve`，**只播一次**。`prefers-reduced-motion` 下直接显示，不做位移。
 - **波浪背景**：Canvas 画三条正弦波，颜色与透明度读 `--wave-rgb` / `--wave-alpha`，所以白底 Hero 里自动变成浅灰线；`prefers-reduced-motion` 下只画静止一帧。
-- **进场**：七张卡片错峰 260–680ms 上浮，`translate` 与 `opacity` 独立于倾斜用的 `transform`，两者不打架。
-- **联系表**：three.js 逐帧绘制，18 张卡片沿螺旋从中心流向边缘并「显影」；拖动改变半径与自转、悬停减速、点击把一张放大到画面中央并显示标题、Esc 关闭、方向键推流、空格暂停。**不劫持滚轮**——指针停在画面上时滚轮照常滚页面，整屏区块不会把人卡住。进入视口才开始请求动画帧，滚出视口立刻停，`prefers-reduced-motion` 只渲一帧静止画面。
+- **风险样本**：three.js 逐帧绘制，18 张卡片沿螺旋从中心流向边缘并「显影」；拖动改变半径与自转、悬停减速、点击把一张放大到画面中央并显示风险名与依据、Esc 关闭、方向键推流、空格暂停。**不劫持滚轮**——指针停在画面上时滚轮照常滚页面。进入视口才开始请求动画帧，滚出视口立刻停。
 - **工作台联系表**：指针移动时整块做 ≤2.4° 的透视倾斜，离开复位。
 - **静态资源版本号**：nginx 给 `styles.css` / `main.js` / `contact-sheet.js` 发的是 30 天 `immutable` 缓存，`scripts/build.mjs` 会给它们的 URL 加 `?v=<sha256 前 10 位>`——改完样式或脚本，用户刷新一次就能拿到新版本，不会被旧 bundle 卡住。
+- **页尾描边字**：整行「VisionQA」走正常文档流排在 07 入口之后，2px 描边 + 5% 填充，完整露出不裁切。
 - **404**：纯静态，无脚本。
 
 ## 设计系统
@@ -50,41 +51,41 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 - **Hero**：白底 #fff，文字 #0a0a0b，辅助文字 #5f636b / #7c8087，分隔线 rgba(10,10,11,.10)；卡片图走 `grayscale(1)`，按钮黑底白字 + 浅灰次级，不用绿点与紫色强调。
 - **字体**：自托管 Geist + Geist Mono；中文回退苹方 / 微软雅黑 / Noto Sans SC。
 - **间距**：4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128。
-- **栅格**：1320px shell；桌面 / 平板 / 手机三档。联系表是例外：故意整屏铺满，不套 shell。
+- **栅格**：1320px shell；桌面 / 平板 / 手机三档。风险样本是例外：故意整屏铺满，不套 shell。
 
 ## 目录
 
     index.html                      首页结构
     404.html                        404（静态）
     styles.css                      设计 token 与全部样式
-    main.js                         导航 / 揭示 / 波浪 / 卡片倾斜 / 工作台联系表倾斜
+    main.js                         导航 / 板块进场 / 波浪 / 卡片倾斜 / 评审台倾斜
     og.html / og.png                1200×630 社交卡片（og.html 是源）
     assets/img/reel/*.svg           卡片墙的七张封面（程序化 SVG）
     assets/img/shots/*.webp         真实产品界面（已裁掉侧栏与账号）
-    assets/img/contact/*.webp       联系表的八张占位人像（替换成自己的图即可）
-    assets/contact-sheet.js         联系表打包产物（esbuild，内含 three.js）
-    scripts/contact-sheet.src.ts    联系表源码（从组件抽出、去掉 React 包装）
+    assets/img/contact/*.webp       风险样本的八张占位人像（替换成自己的截图即可）
+    assets/contact-sheet.js         风险样本打包产物（esbuild，内含 three.js）
+    scripts/contact-sheet.src.ts    联系表组件源码（从组件抽出、去掉 React 包装）
     scripts/vendor/three.module.js  three.js r169（MIT，只参与打包，不进 dist）
     scripts/build.mjs               生成 dist，并给静态资源加版本号
     scripts/serve.mjs               本地静态服务
     scripts/shots.py                1440 / 1024 / 390 真实 Chromium 截图
     scripts/live.py                 线上复测截图与 live-qa.json
-    scripts/qa.py                   交互与可访问性检查（导航反色、联系表、滚到底、404、六档宽度）
+    scripts/qa.py                   交互与可访问性检查（导航反色、风险样本、滚到底、404、六档宽度）
     scripts/og.py                   从 og.html 渲染 og.png
     scripts/deploy.sh               服务器侧解包与切换脚本
     deploy/nginx.conf               nginx 静态站点配置
     docs/                           真实渲染截图
 
-## 联系表：怎么换图
+## 风险样本：怎么换图
 
-联系表内容写在 `scripts/contact-sheet.src.ts` 的 `contactItems` 里，改完重新打包：
+样本写在 `scripts/contact-sheet.src.ts` 的 `contactItems` 里，`title` 是风险名，`subtitle` 是命中依据（条款 / 平台规则 / 缺失材料）。改完重新打包：
 
     npx --yes esbuild scripts/contact-sheet.src.ts --bundle --minify --format=esm --target=es2020 --outfile=assets/contact-sheet.js
     node scripts/build.mjs
 
 两种改法：
 
-1. **只换图**：按同名覆盖 `assets/img/contact/*.webp`（建议 4:5 竖图、单张 ≤300 KB）。文案沿用现有标题。
+1. **只换图**：按同名覆盖 `assets/img/contact/*.webp`（建议 4:5 竖图、单张 ≤300 KB）。文案沿用现有风险名。
 2. **换图 + 换文案 + 改数量**：改 `contactItems` 的 `src` / `title` / `subtitle`，数组长度随意；卡片数由挂载时的 `count`（默认 18）决定，与图片数量无关。
 
 样式参数集中在 `mountContactSheet` 的 `settings`：`size` 卡片大小、`speed` 流速、`aspect` 比例、`radius` 圆角、`develop` 显影、`edgeFade` 边缘渐隐、`hoverSlow` 悬停减速。
@@ -107,7 +108,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 截图脚本的三个细节，缺一个就会截坏：
 
 1. 先强制揭示 `[data-reveal]`，再以 80% 视口高度滚一遍页面，让进入视口才启动的模块全部就位。
-2. 联系表是 WebGL，会一直重绘。截图前把它 focus 后按空格（`held`）暂停，并用 `window.__csDebug().frames` 确认帧号不再增长；这个探针只在地址带 `?csdebug=1` 时挂载，线上默认没有。
+2. 风险样本是 WebGL，会一直重绘。截图前把它 focus 后按空格（`held`）暂停，并用 `window.__csDebug().frames` 确认帧号不再增长；这个探针只在地址带 `?csdebug=1` 时挂载，线上默认没有。
 3. 用默认 headless 参数（ANGLE / SwiftShader 自带的快路径）。显式加 `--use-gl=angle --use-angle=swiftshader` 会慢四倍且截图偶发失败；整页一次性截图在软件渲染下同样会失败，所以改成按屏截取再用 Pillow 拼接。
 
 ## 部署
@@ -130,18 +131,20 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261204191243`（`official/current` 符号链接） |
+| release | `site-20261204192814`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
-| `/assets/contact-sheet.js` | 200，495443 字节 |
+| `/assets/contact-sheet.js` | 200，496312 字节 |
 | `/assets/img/contact/sienna.webp` | 200，176002 字节 |
 | 横向溢出 | 320 / 390 / 768 / 1024 / 1440 / 1920 六档均为 0 |
 | 控制台错误 / 失败请求 | 0 / 0；14 张 `<img>` 全部加载 |
 | 导航反色 | Hero 内 `tone=light`（黑字白底），滚出 Hero 回 `dark` |
 | Hero | 白底 `rgb(255,255,255)`，7 张卡片全部进场，指针倾斜 transform 生效 |
-| 联系表 | 整屏 1000px，canvas 1440×999，18 张卡片，帧号持续增长，无回退提示 |
+| 板块进场 | 31 个 `[data-reveal]` 分属 8 个板块，初始 `translateY(64px) scale(.97)`，进入视口后全部归位且只播一次 |
+| 风险样本 | 整屏 1000px，canvas 1440×999，18 张卡片，帧号持续增长，无回退提示 |
 | 工作台联系表 | 指针移动后整块倾斜（computed transform 带 perspective），离开复位 |
-| 滚动 | 指针压在联系表上滚轮，`scrollY` 直达 `scrollHeight - innerHeight`，不会停在第二屏 |
+| 滚动 | 指针压在风险样本上滚轮，`scrollY` 直达 `scrollHeight - innerHeight`，不会停在第二屏 |
+| 页尾描边字 | 2px 描边 + 5% 填充，整行完整露出，不与正文重叠 |
 | 404 | 线上未知路径返回 404，静态页无脚本错误 |
 
 线上渲染截图：`docs/live-desktop.png`、`docs/live-mobile.png`。
@@ -150,13 +153,13 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 - 界面截图来自产品仓库 `D:/Projects/VisionQA/docs`，已裁掉侧栏与账号信息；demo 数据不代表客户采用或生产稳定性。
 - 版式参照 **React Bits Pro** 的 Hero2 卡片墙、ContactSheet 联系表与 404 场景（项目已获授权）。联系表是把这个组件的 three.js 部分抽出来、去掉 React 包装后接在本站上，所以 `scripts/contact-sheet.src.ts` 里的着色器与 `createStream` 与上游一致；其余版式是用原生 HTML/CSS/JS 重写的。
-- 联系表的八张人像来自 React Bits Pro 的演示素材，**是占位图**，上线前应替换为自有图片；文件名与替换方法见上文。
+- 风险样本的八张人像来自 React Bits Pro 的演示素材，**是占位图**，上线前应替换为自有截图；文件名与替换方法见上文。
 - three.js 为 r169（MIT），随包打进 `assets/contact-sheet.js`，不进 `dist`。
 - 产品源码按 PolyForm Noncommercial 1.0.0 授权；本仓库只包含官网静态资源。
 
 ## 事实边界
 
-- 执行器 v1 只出预览成片（`renderer=preview-montage`），不是动效引擎。
+- 评审器 v1 只给判定与整改建议，不替人签字（`reviewer=rule+vision`）。
 - 不承诺 SLA；公开测试阶段，可用性与数据保留以实际部署为准。
-- 工作流节点编排仍是 Beta，仅管理员可用。
+- 规则库与逐帧检测仍是 Beta，仅管理员可用。
 - 只保存公开内容的链接与结构，不下载、不转存原片；素材、音乐与出镜授权由使用者自行确认。
