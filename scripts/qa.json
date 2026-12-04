@@ -1,7 +1,7 @@
 {
   "info": {
     "h1": 1,
-    "h2": 7,
+    "h2": 6,
     "anchors": [
       {
         "href": "#main",
@@ -32,10 +32,6 @@
         "ok": true
       },
       {
-        "href": "#playground",
-        "ok": true
-      },
-      {
         "href": "#workbench",
         "ok": true
       },
@@ -53,10 +49,6 @@
       },
       {
         "href": "#boundaries",
-        "ok": true
-      },
-      {
-        "href": "#playground",
         "ok": true
       },
       {
@@ -154,7 +146,7 @@
     ],
     "title": "VisionQA — 有据可查的内容工作台",
     "overflow": 0,
-    "height": 9119,
+    "height": 8013,
     "waveW": 1440,
     "waveH": 1218,
     "sections": [
@@ -165,8 +157,7 @@
       "review",
       "delivery",
       "boundaries",
-      "access",
-      "playground"
+      "access"
     ]
   },
   "errors": [],
@@ -201,19 +192,15 @@
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 13,
+  "gallery_frames_advance": 14,
   "sheet_transform": {
     "inline": true,
-    "computed": "matrix3d(0.999942, -0.000128945, -0.0107573, 6.13963e-06, 9.99638e-06, 0.999939, -0.0110569, 6.31062e-06, 0.010758, 0.0110561, 0.999881, -0.000570674, 0, 1.4045, 0, 1)"
+    "computed": "matrix3d(0.999954, -0.000105594, -0.0095488, 4.83758e-06, 1.44049e-05, 0.999954, -0.00954937, 4.83787e-06, 0.00954937, 0.0095488, 0.999909, -0.000506571, 0, 3.36105, 0, 1)"
   },
-  "playground": {
-    "cards": 8,
-    "moved": 8,
-    "fullBleed": true,
-    "borderless": "0px",
-    "last": true
+  "scroll_bottom": {
+    "y": 7013,
+    "max": 7013
   },
-  "playground_reset": 8,
   "nav_current": 1,
   "mobile_menu": {
     "expanded": "true",
@@ -229,8 +216,8 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 6,
-    "visibleCards": 16
+    "frames": 2,
+    "visibleCards": 18
   },
   "widths": {
     "320": 0,

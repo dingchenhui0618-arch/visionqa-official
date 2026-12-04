@@ -114,10 +114,6 @@ async def main():
         await page.wait_for_timeout(2600)
         await freeze_gallery(page)
         await shot(page, path=rf"{OUT}\gallery.png", timeout=60000)
-
-        await page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
-        await page.wait_for_timeout(7000)
-        await shot(page, path=rf"{OUT}\playground.png", timeout=60000)
         await ctx.close()
 
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)

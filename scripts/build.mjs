@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
@@ -10,5 +11,26 @@ for (const file of ["index.html", "404.html", "og.html", "styles.css", "main.js"
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dist, file));
 }
 fs.cpSync(path.join(root, "assets"), path.join(dist, "assets"), { recursive: true });
+
+// nginx 给静态资源发的是 30 天 immutable 缓存，改完样式/脚本必须换 URL，
+// 否则用户浏览器会一直跑旧 bundle（旧的联系表会劫持滚轮，页面就卡在第二屏）。
+const version = (file) =>
+  crypto.createHash("sha256").update(fs.readFileSync(path.join(dist, file))).digest("hex").slice(0, 10);
+const assets = {
+  "/styles.css": version("styles.css"),
+  "/main.js": version("main.js"),
+  "/assets/contact-sheet.js": version("assets/contact-sheet.js"),
+};
+for (const page of ["index.html", "404.html", "og.html"]) {
+  const file = path.join(dist, page);
+  if (!fs.existsSync(file)) continue;
+  let html = fs.readFileSync(file, "utf8");
+  for (const [url, hash] of Object.entries(assets)) {
+    html = html.split(url + '"').join(url + "?v=" + hash + '"');
+  }
+  fs.writeFileSync(file, html);
+}
+console.log("asset versions", JSON.stringify(assets));
+
 const bytes = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? bytes(path.join(dir, e.name)) : fs.statSync(path.join(dir, e.name)).size), 0);
 console.log("built dist", (bytes(dist) / 1024 / 1024).toFixed(2) + " MB");

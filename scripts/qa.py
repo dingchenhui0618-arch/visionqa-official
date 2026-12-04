@@ -103,24 +103,15 @@ async def main():
             }""")
             await page.mouse.move(10, 10)
 
-        play = await page.query_selector("#playground")
-        await play.scroll_into_view_if_needed()
-        await page.wait_for_timeout(2600)
-        results["playground"] = await page.evaluate("""() => {
-          const cards = [...document.querySelectorAll('.play__card')];
-          const sec = document.querySelector('#playground');
-          const area = document.querySelector('[data-play]').getBoundingClientRect();
-          return {
-            cards: cards.length,
-            moved: cards.filter(e => e.style.transform && !e.style.transform.includes('-9999')).length,
-            fullBleed: Math.round(area.width) === innerWidth,
-            borderless: getComputedStyle(document.querySelector('[data-play]')).borderTopWidth,
-            last: sec === document.querySelectorAll('section[id]')[document.querySelectorAll('section[id]').length-1]
-          };
-        }""")
-        await page.click("[data-play-reset]")
-        await page.wait_for_timeout(600)
-        results["playground_reset"] = await page.evaluate("document.querySelectorAll('.play__card').length")
+        # 指针压在联系表上滚轮，必须能一路滚到底（旧 bundle 会劫持滚轮）
+        await page.evaluate("document.querySelector('#gallery').scrollIntoView()")
+        await page.wait_for_timeout(400)
+        await page.mouse.move(720, 500)
+        for _ in range(40):
+            await page.mouse.wheel(0, 400)
+            await page.wait_for_timeout(35)
+        await page.wait_for_timeout(700)
+        results["scroll_bottom"] = await page.evaluate("() => ({y: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight})")
 
         await page.evaluate("document.querySelector('#review').scrollIntoView()")
         await page.wait_for_timeout(400)
@@ -176,5 +167,5 @@ async def main():
         results["widths"] = widths
         await b.close()
     open(r"D:\Projects\visionqa-official\scripts\qa.json","w",encoding="utf-8").write(json.dumps(results, indent=2, ensure_ascii=False))
-    print(json.dumps({k: results[k] for k in ("errors","failed","gallery","gallery_debug","gallery_frames_advance","widths","nav_tone_top","playground")}, indent=2, ensure_ascii=False))
+    print(json.dumps({k: results[k] for k in ("errors","failed","gallery","gallery_debug","gallery_frames_advance","widths","nav_tone_top","scroll_bottom")}, indent=2, ensure_ascii=False))
 asyncio.run(main())

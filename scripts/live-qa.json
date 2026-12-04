@@ -64,7 +64,7 @@
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
       "h1": "让内容在交付前，\n先被看见。",
-      "cardsLanded": 8
+      "scrollBottom": true
     },
     "hero": {
       "tone": "light",
@@ -146,7 +146,7 @@
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
       "h1": "让内容在交付前，\n先被看见。",
-      "cardsLanded": 8
+      "scrollBottom": true
     },
     "hero": {
       "tone": "light",

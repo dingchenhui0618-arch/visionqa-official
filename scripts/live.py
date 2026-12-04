@@ -105,7 +105,7 @@ async def main():
               imgs: [...document.images].map(i=>({src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0})),
               font: getComputedStyle(document.body).fontFamily,
               h1: document.querySelector('h1')?.innerText,
-              cardsLanded: [...document.querySelectorAll('.play__card')].filter(e=>e.style.transform && !e.style.transform.includes('-9999')).length
+              scrollBottom: Math.round(scrollY) === document.documentElement.scrollHeight - innerHeight
             })""")
             out[name] = {"info": info, "hero": hero, "gallery": gal, "errors": errors[:5], "failed": failed[:5]}
             print(name, "overflow", info["overflow"], "unrevealed", info["unrevealed"], "imgs-ok", sum(1 for i in info["imgs"] if i["ok"]), "/", len(info["imgs"]), "errors", errors[:3], "failed", failed[:3])

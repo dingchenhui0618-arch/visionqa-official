@@ -26,13 +26,10 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 | 04 视觉评审 | 真实评审界面 + 三分类结论卡（不通过 / 需人工确认 / 无法判断） |
 | 05 交付 | 复刻 Spec 与交片校验：前 5 步完成、mp4/h264、≤64 MB、时长/比例、首帧非黑 |
 | 06 边界 | 只出预览成片、不承诺 SLA、Beta 边界、不转存原片 |
-| 07 入口 | 进入工作台 / GitHub / 反馈 |
-| 08 动效 | **页尾整屏铺满**：Matter.js 物理场景，八张彩色卡片掉落、可拖动、可「重新落下」。无边框、无圆角、无阴影，左右直接顶到视口边缘；地面抬高 56px，卡片不会压住底部提示与按钮 |
-| 404 | 静态 404 页：大号描边 404 + 回首页（物理动效已移到首页 08 区） |
+| 07 入口 | 进入工作台 / GitHub / 反馈（页尾，整页到此结束） |
+| 404 | 静态 404 页：大号描边 404 + 回首页 |
 
 ![联系表](docs/gallery.png)
-
-![首页动效区](docs/playground.png)
 
 ![手机首屏](docs/mobile-hero.png)
 
@@ -44,7 +41,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 - **进场**：七张卡片错峰 260–680ms 上浮，`translate` 与 `opacity` 独立于倾斜用的 `transform`，两者不打架。
 - **联系表**：three.js 逐帧绘制，18 张卡片沿螺旋从中心流向边缘并「显影」；拖动改变半径与自转、悬停减速、点击把一张放大到画面中央并显示标题、Esc 关闭、方向键推流、空格暂停。**不劫持滚轮**——指针停在画面上时滚轮照常滚页面，整屏区块不会把人卡住。进入视口才开始请求动画帧，滚出视口立刻停，`prefers-reduced-motion` 只渲一帧静止画面。
 - **工作台联系表**：指针移动时整块做 ≤2.4° 的透视倾斜，离开复位。
-- **动效区**：Matter.js 重力、拖拽约束、限速与窗口缩放重建边界；「重新落下」把八张卡片送回顶部；进入视口才初始化，不拖慢首屏。Matter 自带的 `wheel` 监听会 `preventDefault`，已在初始化后摘掉，页尾也能一直滚到底。
+- **静态资源版本号**：nginx 给 `styles.css` / `main.js` / `contact-sheet.js` 发的是 30 天 `immutable` 缓存，`scripts/build.mjs` 会给它们的 URL 加 `?v=<sha256 前 10 位>`——改完样式或脚本，用户刷新一次就能拿到新版本，不会被旧 bundle 卡住。
 - **404**：纯静态，无脚本。
 
 ## 设计系统
@@ -53,27 +50,26 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 - **Hero**：白底 #fff，文字 #0a0a0b，辅助文字 #5f636b / #7c8087，分隔线 rgba(10,10,11,.10)；卡片图走 `grayscale(1)`，按钮黑底白字 + 浅灰次级，不用绿点与紫色强调。
 - **字体**：自托管 Geist + Geist Mono；中文回退苹方 / 微软雅黑 / Noto Sans SC。
 - **间距**：4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128。
-- **栅格**：1320px shell；桌面 / 平板 / 手机三档。联系表与动效区是例外：故意整屏铺满，不套 shell。
+- **栅格**：1320px shell；桌面 / 平板 / 手机三档。联系表是例外：故意整屏铺满，不套 shell。
 
 ## 目录
 
     index.html                      首页结构
     404.html                        404（静态）
     styles.css                      设计 token 与全部样式
-    main.js                         导航 / 揭示 / 波浪 / 卡片倾斜 / 联系表倾斜 / 物理动效
+    main.js                         导航 / 揭示 / 波浪 / 卡片倾斜 / 工作台联系表倾斜
     og.html / og.png                1200×630 社交卡片（og.html 是源）
     assets/img/reel/*.svg           卡片墙的七张封面（程序化 SVG）
     assets/img/shots/*.webp         真实产品界面（已裁掉侧栏与账号）
     assets/img/contact/*.webp       联系表的八张占位人像（替换成自己的图即可）
     assets/contact-sheet.js         联系表打包产物（esbuild，内含 three.js）
-    assets/vendor/matter.min.js     动效区物理引擎（MIT）
     scripts/contact-sheet.src.ts    联系表源码（从组件抽出、去掉 React 包装）
     scripts/vendor/three.module.js  three.js r169（MIT，只参与打包，不进 dist）
-    scripts/build.mjs               生成 dist
+    scripts/build.mjs               生成 dist，并给静态资源加版本号
     scripts/serve.mjs               本地静态服务
     scripts/shots.py                1440 / 1024 / 390 真实 Chromium 截图
     scripts/live.py                 线上复测截图与 live-qa.json
-    scripts/qa.py                   交互与可访问性检查（导航反色、联系表、动效区、404、六档宽度）
+    scripts/qa.py                   交互与可访问性检查（导航反色、联系表、滚到底、404、六档宽度）
     scripts/og.py                   从 og.html 渲染 og.png
     scripts/deploy.sh               服务器侧解包与切换脚本
     deploy/nginx.conf               nginx 静态站点配置
@@ -103,14 +99,14 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 截图与检查：
 
     $py = "C:/Users/123/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe"
-    & $py scripts/shots.py     # docs/site-desktop.png · site-tablet.png · site-mobile.png · hero-workbench.png · gallery.png · playground.png · mobile-hero.png
+    & $py scripts/shots.py     # docs/site-desktop.png · site-tablet.png · site-mobile.png · hero-workbench.png · gallery.png · mobile-hero.png
     & $py scripts/qa.py        # scripts/qa.json
     & $py scripts/og.py        # og.png（1200×630）
     & $py scripts/live.py      # docs/live-desktop.png · live-mobile.png · scripts/live-qa.json
 
 截图脚本的三个细节，缺一个就会截坏：
 
-1. 先强制揭示 `[data-reveal]`，再以 80% 视口高度滚一遍页面，触发动效区的 IntersectionObserver 与物理落卡。
+1. 先强制揭示 `[data-reveal]`，再以 80% 视口高度滚一遍页面，让进入视口才启动的模块全部就位。
 2. 联系表是 WebGL，会一直重绘。截图前把它 focus 后按空格（`held`）暂停，并用 `window.__csDebug().frames` 确认帧号不再增长；这个探针只在地址带 `?csdebug=1` 时挂载，线上默认没有。
 3. 用默认 headless 参数（ANGLE / SwiftShader 自带的快路径）。显式加 `--use-gl=angle --use-angle=swiftshader` 会慢四倍且截图偶发失败；整页一次性截图在软件渲染下同样会失败，所以改成按屏截取再用 Pillow 拼接。
 
@@ -134,7 +130,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261204182833`（`official/current` 符号链接） |
+| release | `site-20261204190517`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
 | `/assets/contact-sheet.js` | 200，495443 字节 |
@@ -145,7 +141,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 | Hero | 白底 `rgb(255,255,255)`，7 张卡片全部进场，指针倾斜 transform 生效 |
 | 联系表 | 整屏 1000px，canvas 1440×999，18 张卡片，帧号持续增长，无回退提示 |
 | 工作台联系表 | 指针移动后整块倾斜（computed transform 带 perspective），离开复位 |
-| 动效区 | 8 张卡片落位且停在 HUD 之上、可拖动、「重新落下」复位；整屏铺满、无边框 |
+| 滚动 | 指针压在联系表上滚轮，`scrollY` 直达 `scrollHeight - innerHeight`，不会停在第二屏 |
 | 404 | 线上未知路径返回 404，静态页无脚本错误 |
 
 线上渲染截图：`docs/live-desktop.png`、`docs/live-mobile.png`。
@@ -156,7 +152,6 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 - 版式参照 **React Bits Pro** 的 Hero2 卡片墙、ContactSheet 联系表与 404 场景（项目已获授权）。联系表是把这个组件的 three.js 部分抽出来、去掉 React 包装后接在本站上，所以 `scripts/contact-sheet.src.ts` 里的着色器与 `createStream` 与上游一致；其余版式是用原生 HTML/CSS/JS 重写的。
 - 联系表的八张人像来自 React Bits Pro 的演示素材，**是占位图**，上线前应替换为自有图片；文件名与替换方法见上文。
 - three.js 为 r169（MIT），随包打进 `assets/contact-sheet.js`，不进 `dist`。
-- 物理引擎为 [Matter.js](https://brm.io/matter-js/)（MIT），本地 vendor 化，未走 CDN。
 - 产品源码按 PolyForm Noncommercial 1.0.0 授权；本仓库只包含官网静态资源。
 
 ## 事实边界

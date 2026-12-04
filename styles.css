@@ -583,72 +583,6 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
   font-size: 14px;
 }
 
-/* ---------- playground ---------- */
-
-.section.section--play {
-  background: #07080a;
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
-  padding-top: var(--space-24);
-  padding-bottom: 0;
-  overflow: hidden;
-}
-.play {
-  position: relative;
-  width: 100%;
-  height: clamp(520px, 86svh, 960px);
-  margin-top: var(--space-12);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  overflow: hidden;
-}
-.play__scene { position: absolute; inset: 0; touch-action: none; cursor: grab; }
-.play__scene.is-dragging { cursor: grabbing; }
-.play__card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: 14px;
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  transform: translate(-9999px, -9999px);
-  will-change: transform;
-  user-select: none;
-}
-.play__card svg { width: 40px; height: 40px; stroke-width: 1.6; }
-.play__hud {
-  position: absolute;
-  left: var(--space-4);
-  right: var(--space-4);
-  bottom: var(--space-3);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  pointer-events: none;
-}
-.play__hint { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; color: var(--faint); }
-.play__reset {
-  pointer-events: auto;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: rgba(10, 11, 14, 0.82);
-  color: #b9bab4;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: color 160ms var(--ease), border-color 160ms var(--ease);
-}
-.play__reset:hover { color: var(--text); border-color: var(--line-strong); }
-
-
 /* ---------- workbench contact sheet ---------- */
 
 .sheetwall {
@@ -1220,8 +1154,6 @@ html.js [data-reveal].is-revealed { opacity: 1; transform: translateY(0); }
   .hero__card--short { height: 74px; }
   .hero__card--square { width: 220px; height: 220px; }
   .hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .play { height: 420px; }
-  .play__card svg { width: 30px; height: 30px; }
   .workbench-frame__body { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
   .workbench-frame__body > img { width: 900px; max-width: none; }
   .workbench-frame__body::after { display: none; }
