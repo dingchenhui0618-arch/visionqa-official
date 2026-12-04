@@ -103,7 +103,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261204142500`（`official/current` 符号链接） |
+| release | `site-20261204143200`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
 | `/og.png` | 200，183598 字节，sha256 `81102BA5…9E631196` |
