@@ -24,15 +24,15 @@
         "ok": true
       },
       {
-        "href": "#playground",
-        "ok": true
-      },
-      {
         "href": "#delivery",
         "ok": true
       },
       {
         "href": "#boundaries",
+        "ok": true
+      },
+      {
+        "href": "#playground",
         "ok": true
       },
       {
@@ -48,15 +48,15 @@
         "ok": true
       },
       {
-        "href": "#playground",
-        "ok": true
-      },
-      {
         "href": "#delivery",
         "ok": true
       },
       {
         "href": "#boundaries",
+        "ok": true
+      },
+      {
+        "href": "#playground",
         "ok": true
       },
       {
@@ -154,24 +154,64 @@
     ],
     "title": "VisionQA — 有据可查的内容工作台",
     "overflow": 0,
-    "height": 7905,
+    "height": 9119,
     "waveW": 1440,
-    "waveH": 1218
+    "waveH": 1218,
+    "sections": [
+      "top",
+      "gallery",
+      "workbench",
+      "pipeline",
+      "review",
+      "delivery",
+      "boundaries",
+      "access",
+      "playground"
+    ]
   },
   "errors": [],
   "failed": [],
+  "nav_tone_top": {
+    "tone": "light",
+    "body": "light",
+    "heroBg": "rgb(255, 255, 255)"
+  },
   "hero_cards": {
     "count": 7,
     "revealed": 7
   },
   "hero_tilt": true,
+  "gallery": {
+    "sectionHeight": 1000,
+    "viewport": 1000,
+    "hostWidth": 1440,
+    "hostHeight": 999,
+    "canvas": [
+      1440,
+      999
+    ],
+    "fallback": null,
+    "children": 4,
+    "overflowX": 0,
+    "label": "01 / CONTACT SHEET",
+    "flowing": null
+  },
+  "gallery_debug": {
+    "alpha1": 16,
+    "total": 18,
+    "open": -1
+  },
+  "gallery_frames_advance": 10,
   "sheet_transform": {
     "inline": true,
-    "computed": "matrix3d(0.999975, -7.76259e-05, -0.00709103, 3.07988e-06, 2.65868e-05, 0.999974, -0.00719751, 3.12612e-06, 0.00709141, 0.00719714, 0.999949, -0.000434312, 0, 1.17126, 0, 1)"
+    "computed": "matrix3d(0.99996, -9.70314e-05, -0.00899846, 4.296e-06, 1.60513e-05, 0.99996, -0.00899897, 4.29625e-06, 0.00899897, 0.00899846, 0.999919, -0.000477377, 0, 3.97427, 0, 1)"
   },
   "playground": {
     "cards": 8,
-    "moved": 8
+    "moved": 8,
+    "fullBleed": true,
+    "borderless": "0px",
+    "last": true
   },
   "playground_reset": 8,
   "nav_current": 1,
@@ -188,6 +228,10 @@
   },
   "notfound_errors": [],
   "reduced": "1",
+  "reduced_gallery": {
+    "frames": 7,
+    "visibleCards": 18
+  },
   "widths": {
     "320": 0,
     "390": 0,

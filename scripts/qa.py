@@ -2,23 +2,28 @@
 import asyncio, json
 from playwright.async_api import async_playwright
 
+ARGS = ["--enable-unsafe-swiftshader", "--use-gl=angle", "--use-angle=swiftshader"]
+BASE = "http://127.0.0.1:4178/"
+HOME = BASE + "?csdebug=1"
+
 async def main():
     results = {}
     async with async_playwright() as p:
-        b = await p.chromium.launch(headless=True)
+        b = await p.chromium.launch(headless=True, args=ARGS)
         ctx = await b.new_context(viewport={"width":1440,"height":1000}, device_scale_factor=1)
         page = await ctx.new_page()
         errors=[]; failed=[]
         page.on("console", lambda m: errors.append(m.text) if m.type in ("error",) else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("requestfailed", lambda r: failed.append(r.url))
-        await page.goto("http://127.0.0.1:4178/", wait_until="networkidle")
+        await page.goto(HOME, wait_until="networkidle")
         await page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
-        await page.wait_for_timeout(1400)
+        await page.wait_for_timeout(1600)
         info = await page.evaluate("""() => {
           const anchors = [...document.querySelectorAll('a[href^="#"]')].map(a=>({href:a.getAttribute('href'), ok: !!document.querySelector(a.getAttribute('href'))}));
           const imgs = [...document.images].map(i=>({src:i.getAttribute('src'), ok:i.complete&&i.naturalWidth>0, alt: i.getAttribute('alt')}));
           const waves = document.querySelector('[data-waves]');
+          const sections = [...document.querySelectorAll('section[id]')].map(s=>s.id);
           return {
             h1: document.querySelectorAll('h1').length,
             h2: document.querySelectorAll('h2').length,
@@ -27,12 +32,16 @@ async def main():
             overflow: document.documentElement.scrollWidth - innerWidth,
             height: document.documentElement.scrollHeight,
             waveW: waves ? waves.width : 0,
-            waveH: waves ? waves.height : 0
+            waveH: waves ? waves.height : 0,
+            sections
           };
         }""")
         results["info"] = info
         results["errors"] = errors
         results["failed"] = failed
+
+        # nav tone over the white hero
+        results["nav_tone_top"] = await page.evaluate("({tone: document.querySelector('.nav').dataset.tone, body: document.body.dataset.navTone, heroBg: getComputedStyle(document.querySelector('.hero')).backgroundColor})")
 
         cards = await page.evaluate("""() => {
           const list = [...document.querySelectorAll('.hero__card')];
@@ -48,27 +57,65 @@ async def main():
         }""")
         await page.mouse.move(10, 10)
 
-        sheet = await page.query_selector("[data-sheet]")
-        await sheet.scroll_into_view_if_needed()
-        await page.wait_for_timeout(600)
-        box = await sheet.bounding_box()
-        await page.mouse.move(box["x"] + box["width"] * 0.2, box["y"] + box["height"] * 0.2)
-        await page.mouse.move(box["x"] + box["width"] * 0.8, box["y"] + box["height"] * 0.8, steps=8)
-        await page.wait_for_timeout(300)
-        results["sheet_transform"] = await page.evaluate("""() => {
-          const el = document.querySelector('[data-sheet]');
-          return { inline: el.style.transform.length > 0, computed: getComputedStyle(el).transform };
+        # contact sheet (second screen)
+        await page.evaluate("document.querySelector('#gallery').scrollIntoView()")
+        await page.wait_for_timeout(2600)
+        results["gallery"] = await page.evaluate("""() => {
+          const sec = document.querySelector('#gallery');
+          const host = document.querySelector('[data-contact-sheet]');
+          const cv = host ? host.querySelector('canvas') : null;
+          const rect = sec.getBoundingClientRect();
+          const hr = host.getBoundingClientRect();
+          const st = host.querySelector('div');
+          return {
+            sectionHeight: Math.round(rect.height),
+            viewport: innerHeight,
+            hostWidth: Math.round(hr.width),
+            hostHeight: Math.round(hr.height),
+            canvas: cv ? [cv.width, cv.height] : null,
+            fallback: host.dataset.fallback || null,
+            children: host.children.length,
+            overflowX: document.documentElement.scrollWidth - innerWidth,
+            label: (sec.querySelector('.eyebrow') || {}).textContent,
+            flowing: host.dataset.flowing || null
+          };
         }""")
-        await page.mouse.move(10, 10)
+        results["gallery_debug"] = await page.evaluate("() => { const d = window.__csDebug ? window.__csDebug() : null; if (!d) return null; return {alpha1: d.cards.filter(c=>c.alpha>0.05).length, total: d.cards.length, open: d.openId}; }")
+        await page.wait_for_timeout(1500)
+        results["gallery_frames_advance"] = await page.evaluate("""async () => {
+          const a = window.__csDebug().frames;
+          await new Promise(r=>setTimeout(r, 800));
+          const b = window.__csDebug().frames;
+          return b - a;
+        }""")
+
+        sheet = await page.query_selector("[data-sheet]")
+        if sheet:
+            await sheet.scroll_into_view_if_needed()
+            await page.wait_for_timeout(600)
+            box = await sheet.bounding_box()
+            await page.mouse.move(box["x"] + box["width"] * 0.2, box["y"] + box["height"] * 0.2)
+            await page.mouse.move(box["x"] + box["width"] * 0.8, box["y"] + box["height"] * 0.8, steps=8)
+            await page.wait_for_timeout(300)
+            results["sheet_transform"] = await page.evaluate("""() => {
+              const el = document.querySelector('[data-sheet]');
+              return { inline: el.style.transform.length > 0, computed: getComputedStyle(el).transform };
+            }""")
+            await page.mouse.move(10, 10)
 
         play = await page.query_selector("#playground")
         await play.scroll_into_view_if_needed()
         await page.wait_for_timeout(2600)
         results["playground"] = await page.evaluate("""() => {
           const cards = [...document.querySelectorAll('.play__card')];
+          const sec = document.querySelector('#playground');
+          const area = document.querySelector('[data-play]').getBoundingClientRect();
           return {
             cards: cards.length,
-            moved: cards.filter(e => e.style.transform && !e.style.transform.includes('-9999')).length
+            moved: cards.filter(e => e.style.transform && !e.style.transform.includes('-9999')).length,
+            fullBleed: Math.round(area.width) === innerWidth,
+            borderless: getComputedStyle(document.querySelector('[data-play]')).borderTopWidth,
+            last: sec === document.querySelectorAll('section[id]')[document.querySelectorAll('section[id]').length-1]
           };
         }""")
         await page.click("[data-play-reset]")
@@ -82,7 +129,7 @@ async def main():
         await ctx.close()
         ctx = await b.new_context(viewport={"width":390,"height":844}, device_scale_factor=1)
         page = await ctx.new_page()
-        await page.goto("http://127.0.0.1:4178/", wait_until="networkidle")
+        await page.goto(BASE, wait_until="networkidle")
         await page.click("[data-menu-toggle]")
         await page.wait_for_timeout(200)
         results["mobile_menu"] = await page.evaluate("({expanded: document.querySelector('[data-menu-toggle]').getAttribute('aria-expanded'), hidden: document.querySelector('[data-mobile-menu]').hidden})")
@@ -94,7 +141,7 @@ async def main():
         page = await ctx.new_page()
         errs404=[]
         page.on("pageerror", lambda e: errs404.append(str(e)))
-        resp = await page.goto("http://127.0.0.1:4178/404.html", wait_until="networkidle")
+        resp = await page.goto(BASE + "404.html", wait_until="networkidle")
         results["notfound"] = {
           "status": resp.status if resp else None,
           "title": await page.inner_text("h1"),
@@ -106,20 +153,28 @@ async def main():
 
         ctx = await b.new_context(viewport={"width":1440,"height":1000}, reduced_motion="reduce")
         page = await ctx.new_page()
-        await page.goto("http://127.0.0.1:4178/", wait_until="networkidle")
+        await page.goto(HOME, wait_until="networkidle")
         results["reduced"] = await page.evaluate("getComputedStyle(document.querySelector('[data-reveal]')).opacity")
+        await page.evaluate("document.querySelector('#gallery').scrollIntoView()")
+        await page.wait_for_timeout(1200)
+        results["reduced_gallery"] = await page.evaluate("""async () => {
+          const d0 = window.__csDebug();
+          await new Promise(r=>setTimeout(r, 900));
+          const d1 = window.__csDebug();
+          return {frames: d1.frames - d0.frames, visibleCards: d1.cards.filter(c=>c.alpha>0.05).length};
+        }""")
         await ctx.close()
 
         widths={}
         for w in [320,390,768,1024,1440,1920]:
             ctx = await b.new_context(viewport={"width":w,"height":900}, device_scale_factor=1)
             page = await ctx.new_page()
-            await page.goto("http://127.0.0.1:4178/", wait_until="domcontentloaded")
-            await page.wait_for_timeout(300)
+            await page.goto(BASE, wait_until="domcontentloaded")
+            await page.wait_for_timeout(400)
             widths[w] = await page.evaluate("document.documentElement.scrollWidth - innerWidth")
             await ctx.close()
         results["widths"] = widths
         await b.close()
     open(r"D:\Projects\visionqa-official\scripts\qa.json","w",encoding="utf-8").write(json.dumps(results, indent=2, ensure_ascii=False))
-    print("done")
+    print(json.dumps({k: results[k] for k in ("errors","failed","gallery","gallery_debug","gallery_frames_advance","widths","nav_tone_top","playground")}, indent=2, ensure_ascii=False))
 asyncio.run(main())

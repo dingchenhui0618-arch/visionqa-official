@@ -63,7 +63,20 @@
         }
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-      "h1": "让内容在交付前，\n先被看见。"
+      "h1": "让内容在交付前，\n先被看见。",
+      "cardsLanded": 8
+    },
+    "hero": {
+      "tone": "light",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "gallery": {
+      "height": 1000,
+      "canvas": [
+        1440,
+        999
+      ],
+      "fallback": null
     },
     "errors": [],
     "failed": []
@@ -132,7 +145,20 @@
         }
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-      "h1": "让内容在交付前，\n先被看见。"
+      "h1": "让内容在交付前，\n先被看见。",
+      "cardsLanded": 8
+    },
+    "hero": {
+      "tone": "light",
+      "bg": "rgb(255, 255, 255)"
+    },
+    "gallery": {
+      "height": 844,
+      "canvas": [
+        390,
+        843
+      ],
+      "fallback": null
     },
     "errors": [],
     "failed": []

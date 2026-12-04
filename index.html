@@ -48,9 +48,9 @@
       <a href="#workbench" data-nav-link>工作台</a>
       <a href="#pipeline" data-nav-link>流水线</a>
       <a href="#review" data-nav-link>视觉评审</a>
-      <a href="#playground" data-nav-link>动效</a>
       <a href="#delivery" data-nav-link>交付</a>
       <a href="#boundaries" data-nav-link>边界</a>
+      <a href="#playground" data-nav-link>动效</a>
     </nav>
 
     <div class="nav__right">
@@ -66,15 +66,15 @@
     <a href="#workbench">工作台</a>
     <a href="#pipeline">流水线</a>
     <a href="#review">视觉评审</a>
-    <a href="#playground">动效</a>
     <a href="#delivery">交付</a>
     <a href="#boundaries">边界</a>
+    <a href="#playground">动效</a>
     <a href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero hero--stage" id="top">
+  <section class="hero hero--stage hero--light" id="top">
     <canvas class="hero__waves" data-waves aria-hidden="true"></canvas>
 
     <div class="shell hero__center">
@@ -122,7 +122,7 @@
     </dl>
   </section>
 
-    <div class="fact-bar" aria-label="产品边界">
+  <div class="fact-bar" aria-label="产品边界">
     <div class="shell fact-bar__inner">
       <span><i class="status-dot" aria-hidden="true"></i>公开测试 · v0.9.361</span>
       <span>密钥只在服务端</span>
@@ -131,11 +131,19 @@
     </div>
   </div>
 
+  <section class="section section--gallery" id="gallery">
+    <div class="shell gallery__label">
+      <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>01 / CONTACT SHEET</p>
+    </div>
+    <div class="contact-sheet" data-contact-sheet role="region" aria-roledescription="gallery" aria-label="联系表：照片从中心向外流出，滚动或拖动，点击一张打开" tabindex="0"></div>
+    <noscript><p class="gallery__fallback shell">这里是一张可拖动的照片墙，需要开启 JavaScript。</p></noscript>
+  </section>
+
   <section class="section section--workbench" id="workbench">
     <div class="shell">
       <div class="section__head section__head--split">
         <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>01 / WORKBENCH</p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>02 / WORKBENCH</p>
           <h2 class="h2" data-reveal>不是聊天框，<br />是一张能交差的工作台。</h2>
         </div>
         <div class="section__side" data-reveal>
@@ -199,7 +207,7 @@
   <section class="section section--loop" id="pipeline">
     <div class="shell">
       <div class="section__head section__head--wide">
-        <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>02 / PIPELINE</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>03 / PIPELINE</p>
         <h2 class="h2" data-reveal>从一条参考，<br />到一条能算账的内容。</h2>
         <p class="section__lede section__lede--wide" data-reveal>六个工作面，串在同一条记录上：每一步都能回看输入、输出和耗时，失败不装成功。</p>
       </div>
@@ -249,7 +257,7 @@
     <div class="shell">
       <div class="section__head section__head--split">
         <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>03 / VISUAL REVIEW</p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>04 / VISUAL REVIEW</p>
           <h2 class="h2" data-reveal>结论只有三种。<br />证据必须指到像素。</h2>
         </div>
         <div class="section__side" data-reveal>
@@ -292,28 +300,6 @@
       </div>
     </div>
   </section>
-  <section class="section section--play" id="playground">
-    <div class="shell">
-      <div class="section__head section__head--split">
-        <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>04 / PLAYGROUND</p>
-          <h2 class="h2" data-reveal>把判断扔到画面上。</h2>
-        </div>
-        <div class="section__side" data-reveal>
-          <p>八张卡片，按物理落回桌面：拖动、扔出去，它们会停在该在的位置。评审也一样——结论要落到具体区域，而不是一句「感觉不对」。</p>
-        </div>
-      </div>
-
-      <div class="play" data-play>
-        <div class="play__scene" data-play-scene></div>
-        <div class="play__hud">
-          <span class="play__hint">DRAG / 拖动卡片</span>
-          <button class="play__reset" type="button" data-play-reset>重新落下</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--paper" id="delivery">
     <div class="shell">
       <div class="section__head section__head--split section__head--dark">
@@ -415,6 +401,28 @@
     </div>
     <div class="access__word" aria-hidden="true">VisionQA</div>
   </section>
+
+  <section class="section section--play" id="playground">
+    <div class="shell">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>08 / PLAYGROUND</p>
+          <h2 class="h2" data-reveal>把判断扔到画面上。</h2>
+        </div>
+        <div class="section__side" data-reveal>
+          <p>八张卡片，按物理落回桌面：拖动、扔出去，它们会停在该在的位置。评审也一样——结论要落到具体区域，而不是一句「感觉不对」。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="play" data-play>
+      <div class="play__scene" data-play-scene></div>
+      <div class="play__hud">
+        <span class="play__hint">DRAG / 拖动卡片</span>
+        <button class="play__reset" type="button" data-play-reset>重新落下</button>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -442,5 +450,6 @@
 
 <script src="/assets/vendor/matter.min.js" defer></script>
 <script src="/main.js" defer></script>
+<script type="module" src="/assets/contact-sheet.js"></script>
 </body>
 </html>

@@ -6,9 +6,16 @@
   /* nav + progress */
   const nav = doc.querySelector("[data-nav]");
   const progress = doc.querySelector("[data-progress]");
+  const heroStage = doc.querySelector(".hero--stage");
   const onScroll = () => {
     const y = window.scrollY || 0;
-    if (nav) nav.dataset.scrolled = y > 8 ? "true" : "false";
+    if (nav) {
+      nav.dataset.scrolled = y > 8 ? "true" : "false";
+      const heroBottom = heroStage ? heroStage.offsetTop + heroStage.offsetHeight : 0;
+      const light = heroStage && heroStage.classList.contains("hero--light") && y < heroBottom - 64;
+      nav.dataset.tone = light ? "light" : "dark";
+      doc.body.dataset.navTone = light ? "light" : "dark";
+    }
     if (progress) {
       const max = doc.documentElement.scrollHeight - window.innerHeight;
       const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
@@ -104,10 +111,12 @@
     const drawWaves = (seconds) => {
       const w = waves.width, h = waves.height;
       wctx.clearRect(0, 0, w, h);
+      const waveRGB = (getComputedStyle(waves).getPropertyValue("--wave-rgb").trim() || "255, 255, 255");
+      const waveMul = parseFloat(getComputedStyle(waves).getPropertyValue("--wave-alpha")) || 1;
       for (let i = 0; i < 3; i += 1) {
         wctx.beginPath();
         wctx.lineWidth = 2;
-        wctx.strokeStyle = "rgba(255, 255, 255, " + (0.055 - i * 0.012) + ")";
+        wctx.strokeStyle = "rgba(" + waveRGB + ", " + ((0.055 - i * 0.012) * waveMul) + ")";
         for (let x = 0; x < w; x += 5) {
           const y = h * 0.6 + Math.sin(x * 0.003 + seconds + i * 2) * 50 + Math.sin(x * 0.007 + seconds * 0.5 + i) * 30 + i * 120;
           if (x === 0) wctx.moveTo(x, y);
@@ -127,7 +136,6 @@
   }
 
   /* hero card wall tilt */
-  const heroStage = doc.querySelector(".hero--stage");
   const wall = doc.querySelector("[data-wall]");
   if (heroStage && wall) {
     const cards = Array.from(wall.querySelectorAll("[data-tilt]"));
@@ -208,6 +216,7 @@
     let scale = 1;
 
     const scaleFor = (w) => (w < 640 ? 0.46 : w < 1024 ? 0.66 : 1);
+    const HUD = 56;
 
     const spawn = (card, i) => {
       scale = scaleFor(width);
@@ -239,7 +248,8 @@
       engine.positionIterations = 10;
       engine.velocityIterations = 8;
       const wall = 400;
-      const ground = Bodies.rectangle(width / 2, height + wall / 2, width * 3, wall, { isStatic: true });
+      // 地面留出底部 HUD（提示 + 重新落下）的高度，卡片不会压住按钮
+      const ground = Bodies.rectangle(width / 2, height - HUD + wall / 2, width * 3, wall, { isStatic: true });
       const ceiling = Bodies.rectangle(width / 2, -wall / 2 - 900, width * 3, wall, { isStatic: true });
       const left = Bodies.rectangle(-wall / 2, height / 2, wall, height * 6, { isStatic: true });
       const right = Bodies.rectangle(width + wall / 2, height / 2, wall, height * 6, { isStatic: true });
@@ -297,7 +307,7 @@
         if (nextW === width && nextH === height) return;
         width = nextW;
         height = nextH;
-        Body.setPosition(ground, { x: width / 2, y: height + wall / 2 });
+        Body.setPosition(ground, { x: width / 2, y: height - HUD + wall / 2 });
         Body.setPosition(right, { x: width + wall / 2, y: height / 2 });
         Body.setPosition(left, { x: -wall / 2, y: height / 2 });
       });
