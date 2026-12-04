@@ -1,16 +1,60 @@
 {
   "live-desktop": {
     "info": {
-      "title": "VisionQA — 内容团队的判断层",
+      "title": "VisionQA — 有据可查的内容工作台",
       "overflow": 0,
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/app-workbench.webp",
+          "src": "/assets/img/reel/radar.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/delivery-sheet.webp",
+          "src": "/assets/img/reel/templates.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/replicate.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/studio.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/review.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/metrics.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/home.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/radar.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/flow.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/canvas.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/review.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/metrics.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/review.webp",
           "ok": true
         }
       ],
@@ -22,16 +66,60 @@
   },
   "live-mobile": {
     "info": {
-      "title": "VisionQA — 内容团队的判断层",
+      "title": "VisionQA — 有据可查的内容工作台",
       "overflow": 0,
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/app-workbench.webp",
+          "src": "/assets/img/reel/radar.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/delivery-sheet.webp",
+          "src": "/assets/img/reel/templates.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/replicate.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/studio.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/review.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/metrics.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/home.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/radar.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/flow.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/canvas.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/review.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/metrics.webp",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/shots/review.webp",
           "ok": true
         }
       ],

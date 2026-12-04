@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+  <linearGradient id="bgmetrics" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#101317"/><stop offset="1" stop-color="#08090b"/>
+  </linearGradient>
+  <filter id="grainmetrics"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer><feBlend in="SourceGraphic" mode="overlay"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#bgmetrics)"/>
+<g opacity="0.9">
+   <g fill="#8b93ff" opacity="0.75">
+     <rect x="170" y="430" width="60" height="170" rx="4"/>
+     <rect x="270" y="350" width="60" height="250" rx="4"/>
+     <rect x="370" y="230" width="60" height="370" rx="4"/>
+     <rect x="470" y="300" width="60" height="300" rx="4"/>
+     <rect x="570" y="150" width="60" height="450" rx="4"/>
+   </g>
+   <path d="M170 400 L300 330 L400 250 L500 290 L620 180" fill="none" stroke="#e9e7df" stroke-width="1.5" opacity="0.5"/>
+</g>
+<rect width="800" height="800" filter="url(#grainmetrics)" opacity="0.5"/>
+<text x="56" y="736" fill="#8b9099" font-family="monospace" font-size="20" letter-spacing="4">06 / METRICS</text>
+</svg>

@@ -91,115 +91,118 @@
     sections.forEach((s) => active.observe(s));
   }
 
-  /* workbench demo */
-  const wb = doc.querySelector("[data-wb]");
-  if (wb) {
-    const tabs = Array.from(wb.querySelectorAll("[data-wb-tab]"));
-    const panels = Array.from(wb.querySelectorAll("[data-wb-panel]"));
-    const status = wb.querySelector("[data-wb-status]");
-    const sideTitle = wb.querySelector("[data-wb-side-title]");
-    const sideMeta = wb.querySelector("[data-wb-side-meta]");
-    const boardsWrap = wb.querySelector("[data-wb-boards]");
-    const zoomLabel = wb.querySelector("[data-wb-zoom-label]");
-    const boards = Array.from(wb.querySelectorAll("[data-wb-board]"));
-    const steps = Array.from(wb.querySelectorAll("[data-wb-steps] li"));
-    const runBtn = wb.querySelector("[data-wb-run]");
-    let zoom = 100;
-    let running = false;
-    const setStatus = (text) => { if (status) status.textContent = text; };
+  /* hero reel */
+  const reel = doc.querySelector("[data-reel]");
+  if (reel) {
+    const cards = Array.from(reel.querySelectorAll("[data-reel-card]"));
+    const stage = reel.querySelector("[data-reel-stage]");
+    const titleEl = reel.querySelector("[data-reel-title]");
+    const subEl = reel.querySelector("[data-reel-sub]");
+    const countEl = reel.querySelector("[data-reel-count]");
+    const rulerEl = reel.querySelector("[data-reel-ruler]");
+    const playBtn = reel.querySelector("[data-reel-play]");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active = 0;
+    let playing = false;
+    let timer = 0;
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => {
-          const on = t === tab;
-          t.classList.toggle("is-active", on);
-          t.setAttribute("aria-selected", String(on));
-        });
-        panels.forEach((panel) => {
-          const on = panel.dataset.wbPanel === tab.dataset.wbTab;
-          panel.classList.toggle("is-active", on);
-          panel.hidden = !on;
-        });
-        setStatus("视图 · " + tab.textContent.trim());
+    const layout = () => {
+      cards.forEach((card, i) => {
+        const d = i - active;
+        const abs = Math.abs(d);
+        const x = d * 96;
+        const z = -abs * 86;
+        const ry = d * -13;
+        const scale = Math.max(0.6, 1 - abs * 0.09);
+        card.style.transform = "translate3d(" + x + "px, 0, " + z + "px) rotateY(" + ry + "deg) scale(" + scale + ")";
+        card.style.zIndex = String(30 - abs);
+        card.style.opacity = abs > 2 ? "0" : abs === 2 ? "0.5" : "1";
+        card.style.pointerEvents = abs > 2 ? "none" : "auto";
+        card.classList.toggle("is-active", i === active);
       });
-    });
-
-    boards.forEach((board) => {
-      board.addEventListener("click", () => {
-        boards.forEach((b) => b.classList.toggle("is-selected", b === board));
-        if (sideTitle) sideTitle.textContent = board.dataset.title || "";
-        if (sideMeta) sideMeta.textContent = board.dataset.meta || "";
-        setStatus("已选 · " + (board.dataset.title || ""));
-      });
-    });
-
-    wb.querySelectorAll("[data-wb-zoom]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        zoom = Math.min(140, Math.max(60, zoom + Number(btn.dataset.wbZoom) * 10));
-        if (zoomLabel) zoomLabel.textContent = zoom + "%";
-        if (boardsWrap) boardsWrap.style.transform = "scale(" + zoom / 100 + ")";
-        setStatus("缩放 · " + zoom + "%");
-      });
-    });
-
-    const play = wb.querySelector("[data-wb-play]");
-    if (play) {
-      play.addEventListener("click", () => {
-        const player = play.closest("[data-wb-player]");
-        if (!player) return;
-        const on = player.classList.toggle("is-playing");
-        play.setAttribute("aria-pressed", String(on));
-        play.setAttribute("aria-label", on ? "暂停主片" : "播放主片");
-        setStatus(on ? "播放 · 主片 9:16 · 00:12" : "已暂停 · 主片 9:16");
-      });
-    }
-
-    const refreshRun = () => {
-      if (!runBtn) return;
-      const done = steps.filter((s) => s.dataset.state === "done").length;
-      runBtn.disabled = running;
-      runBtn.firstChild.textContent = done >= steps.length ? "重新运行" : running ? "运行中…" : "继续运行";
+      const card = cards[active];
+      if (card) {
+        if (titleEl) titleEl.textContent = card.dataset.title || "";
+        if (subEl) subEl.textContent = card.dataset.sub || "";
+      }
+      if (countEl) countEl.textContent = String(active + 1).padStart(2, "0") + " / " + String(cards.length).padStart(2, "0");
+      if (rulerEl) {
+        rulerEl.style.width = 100 / cards.length + "%";
+        rulerEl.style.left = (active * (100 / cards.length)) + "%";
+      }
     };
-    refreshRun();
 
-    if (runBtn) {
-      runBtn.addEventListener("click", () => {
-        if (running) return;
-        if (steps.every((s) => s.dataset.state === "done")) {
-          steps.forEach((s, i) => { s.dataset.state = i === 0 ? "running" : "todo"; });
-          setStatus("重新运行 · 1 / " + steps.length + " 节点");
-          return;
-        }
-        const current = steps.find((s) => s.dataset.state === "running") || steps.find((s) => s.dataset.state === "todo");
-        if (!current) return;
-        running = true;
-        refreshRun();
-        window.setTimeout(() => {
-          current.dataset.state = "done";
-          const next = steps.find((s) => s.dataset.state === "todo");
-          if (next) next.dataset.state = "running";
-          const done = steps.filter((s) => s.dataset.state === "done").length;
-          setStatus(done >= steps.length ? "评审就绪 · 需人工确认" : "运行中 · " + done + " / " + steps.length + " 节点完成");
-          running = false;
-          refreshRun();
-        }, 760);
+    const go = (next) => {
+      const len = cards.length;
+      active = ((next % len) + len) % len;
+      layout();
+    };
+
+    const stop = () => {
+      playing = false;
+      if (timer) window.clearInterval(timer);
+      timer = 0;
+      if (playBtn) playBtn.setAttribute("aria-pressed", "false");
+    };
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (playing) return stop();
+        playing = true;
+        playBtn.setAttribute("aria-pressed", "true");
+        timer = window.setInterval(() => go(active + 1), 4200);
       });
     }
+    const prev = reel.querySelector("[data-reel-prev]");
+    const next = reel.querySelector("[data-reel-next]");
+    if (prev) prev.addEventListener("click", () => { stop(); go(active - 1); });
+    if (next) next.addEventListener("click", () => { stop(); go(active + 1); });
+
+    cards.forEach((card, i) => card.addEventListener("click", () => { stop(); go(i); }));
+
+    if (stage) {
+      let downX = 0, downY = 0, dragging = false, moved = false;
+      stage.addEventListener("pointerdown", (e) => {
+        downX = e.clientX; downY = e.clientY; dragging = true; moved = false;
+        stage.classList.add("is-dragging");
+        stage.setPointerCapture?.(e.pointerId);
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) moved = true;
+      });
+      const finish = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove("is-dragging");
+        const dx = e.clientX - downX;
+        if (moved && Math.abs(dx) > 40) { stop(); go(active + (dx < 0 ? 1 : -1)); }
+      };
+      stage.addEventListener("pointerup", finish);
+      stage.addEventListener("pointercancel", finish);
+      stage.addEventListener("pointerleave", finish);
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(active + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(active - 1); }
+      });
+      stage.setAttribute("tabindex", "0");
+    }
+
+    layout();
+    if (reduce) stop();
   }
 
-  /* review notes ↔ canvas markers */
-  const reviewNotes = Array.from(doc.querySelectorAll(".review-notes .note"));
-  const canvasMarkers = Array.from(doc.querySelectorAll("[data-marker]"));
-  reviewNotes.forEach((note, i) => {
-    const marker = canvasMarkers[i];
-    if (!marker) return;
-    const set = (on) => marker.classList.toggle("is-hot", on);
-    note.setAttribute("tabindex", "0");
-    note.addEventListener("mouseenter", () => set(true));
-    note.addEventListener("mouseleave", () => set(false));
-    note.addEventListener("focusin", () => set(true));
-    note.addEventListener("focusout", () => set(false));
-  });
+  /* contact sheet tilt */
+  const sheet = doc.querySelector("[data-sheet]");
+  if (sheet && window.matchMedia("(pointer: fine)").matches) {
+    sheet.addEventListener("pointermove", (e) => {
+      const r = sheet.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      sheet.style.transform = "perspective(1500px) rotateX(" + (-py * 2.4).toFixed(2) + "deg) rotateY(" + (px * 2.4).toFixed(2) + "deg)";
+    });
+    sheet.addEventListener("pointerleave", () => { sheet.style.transform = ""; });
+  }
 
   /* copy buttons */
   doc.querySelectorAll("[data-copy]").forEach((btn) => {
