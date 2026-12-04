@@ -19,23 +19,26 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 | 区块 | 内容 |
 | --- | --- |
-| Hero | 左侧定位与事实；右侧「产品卷轴」：六张工作面卡片，可拖动、点选、自动播放 |
-| 01 工作台 | 六张真实界面截图组成的联系表（contact sheet），指针移动时轻微倾斜 |
+| Hero | 居中标题 + 七张工作面卡片墙；Canvas 波浪背景，卡片随指针做 3D 倾斜，进场逐张上浮 |
+| 01 工作台 | 六张真实界面截图组成的联系表，指针移动时整块轻微倾斜 |
 | 02 流水线 | 爆款雷达 → 模板库 → 一键复刻 → 画布与出片 → 视觉评审 → 数据看板 |
 | 03 视觉评审 | 真实评审界面 + 三分类结论卡（不通过 / 需人工确认 / 无法判断） |
-| 04 交付 | 复刻 Spec 与交片校验：前 5 步完成、mp4/h264、≤64 MB、时长/比例、首帧非黑 |
-| 05 边界 | 只出预览成片、不承诺 SLA、Beta 边界、不转存原片 |
-| 06 入口 | 进入工作台 / GitHub / 反馈 |
-| 404 | 物理掉落的卡片场景 + 回到首页（Matter.js） |
+| 04 动效 | Matter.js 物理场景：八张彩色卡片掉落、可拖动、可「重新落下」 |
+| 05 交付 | 复刻 Spec 与交片校验：前 5 步完成、mp4/h264、≤64 MB、时长/比例、首帧非黑 |
+| 06 边界 | 只出预览成片、不承诺 SLA、Beta 边界、不转存原片 |
+| 07 入口 | 进入工作台 / GitHub / 反馈 |
+| 404 | 静态 404 页：大号描边 404 + 回首页（物理动效已移到首页 04 区） |
 
-![404 页面](docs/404-desktop.png)
+![首页动效区](docs/playground.png)
 
 ## 交互
 
-- **产品卷轴**：指针拖动（阈值 40px）或点卡片切换；左右按钮、自动播放（4.2s）、键盘 ← →；进度尺与计数同步；`prefers-reduced-motion` 下不自动播放。
-- **联系表**：指针在容器内移动时整块做 ≤2.4° 的透视倾斜，离开复位；单元格悬停放大 3%。
-- **404**：Matter.js 物理场景，8 张彩色卡片掉落、可拖动；窗口缩放时重建边界并同步卡片尺寸。
-- **导航**：滚动高亮、进度条、手机菜单（Esc 关闭）、跳转链接。
+- **Hero 卡片墙**：以 Hero2 的版式为参照——居中标题、两列 + 三张单卡的错落网格；指针在区域内移动时，每张卡片按「与指针的距离」计算 rotateX / rotateY（±18°，弹簧式插值），离开归零。
+- **波浪背景**：Canvas 画三条正弦波，线宽 2px、透明度 5.5% / 4.3% / 3.1%，60fps；`prefers-reduced-motion` 下只画静止一帧。
+- **进场**：七张卡片错峰 260–680ms 上浮，`translate` 与 `opacity` 独立于倾斜用的 `transform`，两者不打架。
+- **工作台联系表**：指针移动时整块做 ≤2.4° 的透视倾斜，离开复位。
+- **动效区**：Matter.js 重力、拖拽约束、限速与窗口缩放重建边界；「重新落下」把八张卡片送回顶部；进入视口才初始化，不拖慢首屏。
+- **404**：纯静态，无脚本。
 
 ## 设计系统
 
@@ -43,24 +46,23 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 - **字体**：自托管 Geist + Geist Mono；中文回退苹方 / 微软雅黑 / Noto Sans SC。
 - **间距**：4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128。
 - **栅格**：1320px shell；桌面 / 平板 / 手机三档。
-- **可访问性**：跳转链接、语义标题、替代文本、键盘可操作、对比度与横向溢出检查。
 
 ## 目录
 
     index.html                  首页结构
-    404.html                    404（Matter.js 物理场景）
+    404.html                    404（静态）
     styles.css                  设计 token 与全部样式
-    main.js                     导航 / 揭示 / 产品卷轴 / 联系表
+    main.js                     导航 / 揭示 / 波浪 / 卡片倾斜 / 联系表 / 动效
     og.html / og.png            1200×630 社交卡片（og.html 是源）
-    assets/img/reel/*.svg       产品卷轴的六张封面（程序化 SVG）
-    assets/img/shots/*.webp     真实产品界面（已裁掉账号与侧栏）
-    assets/vendor/matter.min.js 404 物理引擎（MIT）
+    assets/img/reel/*.svg       卡片墙的七张封面（程序化 SVG）
+    assets/img/shots/*.webp     真实产品界面（已裁掉侧栏与账号）
+    assets/vendor/matter.min.js 动效区物理引擎（MIT）
     assets/fonts/*.woff2        Geist / Geist Mono
     scripts/build.mjs           生成 dist
     scripts/serve.mjs           本地静态服务
     scripts/shots.py            1440 / 1024 / 390 真实 Chromium 截图
     scripts/live.py             线上复测截图与 live-qa.json
-    scripts/qa.py               交互与可访问性检查（卷轴、联系表、导航、404、六档宽度）
+    scripts/qa.py               交互与可访问性检查（卡片倾斜、联系表、动效区、404、六档宽度）
     scripts/og.py               从 og.html 渲染 og.png
     scripts/deploy.sh           服务器侧解包与切换脚本
     deploy/nginx.conf           nginx 静态站点配置
@@ -103,23 +105,23 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261204143200`（`official/current` 符号链接） |
+| release | `site-20261204150000`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
 | `/og.png` | 200，183598 字节，sha256 `81102BA5…9E631196` |
 | 横向溢出 | 320 / 390 / 768 / 1024 / 1440 / 1920 六档均为 0 |
-| 控制台错误 / 失败请求 | 0 / 0 |
-| 卷轴 | 点选、上一张/下一张、播放、计数 05/06 通过 |
-| 联系表 | 倾斜 transform 生效 |
-| 404 | 8 张卡片落位、无 JS 错误、无横向溢出 |
+| 控制台错误 / 失败请求 | 0 / 0；14 张图全部加载 |
+| Hero | 7 张卡片全部进场，指针倾斜 transform 生效，波浪 Canvas 1440×1218 |
+| 动效区 | 8 张卡片落位、可拖动、「重新落下」复位 |
+| 404 | 线上未知路径返回 404，静态页无脚本错误 |
 
 线上渲染截图：`docs/live-desktop.png`、`docs/live-mobile.png`。
 
 ## 素材与许可
 
-- 界面截图来自产品仓库 `D:/Projects/VisionQA/docs`，已裁掉侧栏与账号信息；页面上的「demo 数据」不代表客户采用或生产稳定性。
-- 版式参考 **React Bits Pro**（项目已获授权）的 ElasticReel / ContactSheet / 404 场景；本仓库的实现是用原生 HTML/CSS/JS 重写的，**未复制其源码**。
-- 404 物理引擎为 [Matter.js](https://brm.io/matter-js/)（MIT），本地 vendor 化，未走 CDN。
+- 界面截图来自产品仓库 `D:/Projects/VisionQA/docs`，已裁掉侧栏与账号信息；demo 数据不代表客户采用或生产稳定性。
+- 版式参照 **React Bits Pro** 的 ElasticReel / ContactSheet / 404 场景与 Hero2 的卡片墙（项目已获授权）；本仓库的实现是用原生 HTML/CSS/JS 重写的，**未复制其源码**。
+- 物理引擎为 [Matter.js](https://brm.io/matter-js/)（MIT），本地 vendor 化，未走 CDN。
 - 产品源码按 PolyForm Noncommercial 1.0.0 授权；本仓库只包含官网静态资源。
 
 ## 事实边界

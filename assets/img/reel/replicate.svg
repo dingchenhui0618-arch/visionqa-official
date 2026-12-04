@@ -1,19 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
 <defs>
-  <linearGradient id="bgreplicate" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#101317"/><stop offset="1" stop-color="#08090b"/>
-  </linearGradient>
-  <filter id="grainreplicate"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer><feBlend in="SourceGraphic" mode="overlay"/></filter>
+  <linearGradient id="bgreplicate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a20"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+  <filter id="glowreplicate" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="grainreplicate"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.04"/></feComponentTransfer><feBlend in="SourceGraphic" mode="overlay"/></filter>
 </defs>
 <rect width="800" height="800" fill="url(#bgreplicate)"/>
-<g opacity="0.9">
-   <g stroke="#7fe0a8" fill="none" stroke-width="1.5" opacity="0.65">
-     <rect x="150" y="230" width="300" height="340" rx="12"/>
-     <rect x="350" y="270" width="300" height="340" rx="12"/>
+<g filter="url(#glowreplicate)" opacity="0.55">
+   <g stroke="#7fe0a8" fill="none" stroke-width="10" opacity="0.95">
+     <rect x="150" y="230" width="300" height="340" rx="16"/>
+     <rect x="350" y="270" width="300" height="340" rx="16"/>
    </g>
-   <path d="M300 400h200m-46-26 46 26-46 26" stroke="#7fe0a8" stroke-width="2" fill="none" opacity="0.9"/>
-   <g fill="#7fe0a8" opacity="0.5"><circle cx="200" cy="300" r="5"/><circle cx="200" cy="330" r="5"/></g>
+   <path d="M300 400h190m-44-26 44 26-44 26" stroke="#7fe0a8" stroke-width="5" fill="none"/>
+   <g fill="#7fe0a8"><circle cx="205" cy="300" r="8"/><circle cx="205" cy="340" r="8" opacity="0.6"/></g>
 </g>
-<rect width="800" height="800" filter="url(#grainreplicate)" opacity="0.5"/>
-<text x="56" y="736" fill="#8b9099" font-family="monospace" font-size="20" letter-spacing="4">03 / REPLICATE</text>
+<g>
+   <g stroke="#7fe0a8" fill="none" stroke-width="3" opacity="0.95">
+     <rect x="150" y="230" width="300" height="340" rx="16"/>
+     <rect x="350" y="270" width="300" height="340" rx="16"/>
+   </g>
+   <path d="M300 400h190m-44-26 44 26-44 26" stroke="#7fe0a8" stroke-width="5" fill="none"/>
+   <g fill="#7fe0a8"><circle cx="205" cy="300" r="8"/><circle cx="205" cy="340" r="8" opacity="0.6"/></g>
+</g>
+<rect width="800" height="800" filter="url(#grainreplicate)" opacity="0.4"/>
+<text x="400" y="748" text-anchor="middle" fill="#9aa0a8" font-family="monospace" font-size="22" letter-spacing="5">03 / REPLICATE</text>
 </svg>

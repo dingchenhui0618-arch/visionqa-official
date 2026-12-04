@@ -1,7 +1,7 @@
 {
   "info": {
     "h1": 1,
-    "h2": 6,
+    "h2": 7,
     "anchors": [
       {
         "href": "#main",
@@ -24,6 +24,10 @@
         "ok": true
       },
       {
+        "href": "#playground",
+        "ok": true
+      },
+      {
         "href": "#delivery",
         "ok": true
       },
@@ -41,6 +45,10 @@
       },
       {
         "href": "#review",
+        "ok": true
+      },
+      {
+        "href": "#playground",
         "ok": true
       },
       {
@@ -104,6 +112,11 @@
         "alt": "数据看板"
       },
       {
+        "src": "/assets/img/reel/delivery.svg",
+        "ok": true,
+        "alt": "交付校验"
+      },
+      {
         "src": "/assets/img/shots/home.webp",
         "ok": true,
         "alt": "工作台首页：欢迎区、作品、模板与最近运行"
@@ -140,21 +153,24 @@
       }
     ],
     "title": "VisionQA — 有据可查的内容工作台",
-    "desc": "VisionQA 把找参考、拆结构、复刻出片、视觉评审与上线数据收进同一张工作台。结论只有通过 / 需人工确认 / 不通过，每条判断带像素锚点。",
     "overflow": 0,
-    "height": 6576,
-    "navHeight": 65
+    "height": 7905,
+    "waveW": 1440,
+    "waveH": 1218
   },
   "errors": [],
   "failed": [],
-  "reel_next": {
-    "first": "爆款雷达",
-    "second": "模板库"
+  "hero_cards": {
+    "count": 7,
+    "revealed": 7
   },
-  "reel_click": "视觉评审",
-  "reel_playing": "true",
-  "reel_count": "05 / 06",
-  "sheet_transform": true,
+  "hero_tilt": true,
+  "sheet_transform": false,
+  "playground": {
+    "cards": 8,
+    "moved": 8
+  },
+  "playground_reset": 8,
   "nav_current": 1,
   "mobile_menu": {
     "expanded": "true",
@@ -162,9 +178,9 @@
   },
   "mobile_menu_after_esc": true,
   "notfound": {
-    "cards": 8,
-    "moved": 8,
+    "status": 200,
     "title": "这一页不在地图上。",
+    "code": "404",
     "overflow": 0
   },
   "notfound_errors": [],

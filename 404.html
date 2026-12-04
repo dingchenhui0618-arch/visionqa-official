@@ -14,56 +14,45 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     min-height: 100vh;
     min-height: 100svh;
-    padding: 112px 24px 64px;
+    padding: 96px 24px 64px;
     overflow: hidden;
     background: var(--bg);
-  }
-  .notfound__scene { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
-  .notfound__scene.is-dragging { cursor: grabbing; }
-  .notfound__card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding: 14px;
-    border-radius: 14px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    transform: translate(-9999px, -9999px);
-    will-change: transform;
-    user-select: none;
-  }
-  .notfound__card svg { width: 44px; height: 44px; stroke-width: 1.6; }
-  .notfound__copy {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-6);
-    max-width: 820px;
-    margin-top: 8vh;
     text-align: center;
+  }
+  .notfound__grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 50% 42%, #000 10%, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 10%, transparent 68%);
     pointer-events: none;
   }
-  .notfound__kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--faint); text-transform: uppercase; }
-  .notfound__title { font-size: clamp(34px, 5.4vw, 62px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 520; }
-  .notfound__lede { max-width: 520px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-  .notfound__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); pointer-events: auto; }
-  .notfound__meta { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 4; text-align: center; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; color: #b9bab4; pointer-events: none; text-shadow: 0 1px 12px rgba(7, 8, 10, 0.9); }
-  .notfound__brand { position: absolute; left: 24px; top: 24px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 520; }
+  .notfound__brand { position: absolute; left: 24px; top: 24px; display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 520; }
   .notfound__brand svg { width: 22px; height: 22px; }
-  @media (max-width: 640px) {
-    .notfound { padding-top: 96px; }
-    .notfound__card svg { width: 32px; height: 32px; }
+  .notfound__code {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: clamp(96px, 18vw, 220px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+    margin-bottom: var(--space-6);
   }
+  .notfound__kicker { position: relative; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--faint); text-transform: uppercase; }
+  .notfound__title { position: relative; max-width: 720px; margin-top: var(--space-4); font-size: clamp(32px, 4.6vw, 54px); line-height: 1.12; letter-spacing: -0.045em; font-weight: 520; }
+  .notfound__lede { position: relative; max-width: 520px; margin-top: var(--space-6); color: var(--muted); font-size: 15px; line-height: 1.8; }
+  .notfound__actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-8); }
+  .notfound__meta { position: absolute; left: 0; right: 0; bottom: 20px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; color: var(--faint); }
 </style>
 </head>
 <body>
 <main class="notfound">
+  <div class="notfound__grid" aria-hidden="true"></div>
   <a class="notfound__brand" href="/" aria-label="VisionQA 首页">
     <svg viewBox="0 0 256 256" aria-hidden="true">
       <path d="M38 78V38h40v16H54v24Z" fill="currentColor"/>
@@ -75,145 +64,17 @@
     VisionQA
   </a>
 
-  <div class="notfound__scene" data-scene aria-hidden="true"></div>
-
-  <div class="notfound__copy">
-    <p class="notfound__kicker">404 / PAGE NOT FOUND</p>
-    <h1 class="notfound__title">这一页不在地图上。</h1>
-    <p class="notfound__lede">链接可能过期，或者这条路径还没被画进工作流。回到有据可查的那一页，接着往下走。</p>
-    <div class="notfound__actions">
-      <a class="btn btn--accent" href="/">回到首页
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn btn--ghost" href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
-    </div>
+  <p class="notfound__code" aria-hidden="true">404</p>
+  <p class="notfound__kicker">PAGE NOT FOUND</p>
+  <h1 class="notfound__title">这一页不在地图上。</h1>
+  <p class="notfound__lede">链接可能过期，或者这条路径还没被画进工作流。回到有据可查的那一页，接着往下走。</p>
+  <div class="notfound__actions">
+    <a class="btn btn--accent" href="/">回到首页
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="btn btn--ghost" href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
   </div>
-
-  <p class="notfound__meta">拖动卡片看看 · VisionQA v0.9.361 · 404</p>
+  <p class="notfound__meta">VisionQA v0.9.361 · 404</p>
 </main>
-
-<script src="/assets/vendor/matter.min.js"></script>
-<script>
-(() => {
-  const scene = document.querySelector("[data-scene]");
-  if (!scene || !window.Matter) return;
-  const { Engine, Runner, Bodies, Composite, Mouse, MouseConstraint, Events, Body } = window.Matter;
-
-  const cards = [
-    { bg: "#1e2844", fg: "#ffffff", w: 150, h: 190, d: "M12 3l2.4 5.3 5.6.6-4 4 1 5.6L12 15.6 7 18.5l1-5.6-4-4 5.6-.6z" },
-    { bg: "#6cc7e0", fg: "#0a3a4a", w: 165, h: 210, d: "M6 13a4 4 0 0 1 1-7.9A5 5 0 0 1 17 7a3.5 3.5 0 0 1 .6 6.9z" },
-    { bg: "#f3cf3a", fg: "#4a3a00", w: 155, h: 195, d: "M6 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" },
-    { bg: "#6a2a56", fg: "#f5d0e5", w: 160, h: 200, d: "M10 17s-7-4.3-7-9a3.8 3.8 0 0 1 7-2.2A3.8 3.8 0 0 1 17 8c0 4.7-7 9-7 9z" },
-    { bg: "#d6642b", fg: "#ffe4d0", w: 150, h: 195, d: "M10 2c1 3-1 4 1 7 1-2 0-4 2-5 2 3 4 6 4 9a7 7 0 1 1-14 0c0-4 4-6 7-11z" },
-    { bg: "#b7e04a", fg: "#2a4200", w: 170, h: 185, d: "M3 16l3-9 5 4 5-7 1 12z" },
-    { bg: "#e08534", fg: "#ffe8d4", w: 160, h: 195, d: "M6 3h2v9h2V6h2v6h2V4h2v9a5 5 0 0 1-10 0z" },
-    { bg: "#bcaee0", fg: "#2a1a4a", w: 160, h: 200, d: "M3 7h8l2 2h4v8H3zM7 12h6v4H7z" },
-  ];
-
-  const engine = Engine.create();
-  engine.gravity.y = 1;
-  engine.positionIterations = 10;
-  engine.velocityIterations = 8;
-
-  let width = scene.clientWidth;
-  let height = scene.clientHeight;
-  const wall = 300;
-  const ground = Bodies.rectangle(width / 2, height + wall / 2, width * 3, wall, { isStatic: true });
-  const ceiling = Bodies.rectangle(width / 2, -wall / 2 - 900, width * 3, wall, { isStatic: true });
-  const left = Bodies.rectangle(-wall / 2, height / 2, wall, height * 6, { isStatic: true });
-  const right = Bodies.rectangle(width + wall / 2, height / 2, wall, height * 6, { isStatic: true });
-  Composite.add(engine.world, [ground, ceiling, left, right]);
-
-  const scaleFor = (w) => (w < 640 ? 0.48 : w < 1024 ? 0.68 : 1);
-  const nodes = cards.map((card, i) => {
-    const scale = scaleFor(width);
-    const el = document.createElement("div");
-    el.className = "notfound__card";
-    el.style.background = card.bg;
-    el.style.width = card.w * scale + "px";
-    el.style.height = card.h * scale + "px";
-    el.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="' + card.fg + '" aria-hidden="true"><path d="' + card.d + '"/></svg>';
-    scene.appendChild(el);
-    const body = Bodies.rectangle(
-      Math.random() * (width - card.w * scale - 40) + (card.w * scale) / 2 + 20,
-      -200 - i * 90 - Math.random() * 120,
-      card.w * scale,
-      card.h * scale,
-      { restitution: 0.15, friction: 0.4, frictionStatic: 0.8, frictionAir: 0.02, density: 0.002, angle: (Math.random() - 0.5) * 0.6 }
-    );
-    Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.08);
-    return { body, el, scale };
-  });
-  Composite.add(engine.world, nodes.map((n) => n.body));
-
-  const runner = Runner.create();
-  Runner.run(runner, engine);
-
-  const mouse = Mouse.create(scene);
-  Composite.add(engine.world, MouseConstraint.create(engine, {
-    mouse,
-    constraint: { stiffness: 0.12, damping: 0.2, render: { visible: false } },
-  }));
-
-  const m = mouse;
-  const setPos = (event) => {
-    const rect = scene.getBoundingClientRect();
-    const touch = event.touches ? event.touches[0] : null;
-    const cx = touch ? touch.clientX : event.clientX;
-    const cy = touch ? touch.clientY : event.clientY;
-    const sx = rect.width !== 0 ? scene.clientWidth / rect.width : 1;
-    const sy = rect.height !== 0 ? scene.clientHeight / rect.height : 1;
-    m.absolute.x = (cx - rect.left) * sx;
-    m.absolute.y = (cy - rect.top) * sy;
-    m.position.x = m.absolute.x;
-    m.position.y = m.absolute.y;
-    m.sourceEvents.mousemove = event;
-  };
-  const down = (e) => { setPos(e); m.mousedownPosition.x = m.position.x; m.mousedownPosition.y = m.position.y; m.button = "button" in e ? e.button : 0; m.sourceEvents.mousedown = e; scene.classList.add("is-dragging"); };
-  const move = (e) => setPos(e);
-  const up = (e) => { setPos(e); m.mouseupPosition.x = m.position.x; m.mouseupPosition.y = m.position.y; m.button = -1; m.sourceEvents.mouseup = e; scene.classList.remove("is-dragging"); };
-  scene.addEventListener("mousedown", down);
-  scene.addEventListener("mousemove", move);
-  scene.addEventListener("mouseup", up);
-  scene.addEventListener("touchstart", down, { passive: true });
-  scene.addEventListener("touchmove", move, { passive: true });
-  scene.addEventListener("touchend", up);
-
-  Events.on(engine, "beforeUpdate", () => {
-    const max = 42;
-    nodes.forEach(({ body }) => {
-      const v = body.velocity;
-      const s = Math.hypot(v.x, v.y);
-      if (s > max) Body.setVelocity(body, { x: (v.x / s) * max, y: (v.y / s) * max });
-    });
-  });
-
-  const render = () => {
-    nodes.forEach(({ body, el }) => {
-      el.style.transform = "translate(" + (body.position.x - el.offsetWidth / 2) + "px, " + (body.position.y - el.offsetHeight / 2) + "px) rotate(" + body.angle + "rad)";
-    });
-    requestAnimationFrame(render);
-  };
-  requestAnimationFrame(render);
-
-  const onResize = () => {
-    const next = { w: scene.clientWidth, h: scene.clientHeight };
-    if (next.w === width && next.h === height) return;
-    width = next.w; height = next.h;
-    Body.setPosition(ground, { x: width / 2, y: height + wall / 2 });
-    Body.setPosition(right, { x: width + wall / 2, y: height / 2 });
-    Body.setPosition(left, { x: -wall / 2, y: height / 2 });
-    const scale = scaleFor(width);
-    nodes.forEach((n) => {
-      const ratio = scale / n.scale;
-      n.scale = scale;
-      Body.scale(n.body, ratio, ratio);
-      n.el.style.width = n.el.offsetWidth * ratio + "px";
-      n.el.style.height = n.el.offsetHeight * ratio + "px";
-    });
-  };
-  window.addEventListener("resize", onResize);
-})();
-</script>
 </body>
 </html>

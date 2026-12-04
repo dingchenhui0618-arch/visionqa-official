@@ -30,6 +30,10 @@
           "ok": true
         },
         {
+          "src": "/assets/img/reel/delivery.svg",
+          "ok": true
+        },
+        {
           "src": "/assets/img/shots/home.webp",
           "ok": true
         },
@@ -92,6 +96,10 @@
         },
         {
           "src": "/assets/img/reel/metrics.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/delivery.svg",
           "ok": true
         },
         {

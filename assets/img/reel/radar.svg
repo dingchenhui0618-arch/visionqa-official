@@ -1,19 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
 <defs>
-  <linearGradient id="bgradar" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#101317"/><stop offset="1" stop-color="#08090b"/>
-  </linearGradient>
-  <filter id="grainradar"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer><feBlend in="SourceGraphic" mode="overlay"/></filter>
+  <linearGradient id="bgradar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a20"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+  <filter id="glowradar" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="grainradar"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.04"/></feComponentTransfer><feBlend in="SourceGraphic" mode="overlay"/></filter>
 </defs>
 <rect width="800" height="800" fill="url(#bgradar)"/>
-<g opacity="0.9">
-   <g stroke="#f3c969" fill="none" stroke-width="1.5" opacity="0.55">
-     <circle cx="400" cy="380" r="210"/><circle cx="400" cy="380" r="150"/><circle cx="400" cy="380" r="90"/>
-     <line x1="120" y1="380" x2="680" y2="380"/><line x1="400" y1="100" x2="400" y2="660"/>
+<g filter="url(#glowradar)" opacity="0.55">
+   <g stroke="#f3c969" fill="none" stroke-width="10" opacity="0.95">
+     <circle cx="400" cy="380" r="215"/><circle cx="400" cy="380" r="150"/><circle cx="400" cy="380" r="84"/>
+     <line x1="120" y1="380" x2="680" y2="380"/><line x1="400" y1="96" x2="400" y2="664"/>
    </g>
-   <circle cx="486" cy="318" r="9" fill="#f3c969"/>
-   <path d="M400 380 L486 318 L520 380 Z" fill="#f3c969" opacity="0.18"/>
+   <path d="M400 380 L492 312 L528 380 Z" fill="#f3c969" opacity="0.35"/>
+   <circle cx="492" cy="312" r="11" fill="#f3c969"/>
 </g>
-<rect width="800" height="800" filter="url(#grainradar)" opacity="0.5"/>
-<text x="56" y="736" fill="#8b9099" font-family="monospace" font-size="20" letter-spacing="4">01 / RADAR</text>
+<g>
+   <g stroke="#f3c969" fill="none" stroke-width="3" opacity="0.95">
+     <circle cx="400" cy="380" r="215"/><circle cx="400" cy="380" r="150"/><circle cx="400" cy="380" r="84"/>
+     <line x1="120" y1="380" x2="680" y2="380"/><line x1="400" y1="96" x2="400" y2="664"/>
+   </g>
+   <path d="M400 380 L492 312 L528 380 Z" fill="#f3c969" opacity="0.35"/>
+   <circle cx="492" cy="312" r="11" fill="#f3c969"/>
+</g>
+<rect width="800" height="800" filter="url(#grainradar)" opacity="0.4"/>
+<text x="400" y="748" text-anchor="middle" fill="#9aa0a8" font-family="monospace" font-size="22" letter-spacing="5">01 / RADAR</text>
 </svg>

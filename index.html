@@ -48,6 +48,7 @@
       <a href="#workbench" data-nav-link>工作台</a>
       <a href="#pipeline" data-nav-link>流水线</a>
       <a href="#review" data-nav-link>视觉评审</a>
+      <a href="#playground" data-nav-link>动效</a>
       <a href="#delivery" data-nav-link>交付</a>
       <a href="#boundaries" data-nav-link>边界</a>
     </nav>
@@ -65,6 +66,7 @@
     <a href="#workbench">工作台</a>
     <a href="#pipeline">流水线</a>
     <a href="#review">视觉评审</a>
+    <a href="#playground">动效</a>
     <a href="#delivery">交付</a>
     <a href="#boundaries">边界</a>
     <a href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
@@ -72,82 +74,55 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="shell hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>VISIONQA · WORKBENCH / v0.9.361</p>
-        <h1 class="hero__title" data-reveal>
-          <span class="hero__title-line">让内容在交付前，</span><br />
-          <span class="hero__title-accent">先被看见。</span>
-        </h1>
-        <p class="hero__lede" data-reveal>
-          一张有据可查的内容工作台：找参考、拆结构、出片、评审、上线看数据。每条判断带像素锚点，每份交付留清单；找不到证据的，写「无法判断」。
-        </p>
-        <div class="hero__actions" data-reveal>
-          <a class="btn btn--accent" href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="#pipeline">看六个工作面
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-        <dl class="hero__facts" data-reveal>
-          <div><dt>结论</dt><dd>3 种</dd></div>
-          <div><dt>判断</dt><dd>像素锚点</dd></div>
-          <div><dt>交付</dt><dd>成片 + manifest</dd></div>
-          <div><dt>状态</dt><dd>公开测试</dd></div>
-        </dl>
-      </div>
+  <section class="hero hero--stage" id="top">
+    <canvas class="hero__waves" data-waves aria-hidden="true"></canvas>
 
-      <div class="reel" data-reel data-reveal aria-label="产品卷轴：六个工作面，可拖动或点选">
-        <div class="reel__bar">
-          <span class="reel__kicker">产品卷轴 / PRODUCT RAIL</span>
-          <span class="reel__hint">拖动 · 点卡片</span>
-        </div>
-        <ul class="reel__stage" data-reel-stage>
-          <li class="reel__card" data-reel-card data-title="爆款雷达" data-sub="按平台检索公开内容，只存链接与结构，不下载原片">
-            <img src="/assets/img/reel/radar.svg" alt="爆款雷达" />
-          </li>
-          <li class="reel__card" data-reel-card data-title="模板库" data-sub="脚本骨架与分镜，版本可回看，公共模板可只读分享">
-            <img src="/assets/img/reel/templates.svg" alt="模板库" />
-          </li>
-          <li class="reel__card" data-reel-card data-title="一键复刻" data-sub="Spec 写清预算与验收，本机执行器领任务、逐步上报">
-            <img src="/assets/img/reel/replicate.svg" alt="一键复刻" />
-          </li>
-          <li class="reel__card" data-reel-card data-title="画布与出片" data-sub="无限画布摆素材、出图出视频；比例、画质、时长可改">
-            <img src="/assets/img/reel/studio.svg" alt="画布与出片" />
-          </li>
-          <li class="reel__card" data-reel-card data-title="视觉评审" data-sub="三分类结论，每条指向画面区域；没证据就写「无法判断」">
-            <img src="/assets/img/reel/review.svg" alt="视觉评审" />
-          </li>
-          <li class="reel__card" data-reel-card data-title="数据看板" data-sub="上线后采集公开指标，算每万播放成本；采不到写「未采集」">
-            <img src="/assets/img/reel/metrics.svg" alt="数据看板" />
-          </li>
-        </ul>
-        <div class="reel__meta">
-          <p class="reel__title" data-reel-title>爆款雷达</p>
-          <p class="reel__sub" data-reel-sub>按平台检索公开内容，只存链接与结构，不下载原片</p>
-        </div>
-        <div class="reel__controls">
-          <button type="button" class="reel__btn" data-reel-prev aria-label="上一张">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="reel__ruler" aria-hidden="true"><i data-reel-ruler></i></div>
-          <button type="button" class="reel__btn" data-reel-play aria-label="自动播放" aria-pressed="false">
-            <svg class="reel__play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l6 4-6 4z" fill="currentColor"/></svg>
-            <svg class="reel__pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h2v8H5zM9 4h2v8H9z" fill="currentColor"/></svg>
-          </button>
-          <button type="button" class="reel__btn" data-reel-next aria-label="下一张">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <span class="reel__count" data-reel-count>01 / 06</span>
+    <div class="shell hero__center">
+      <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>VISIONQA · WORKBENCH / v0.9.361</p>
+      <h1 class="hero__title" data-reveal>
+        <span class="hero__title-line">让内容在交付前，</span><br />
+        <span class="hero__title-accent">先被看见。</span>
+      </h1>
+      <p class="hero__lede" data-reveal>
+        一张有据可查的内容工作台：找参考、拆结构、出片、评审、上线看数据。每条判断带像素锚点，每份交付留清单；找不到证据的，写「无法判断」。
+      </p>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--accent" href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#pipeline">看六个工作面
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__wall" data-wall>
+      <div class="hero__scroller">
+        <div class="hero__grid">
+          <div class="hero__col">
+            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/radar.svg" alt="爆款雷达" /></figure>
+            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/templates.svg" alt="模板库" /></figure>
+          </div>
+          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/replicate.svg" alt="一键复刻" /></figure>
+          <figure class="hero__card hero__card--square" data-tilt><img src="/assets/img/reel/studio.svg" alt="画布与出片" /></figure>
+          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/review.svg" alt="视觉评审" /></figure>
+          <div class="hero__col">
+            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/metrics.svg" alt="数据看板" /></figure>
+            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/delivery.svg" alt="交付校验" /></figure>
+          </div>
         </div>
       </div>
     </div>
+
+    <dl class="shell hero__facts" data-reveal>
+      <div><dt>结论</dt><dd>3 种</dd></div>
+      <div><dt>判断</dt><dd>像素锚点</dd></div>
+      <div><dt>交付</dt><dd>成片 + manifest</dd></div>
+      <div><dt>状态</dt><dd>公开测试</dd></div>
+    </dl>
   </section>
 
-  <div class="fact-bar" aria-label="产品边界">
+    <div class="fact-bar" aria-label="产品边界">
     <div class="shell fact-bar__inner">
       <span><i class="status-dot" aria-hidden="true"></i>公开测试 · v0.9.361</span>
       <span>密钥只在服务端</span>
@@ -317,11 +292,33 @@
       </div>
     </div>
   </section>
+  <section class="section section--play" id="playground">
+    <div class="shell">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>04 / PLAYGROUND</p>
+          <h2 class="h2" data-reveal>把判断扔到画面上。</h2>
+        </div>
+        <div class="section__side" data-reveal>
+          <p>八张卡片，按物理落回桌面：拖动、扔出去，它们会停在该在的位置。评审也一样——结论要落到具体区域，而不是一句「感觉不对」。</p>
+        </div>
+      </div>
+
+      <div class="play" data-play>
+        <div class="play__scene" data-play-scene></div>
+        <div class="play__hud">
+          <span class="play__hint">DRAG / 拖动卡片</span>
+          <button class="play__reset" type="button" data-play-reset>重新落下</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--paper" id="delivery">
     <div class="shell">
       <div class="section__head section__head--split section__head--dark">
         <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>04 / DELIVERY</p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>05 / DELIVERY</p>
           <h2 class="h2" data-reveal>交出去的不是一句<br />「做完了」。</h2>
         </div>
         <div class="section__side" data-reveal>
@@ -371,7 +368,7 @@
   <section class="section section--boundaries" id="boundaries">
     <div class="shell">
       <div class="section__head section__head--wide">
-        <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>05 / BOUNDARIES</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>06 / BOUNDARIES</p>
         <h2 class="h2" data-reveal>能做什么，不能做什么，<br />写在同一页上。</h2>
       </div>
       <div class="boundary-grid" data-reveal>
@@ -403,7 +400,7 @@
   <section class="section section--access" id="access">
     <div class="shell access">
       <div class="access__copy" data-reveal>
-        <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>06 / ACCESS</p>
+        <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>07 / ACCESS</p>
         <h2 class="h2">把下一条内容，<br />交给 VisionQA。</h2>
         <p>公开测试中。注册 visionqa.cn 即可进工作台；问题与建议开 Issue，商务与授权走站点联系方式。</p>
       </div>
@@ -443,6 +440,7 @@
   </div>
 </footer>
 
+<script src="/assets/vendor/matter.min.js" defer></script>
 <script src="/main.js" defer></script>
 </body>
 </html>
