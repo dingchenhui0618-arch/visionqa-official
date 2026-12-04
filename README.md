@@ -131,7 +131,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261204192814`（`official/current` 符号链接） |
+| release | `site-20261204193418`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
 | `/assets/contact-sheet.js` | 200，496312 字节 |
