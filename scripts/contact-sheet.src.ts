@@ -36,7 +36,6 @@ export interface ContactSheetProps {
   hoverSlow?: number;
   catchOnHover?: boolean;
   draggable?: boolean;
-  wheel?: boolean;
   captions?: boolean;
   backgroundColor?: string;
   paused?: boolean;
@@ -1169,19 +1168,6 @@ const createStream = (
     schedule();
   };
 
-  const onWheel = (event: WheelEvent) => {
-    if (!settingsRef.current.wheel) return;
-    event.preventDefault();
-    if (openTarget > 0) {
-      close();
-      return;
-    }
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
-    const delta = clamp((Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit, -240, 240);
-    pendingZoom += delta * 0.0024;
-    schedule();
-  };
-
   const onKey = (event: KeyboardEvent) => {
     if (event.target !== root) return;
     if (event.key === "ArrowUp" || event.key === "ArrowRight") {
@@ -1206,7 +1192,6 @@ const createStream = (
   stage.addEventListener("pointercancel", finish);
   stage.addEventListener("pointerleave", onLeave);
   stage.addEventListener("click", onClick);
-  stage.addEventListener("wheel", onWheel, { passive: false });
   root.addEventListener("keydown", onKey);
 
   // 截图与 QA 脚本用它判断 WebGL 是否真的停了（帧号不再增长）；只在 ?csdebug=1 时挂载
@@ -1221,6 +1206,12 @@ const createStream = (
       })),
     });
   }
+
+  // 页面滚动时收起放大的那张，滚回来看见的还是流动的照片墙
+  const onScroll = () => {
+    if (openTarget > 0) close();
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   const resizer = new ResizeObserver(() => {
     if (readSize()) schedule();
@@ -1291,7 +1282,7 @@ const createStream = (
       stage.removeEventListener("pointercancel", finish);
       stage.removeEventListener("pointerleave", onLeave);
       stage.removeEventListener("click", onClick);
-      stage.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", onScroll);
       root.removeEventListener("keydown", onKey);
       root.style.cursor = "";
       canvas.removeEventListener("webglcontextlost", onLost);
@@ -1364,7 +1355,6 @@ export function mountContactSheet(root: HTMLElement) {
     hoverSlow: 0.6,
     catchOnHover: true,
     draggable: true,
-    wheel: true,
     captions: true,
     backgroundColor: "#0A0A0A",
     paused: false,

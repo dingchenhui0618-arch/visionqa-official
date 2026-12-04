@@ -259,6 +259,8 @@
       runner = Runner.create();
       Runner.run(runner, engine);
       const mouse = Mouse.create(scene);
+      // Matter 的 Mouse 会给画布挂 wheel 监听并 preventDefault，页尾就滚不动了；这里摘掉（本场景不用滚轮）
+      mouse.element.removeEventListener("wheel", mouse.mousewheel);
       Composite.add(engine.world, MouseConstraint.create(engine, {
         mouse,
         constraint: { stiffness: 0.12, damping: 0.2, render: { visible: false } },

@@ -197,14 +197,14 @@
     "flowing": null
   },
   "gallery_debug": {
-    "alpha1": 16,
+    "alpha1": 18,
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 10,
+  "gallery_frames_advance": 13,
   "sheet_transform": {
     "inline": true,
-    "computed": "matrix3d(0.99996, -9.70314e-05, -0.00899846, 4.296e-06, 1.60513e-05, 0.99996, -0.00899897, 4.29625e-06, 0.00899897, 0.00899846, 0.999919, -0.000477377, 0, 3.97427, 0, 1)"
+    "computed": "matrix3d(0.999942, -0.000128945, -0.0107573, 6.13963e-06, 9.99638e-06, 0.999939, -0.0110569, 6.31062e-06, 0.010758, 0.0110561, 0.999881, -0.000570674, 0, 1.4045, 0, 1)"
   },
   "playground": {
     "cards": 8,
@@ -229,8 +229,8 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 7,
-    "visibleCards": 18
+    "frames": 6,
+    "visibleCards": 16
   },
   "widths": {
     "320": 0,
