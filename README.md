@@ -130,7 +130,7 @@ VisionQA 不是「再做一个创作工具」。它是一张内容工作台：�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261204190517`（`official/current` 符号链接） |
+| release | `site-20261204191243`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
 | `/assets/contact-sheet.js` | 200，495443 字节 |

@@ -1036,7 +1036,7 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 .section--access {
   position: relative;
   overflow: hidden;
-  padding-block: var(--space-32);
+  padding-block: var(--space-32) 0;
   background: #060708;
 }
 .section--access::before {
@@ -1055,15 +1055,18 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 .access__copy .h2 { margin-top: var(--space-6); }
 .access__copy p:last-child { max-width: 480px; margin-top: var(--space-6); color: var(--muted); font-size: 14.5px; line-height: 1.75; }
 .access__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; }
+/* 页尾的巨大描边字走正常文档流：正文结束后空出 --space-12 再压下去，
+   底部按 0.28em 出血裁掉。之前用 absolute + bottom 定位，宽屏下字顶会顶进
+   「公开测试中……」那段正文里。 */
 .access__word {
-  position: absolute;
-  left: 50%;
-  bottom: -0.28em;
-  transform: translateX(-50%);
+  display: block;
+  margin-top: var(--space-12);
+  margin-bottom: -0.28em;
   font-size: clamp(140px, 22vw, 340px);
   line-height: 0.8;
   font-weight: 620;
   letter-spacing: -0.08em;
+  text-align: center;
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.055);
   pointer-events: none;
@@ -1166,6 +1169,7 @@ html.js [data-reveal].is-revealed { opacity: 1; transform: translateY(0); }
   .fact-bar__inner { grid-template-columns: 1fr; gap: var(--space-2); padding-block: var(--space-3); }
   .fact-bar__inner span + span { border-left: 0; padding-left: 0; }
   .section { padding-block: var(--space-24); }
+  .section--access { padding-block: var(--space-24) 0; }
   .h2 { font-size: clamp(34px, 9.5vw, 46px); }
   .loop { grid-template-columns: 1fr; margin-top: var(--space-8); }
   .loop__item { min-height: 0; }
