@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>VisionQA — 有据可查的合规评审工作台</title>
 <meta name="description" content="VisionQA 把内容送审前的合规检查收进同一张工作台：违禁词、绝对化用语、资质与版权、平台规则逐条比对。结论只有通过 / 需人工确认 / 不通过，每条判断带像素锚点。" />
-<meta name="theme-color" content="#07080a" />
+<meta name="theme-color" content="#080808" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="VisionQA — 有据可查的合规评审工作台" />
 <meta property="og:description" content="违禁词、绝对化用语、资质与版权、平台规则逐条比对。每条判断带证据，每份评审单可复查。" />
@@ -47,7 +47,7 @@
     <nav class="nav__links" aria-label="主导航">
       <a href="#workbench" data-nav-link>工作台</a>
       <a href="#pipeline" data-nav-link>流水线</a>
-      <a href="#review" data-nav-link>合规评审</a>
+      <a href="#review" data-nav-link>数据看板</a>
       <a href="#delivery" data-nav-link>交付</a>
       <a href="#boundaries" data-nav-link>边界</a>
     </nav>
@@ -64,7 +64,7 @@
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <a href="#workbench">工作台</a>
     <a href="#pipeline">流水线</a>
-    <a href="#review">合规评审</a>
+    <a href="#review">数据看板</a>
     <a href="#delivery">交付</a>
     <a href="#boundaries">边界</a>
     <a href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
@@ -94,30 +94,84 @@
       </div>
     </div>
 
-    <div class="hero__wall" data-wall>
-      <div class="hero__scroller">
-        <div class="hero__grid">
-          <div class="hero__col">
-            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/radar.svg" alt="违禁词扫描" /></figure>
-            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/templates.svg" alt="规则库" /></figure>
-          </div>
-          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/replicate.svg" alt="条款比对" /></figure>
-          <figure class="hero__card hero__card--square" data-tilt><img src="/assets/img/reel/studio.svg" alt="证据截图" /></figure>
-          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/review.svg" alt="合规评审" /></figure>
-          <div class="hero__col">
-            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/metrics.svg" alt="风险看板" /></figure>
-            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/delivery.svg" alt="评审单" /></figure>
-          </div>
+    <div class="hero__bento" data-reveal>
+      <article class="bento">
+        <div class="bento__head">
+          <span class="bento__no">01</span>
+          <h3>建资产</h3>
+          <p>素材、脚本、分镜归档到同一条内容记录，改一版留一版。</p>
         </div>
-      </div>
+        <div class="bento__ui">
+          <div class="chip-row">
+            <span class="chip">分镜 24 张</span>
+            <span class="chip">脚本 v3</span>
+            <span class="chip">素材 1.8 GB</span>
+          </div>
+          <div class="meter"><i style="width:72%"></i></div>
+          <div class="bento__meta"><span>已归档 128 条</span><span>本周 +12</span></div>
+        </div>
+      </article>
+
+      <article class="bento">
+        <div class="bento__head">
+          <span class="bento__no">02</span>
+          <h3>找爆款</h3>
+          <p>按平台、品类、时长筛公开内容，只看结构与数据，不搬原片。</p>
+        </div>
+        <div class="bento__ui">
+          <div class="search">白色连衣裙 · 家居布艺</div>
+          <div class="chip-row">
+            <span class="chip chip--on">抖音</span>
+            <span class="chip">小红书</span>
+            <span class="chip">近 7 天</span>
+          </div>
+          <div class="bento__meta"><span>3.2w 播放</span><span>收藏 1.2k</span><span>12s</span></div>
+        </div>
+      </article>
+
+      <article class="bento">
+        <div class="bento__head">
+          <span class="bento__no">03</span>
+          <h3>做内容</h3>
+          <p>脚本、分镜、出图在同一条流水线上，改参数不用重新排队。</p>
+        </div>
+        <div class="bento__ui">
+          <div class="steps"><span class="step step--done">脚本</span><span class="step step--done">分镜</span><span class="step step--on">出图</span><span class="step">成片</span></div>
+          <div class="meter"><i style="width:62%"></i></div>
+          <div class="bento__meta"><span>9:16 · 12.4s</span><span>62%</span></div>
+        </div>
+      </article>
+
+      <article class="bento bento--half">
+        <div class="bento__head">
+          <span class="bento__no">04</span>
+          <h3>过合规</h3>
+          <p>违禁词、绝对化用语、资质与版权逐条比对，每条命中带区域与条款。</p>
+        </div>
+        <div class="bento__ui">
+          <div class="verdict"><span class="verdict__tag verdict__tag--fail">不通过</span><span>「全网最低价」· 广告法 9 条</span></div>
+          <div class="verdict"><span class="verdict__tag">需确认</span><span>资质缺 1 页 · 转人工复核</span></div>
+          <div class="verdict"><span class="verdict__tag verdict__tag--pass">通过</span><span>版权音乐已授权 · 肖像授权齐全</span></div>
+        </div>
+      </article>
+
+      <article class="bento bento--half">
+        <div class="bento__head">
+          <span class="bento__no">05</span>
+          <h3>看数据</h3>
+          <p>上线后回填播放、成本与违规率，下一轮立项有据可依。</p>
+        </div>
+        <div class="bento__ui">
+          <div class="metric-row">
+            <div><b>113.7k</b><span>播放</span></div>
+            <div><b>¥0.42</b><span>每万播放</span></div>
+            <div><b>1.2%</b><span>违规率</span></div>
+          </div>
+          <div class="spark"><i style="height:30%"></i><i style="height:48%"></i><i style="height:38%"></i><i style="height:66%"></i><i style="height:52%"></i><i style="height:84%"></i><i style="height:74%"></i></div>
+        </div>
+      </article>
     </div>
 
-    <dl class="shell hero__facts" data-reveal>
-      <div><dt>结论</dt><dd>3 种</dd></div>
-      <div><dt>依据</dt><dd>条款 + 区域</dd></div>
-      <div><dt>交付</dt><dd>评审单 + 整改</dd></div>
-      <div><dt>状态</dt><dd>公开测试</dd></div>
-    </dl>
   </section>
 
   <div class="fact-bar" aria-label="产品边界">
@@ -153,15 +207,15 @@
         </div>
       </div>
 
-      <div class="sheetwall" data-sheet data-reveal aria-label="工作台界面联系表：六个真实界面，悬停查看说明">
+      <div class="sheetwall" data-sheet data-reveal aria-label="工作台界面联系表：评审流程的六个环节，悬停查看说明">
         <div class="sheetwall__grid">
           <figure class="sheetwall__cell">
             <img src="/assets/img/shots/home.webp" alt="评审台首页：待审样本、规则库与最近评审" loading="lazy" />
             <figcaption><span class="sheetwall__no">A1</span><span class="sheetwall__name">评审台</span><span class="sheetwall__meta">样本 · 规则 · 最近评审</span></figcaption>
           </figure>
           <figure class="sheetwall__cell">
-            <img src="/assets/img/shots/radar.webp" alt="违禁词扫描：全文与逐帧命中列表" loading="lazy" />
-            <figcaption><span class="sheetwall__no">A2</span><span class="sheetwall__name">违禁词扫描</span><span class="sheetwall__meta">全文 · 逐帧</span></figcaption>
+            <img src="/assets/img/shots/radar.webp" alt="违禁词扫描：文本与画面的命中列表" loading="lazy" />
+            <figcaption><span class="sheetwall__no">A2</span><span class="sheetwall__name">违禁词扫描</span><span class="sheetwall__meta">文本 · 画面</span></figcaption>
           </figure>
           <figure class="sheetwall__cell">
             <img src="/assets/img/shots/flow.webp" alt="规则比对：法条与平台规则逐条核对" loading="lazy" />
@@ -180,7 +234,7 @@
             <figcaption><span class="sheetwall__no">B3</span><span class="sheetwall__name">风险看板</span><span class="sheetwall__meta">命中 · 等级 · 整改</span></figcaption>
           </figure>
         </div>
-        <p class="sheetwall__caption">产品实拍 · 数据为演示环境 · 未采集的指标写「未采集」</p>
+        <p class="sheetwall__caption">界面示意 · 当前公开测试版本 · 数据为演示环境</p>
       </div>
 
       <div class="stat-row" data-reveal>
@@ -207,46 +261,40 @@
     <div class="shell">
       <div class="section__head section__head--wide">
         <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>03 / PIPELINE</p>
-        <h2 class="h2" data-reveal>从一条待审内容，<br />到一份能交差的评审单。</h2>
-        <p class="section__lede section__lede--wide" data-reveal>六个工作面，串在同一份评审单上：每一步都能回看输入、依据和耗时，失败不装成功。</p>
+        <h2 class="h2" data-reveal>一条内容，<br />走完五个环节。</h2>
+        <p class="section__lede section__lede--wide" data-reveal>建资产 → 找爆款 → 做内容 → 过合规 → 看数据。五个环节串在同一条内容记录上，每一步的输入、依据和结论都能回看。</p>
       </div>
 
-      <div class="loop" data-reveal>
+      <div class="loop loop--path" data-reveal>
         <article class="loop__item loop__item--accent">
           <span class="loop__no">01</span>
-          <h3>收样本 · 素材入库</h3>
-          <p>按平台与关键词收集待审内容，记来源、版本与送审人；只保存链接与结构，不下载、不转存原片。</p>
-          <span class="loop__tag">SAMPLE</span>
+          <h3>建资产</h3>
+          <p>素材、脚本、分镜、授权记录归到一条内容记录；改一版留一版，谁改的、什么时候改的都有痕。</p>
+          <span class="loop__tag">ASSETS</span>
         </article>
         <article class="loop__item">
           <span class="loop__no">02</span>
-          <h3>拆风险 · 违禁词与极限词</h3>
-          <p>把口播、字幕、画面、评论区逐帧过一遍：绝对化用语、医疗与金融宣称、诱导导流，命中就标出区域与时间码。</p>
-          <span class="loop__tag">LEXICON</span>
+          <h3>找爆款</h3>
+          <p>按平台、品类、时长筛公开内容，看结构、节奏与数据；只存链接与拆解结果，不搬原片。</p>
+          <span class="loop__tag">RADAR</span>
         </article>
         <article class="loop__item">
           <span class="loop__no">03</span>
-          <h3>对规则 · 法条与平台规则</h3>
-          <p>广告法、平台社区规则、行业资质逐条比对；判定必须指到条款原文与生效版本，不写「大概违规」。</p>
-          <span class="loop__tag">RULES</span>
+          <h3>做内容</h3>
+          <p>脚本、分镜、出图在同一条流水线上跑；比例、时长、分辨率改完不用重新排队。</p>
+          <span class="loop__tag">STUDIO</span>
         </article>
         <article class="loop__item">
           <span class="loop__no">04</span>
-          <h3>出证据 · 区域截图</h3>
-          <p>每个命中点裁出原图区域，标时间码与坐标；申诉和整改都用同一张图，不靠口头转述。</p>
-          <span class="loop__tag">EVIDENCE</span>
+          <h3>过合规</h3>
+          <p>违禁词、绝对化用语、资质与版权逐条比对；命中标区域、给条款、给整改建议。平台规则改版后，旧判定自动进复核。</p>
+          <span class="loop__tag">COMPLIANCE</span>
         </article>
         <article class="loop__item">
           <span class="loop__no">05</span>
-          <h3>出结论 · 三分类</h3>
-          <p>通过 / 需人工确认 / 不通过；每条带区域锚点与条款依据，依据不足写「无法判断」，不猜。</p>
-          <span class="loop__tag">VERDICT</span>
-        </article>
-        <article class="loop__item">
-          <span class="loop__no">06</span>
-          <h3>出评审单 · 整改复查</h3>
-          <p>一页评审单交出去：命中项、条款、整改建议、复查结论；复查不通过就打回，不走过场。</p>
-          <span class="loop__tag">REPORT</span>
+          <h3>看数据</h3>
+          <p>上线后回填播放、成本与违规率；哪条值得复投、哪条该停，用数字说话。</p>
+          <span class="loop__tag">METRICS</span>
         </article>
       </div>
     </div>
@@ -256,44 +304,44 @@
     <div class="shell">
       <div class="section__head section__head--split">
         <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>04 / COMPLIANCE REVIEW</p>
-          <h2 class="h2" data-reveal>结论只有三种。<br />证据必须指到像素。</h2>
+          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>04 / METRICS</p>
+          <h2 class="h2" data-reveal>发出去之后，<br />账才开始算。</h2>
         </div>
         <div class="section__side" data-reveal>
-          <p>不是给一张图打 8.6 分。是告诉你哪句话、哪块画面违规，违反哪一条，下一步怎么改。定位不到依据的，写进「无法判断」。</p>
+          <p>播放、成本、违规率回到同一条内容记录上。哪条值得复投、哪条该停，用数字说，不凭感觉。</p>
         </div>
       </div>
 
       <div class="review-layout">
         <figure class="evidence" data-reveal>
-          <div class="evidence__bar"><span>app.visionqa / 合规评审</span><span class="evidence__tag">compliance-baseline</span></div>
-          <img src="/assets/img/shots/review.webp" alt="合规评审界面：三分类结论、条款依据与整改记录" loading="lazy" />
-          <figcaption>界面实拍 · 单版与双版都可评审 · 结论统一为三种</figcaption>
+          <div class="evidence__bar"><span>app.visionqa / 数据看板</span><span class="evidence__tag">metrics-2026-12</span></div>
+          <img src="/assets/img/shots/metrics.webp" alt="数据看板：播放、成本、每万播放与违规率" loading="lazy" />
+          <figcaption>界面实拍 · 公开指标按天回填 · 采不到写「未采集」</figcaption>
         </figure>
 
         <div class="review-notes" data-reveal>
           <article class="note note--block">
             <header><span class="note__no">01</span><span class="note__sev">不通过</span></header>
-            <h3>口播里出现了绝对化用语</h3>
-            <p>字幕与口播同时出现「全网最低价」，命中广告法第九条。结论先于修辞：先给区域，再给条款，最后才谈怎么改。</p>
-            <footer><span>示例 · bbox 0.61 / 0.38 / 0.08 / 0.30</span><span>锚点</span></footer>
+            <h3>单条内容的账</h3>
+            <p>11.3w 播放、每万播放 ¥0.42，同批里最省的一条；下一轮预算优先给它，而不是凭印象挑。</p>
+            <footer><span>示例 · 播放 113,737</span><span>成本</span></footer>
           </article>
           <article class="note note--warn">
             <header><span class="note__no">02</span><span class="note__sev">需确认</span></header>
-            <h3>资质文件缺一页</h3>
-            <p>食品经营许可证只传了正面，缺有效期限那页。这是「能不能接」的判断，交给人工，不替人拍板。</p>
-            <footer><span>示例 · 缺 1 页</span><span>人工判断</span></footer>
+            <h3>一周的账</h3>
+            <p>本周 12 条内容里 3 条违规率超过 2%，先停投流，整改后重新上线；阈值写在规则里，不临时改口径。</p>
+            <footer><span>示例 · 违规率 2.4%</span><span>阈值</span></footer>
           </article>
           <article class="note note--muted">
             <header><span class="note__no">—</span><span class="note__sev">无法判断</span></header>
-            <h3>这一帧的细节不够</h3>
-            <p>只有缩略图分辨率，看不清包装上的批准文号。证据不足就不生成结论，等原片进来。</p>
+            <h3>采不到的指标</h3>
+            <p>平台没给的字段就写「未采集」，不拿估算填表，也不拿别人的数据充自己的。</p>
             <footer><span>evidence missing</span><span>不猜</span></footer>
           </article>
           <div class="review-legend">
-            <span><i class="legend-dot legend-dot--red"></i>不通过</span>
-            <span><i class="legend-dot legend-dot--amber"></i>需人工确认</span>
-            <span><i class="legend-dot legend-dot--muted"></i>无法判断</span>
+            <span><i class="legend-dot legend-dot--red"></i>复投</span>
+            <span><i class="legend-dot legend-dot--amber"></i>观察</span>
+            <span><i class="legend-dot legend-dot--muted"></i>未采集</span>
           </div>
         </div>
       </div>
@@ -307,7 +355,8 @@
           <h2 class="h2" data-reveal>交出去的不是一句<br />「应该没问题」。</h2>
         </div>
         <div class="section__side" data-reveal>
-          <p>评审按规则交单：结论、条款依据、整改建议写在同一份评审单上。哪一条没过、为什么没过，都能回看。</p>
+          <p>评审按规则交单：结论、条款依据、整改建议写在同一份评审单上。平台规则改版后，旧评审单会自动标「需复核」，不拿旧结论糊弄人。</p>
+          <p>下面这段就是评审单本身。看不懂 JSON 也没关系，它只回答四件事：判成什么、依据哪条、哪里要改、谁来复查。</p>
         </div>
       </div>
 
@@ -315,12 +364,14 @@
         <div class="code-card deliver__spec">
           <div class="code-card__bar">
             <span>review-1 / review.json</span>
-            <button class="copy-btn copy-btn--dark" type="button" data-copy='{"mode":"compliance-1","sample":"douyin/春日白色连衣裙","rules":["ad-law-9","ad-law-17","platform-douyin","industry-food"],"verdict":"manual","hits":3,"accept":["evidence-with-region","clause-and-version","actionable-fix","recheck-record"]}'>复制</button>
+            <button class="copy-btn copy-btn--dark" type="button" data-copy='{"mode":"compliance-1","sample":"douyin/春日白色连衣裙","rules":["ad-law-9","ad-law-17","platform-douyin","industry-food"],"rules_version":"平台规则 v3.2 · 2026-12-07","verdict":"manual","hits":3,"accept":["evidence-with-region","clause-and-version","actionable-fix","recheck-record"]}'>复制</button>
           </div>
           <pre><code><span class="c-p">{</span>
   <span class="c-k">"mode"</span><span class="c-p">:</span> <span class="c-s">"compliance-1"</span><span class="c-p">,</span>
   <span class="c-k">"sample"</span><span class="c-p">:</span> <span class="c-s">"douyin / 春日白色连衣裙"</span><span class="c-p">,</span>
   <span class="c-k">"rules"</span><span class="c-p">:</span> <span class="c-p">[</span><span class="c-s">"ad-law-9"</span><span class="c-p">,</span> <span class="c-s">"ad-law-17"</span><span class="c-p">,</span> <span class="c-s">"platform-douyin"</span><span class="c-p">,</span> <span class="c-s">"industry-food"</span><span class="c-p">],</span>
+  <span class="c-k">"rules_version"</span><span class="c-p">:</span> <span class="c-s">"平台规则 v3.2 · 2026-12-07"</span><span class="c-p">,</span>
+  <span class="c-k">"recheck"</span><span class="c-p">:</span> <span class="c-s">"规则变更后自动进复核队列"</span><span class="c-p">,</span>
   <span class="c-k">"verdict"</span><span class="c-p">:</span> <span class="c-s">"manual"</span><span class="c-p">,</span>
   <span class="c-k">"hits"</span><span class="c-p">:</span> <span class="c-n">3</span><span class="c-p">,</span>
   <span class="c-k">"accept"</span><span class="c-p">:</span> <span class="c-p">{</span>
@@ -339,10 +390,11 @@
             <li><i aria-hidden="true">✓</i><div><b>违规点必须给出区域</b><span>没有坐标的命中，整改无法复核。</span></div></li>
             <li><i aria-hidden="true">✓</i><div><b>条款与版本可点开</b><span>依据要能追溯到原文与生效版本。</span></div></li>
             <li><i aria-hidden="true">✓</i><div><b>整改建议必须可执行</b><span>「注意合规」这类废话直接打回。</span></div></li>
+            <li><i aria-hidden="true">✓</i><div><b>规则随平台更新</b><span>平台改一条规则，相关评审单自动进复核队列。</span></div></li>
           </ul>
           <div class="deliver__manifest">
             <span>manifest.json</span>
-            <code>rules=12 · hits=3 · manual=2 · 生效 2026-06-01</code>
+            <code>rules=12 · 平台规则 v3.2 · 复核队列 3</code>
           </div>
           <p class="deliver__note">评审器 v1 只给判定与整改建议，不替人签字；review.json 如实写 <code>reviewer=rule+vision</code>，人工复核意见单独记。</p>
         </div>
@@ -369,8 +421,8 @@
         </article>
         <article>
           <span class="boundary__no">03</span>
-          <h3>Beta 边界</h3>
-          <p>规则库与逐帧检测仍在 Beta，仅管理员可用；自动通过不等于监管认可，争议要人看。</p>
+          <h3>规则有版本</h3>
+          <p>判定以当时的条款版本为准；平台改规则后，旧评审单会标「需复核」，不自动改写历史结论。</p>
         </article>
         <article>
           <span class="boundary__no">04</span>
@@ -418,7 +470,7 @@
     <nav class="footer__links" aria-label="页脚导航">
       <a href="#workbench">工作台</a>
       <a href="#pipeline">流水线</a>
-      <a href="#review">合规评审</a>
+      <a href="#review">数据看板</a>
       <a href="https://github.com/dingchenhui0618-arch/VisionQA" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
     <p class="footer__meta">© 2026 VisionQA · v0.9.361 · 浙ICP备2026105233号-1</p>

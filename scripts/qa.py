@@ -43,19 +43,18 @@ async def main():
         # nav tone over the white hero
         results["nav_tone_top"] = await page.evaluate("({tone: document.querySelector('.nav').dataset.tone, body: document.body.dataset.navTone, heroBg: getComputedStyle(document.querySelector('.hero')).backgroundColor})")
 
-        cards = await page.evaluate("""() => {
-          const list = [...document.querySelectorAll('.hero__card')];
-          return {count: list.length, revealed: list.filter(c=>c.classList.contains('is-in')).length};
+        results["hero_bento"] = await page.evaluate("""() => {
+          const list = [...document.querySelectorAll('.hero__bento .bento')];
+          const host = document.querySelector('.hero__bento');
+          const box = host.getBoundingClientRect();
+          return {
+            count: list.length,
+            revealed: host.classList.contains('is-revealed'),
+            columns: getComputedStyle(host).gridTemplateColumns.split(' ').length,
+            width: Math.round(box.width),
+            insideHero: !!host.closest('.hero--light')
+          };
         }""")
-        results["hero_cards"] = cards
-        heroBox = await (await page.query_selector(".hero--stage")).bounding_box()
-        await page.mouse.move(heroBox["x"] + heroBox["width"] * 0.55, heroBox["y"] + 700)
-        await page.wait_for_timeout(700)
-        results["hero_tilt"] = await page.evaluate("""() => {
-          const t = [...document.querySelectorAll('.hero__card')].map(c=>c.style.transform).filter(Boolean);
-          return t.some(v => v && !v.includes('matrix(1, 0, 0, 1') && v !== '');
-        }""")
-        await page.mouse.move(10, 10)
 
         # contact sheet (second screen)
         await page.evaluate("document.querySelector('#gallery').scrollIntoView()")

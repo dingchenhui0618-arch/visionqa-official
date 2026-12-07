@@ -74,41 +74,6 @@
     ],
     "imgs": [
       {
-        "src": "/assets/img/reel/radar.svg",
-        "ok": true,
-        "alt": "违禁词扫描"
-      },
-      {
-        "src": "/assets/img/reel/templates.svg",
-        "ok": true,
-        "alt": "规则库"
-      },
-      {
-        "src": "/assets/img/reel/replicate.svg",
-        "ok": true,
-        "alt": "条款比对"
-      },
-      {
-        "src": "/assets/img/reel/studio.svg",
-        "ok": true,
-        "alt": "证据截图"
-      },
-      {
-        "src": "/assets/img/reel/review.svg",
-        "ok": true,
-        "alt": "合规评审"
-      },
-      {
-        "src": "/assets/img/reel/metrics.svg",
-        "ok": true,
-        "alt": "风险看板"
-      },
-      {
-        "src": "/assets/img/reel/delivery.svg",
-        "ok": true,
-        "alt": "评审单"
-      },
-      {
         "src": "/assets/img/shots/home.webp",
         "ok": true,
         "alt": "评审台首页：待审样本、规则库与最近评审"
@@ -116,7 +81,7 @@
       {
         "src": "/assets/img/shots/radar.webp",
         "ok": true,
-        "alt": "违禁词扫描：全文与逐帧命中列表"
+        "alt": "违禁词扫描：文本与画面的命中列表"
       },
       {
         "src": "/assets/img/shots/flow.webp",
@@ -139,16 +104,16 @@
         "alt": "风险看板：命中数、风险等级与整改状态"
       },
       {
-        "src": "/assets/img/shots/review.webp",
+        "src": "/assets/img/shots/metrics.webp",
         "ok": true,
-        "alt": "合规评审界面：三分类结论、条款依据与整改记录"
+        "alt": "数据看板：播放、成本、每万播放与违规率"
       }
     ],
     "title": "VisionQA — 有据可查的合规评审工作台",
     "overflow": 0,
-    "height": 8269,
+    "height": 8092,
     "waveW": 1440,
-    "waveH": 1248,
+    "waveH": 1152,
     "sections": [
       "top",
       "gallery",
@@ -167,11 +132,13 @@
     "body": "light",
     "heroBg": "rgb(255, 255, 255)"
   },
-  "hero_cards": {
-    "count": 7,
-    "revealed": 7
+  "hero_bento": {
+    "count": 5,
+    "revealed": true,
+    "columns": 6,
+    "width": 1120,
+    "insideHero": true
   },
-  "hero_tilt": true,
   "gallery": {
     "sectionHeight": 1000,
     "viewport": 1000,
@@ -192,14 +159,14 @@
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 12,
+  "gallery_frames_advance": 14,
   "sheet_transform": {
     "inline": true,
-    "computed": "matrix3d(0.990539, -9.04334e-05, -0.0085371, 3.90355e-06, 1.68513e-05, 0.990539, -0.00853756, 3.90376e-06, 0.00861878, 0.00861832, 0.999926, -0.000457212, 0, 20.1044, 0, 1)"
+    "computed": "matrix3d(0.993657, -8.20729e-05, -0.00673115, 3.54198e-06, 2.73728e-05, 0.993647, -0.00807474, 4.24899e-06, 0.00677441, 0.00812573, 0.999944, -0.000526178, 0, 13.4841, 0, 1)"
   },
   "scroll_bottom": {
-    "y": 7269,
-    "max": 7269
+    "y": 7092,
+    "max": 7092
   },
   "nav_current": 1,
   "mobile_menu": {
@@ -216,7 +183,7 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 2,
+    "frames": 1,
     "visibleCards": 18
   },
   "widths": {

@@ -7,24 +7,24 @@
 @font-face { font-family: "Geist"; src: url("/assets/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; }
 @font-face { font-family: "Geist Mono"; src: url("/assets/fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; }
-html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #07080a; color: #f2f1ec; font-family: "Geist", "PingFang SC", "Microsoft YaHei", sans-serif; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #080808; color: #f1f1f1; font-family: "Geist", "PingFang SC", "Microsoft YaHei", sans-serif; }
 .wrap { position: relative; width: 1200px; height: 630px; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; }
-.glow { position: absolute; right: -180px; top: -260px; width: 900px; height: 900px; background: radial-gradient(circle, rgba(110,120,255,.16), transparent 62%); }
+.glow { position: absolute; right: -180px; top: -260px; width: 900px; height: 900px; background: radial-gradient(circle, rgba(128, 128, 128,.16), transparent 62%); }
 .grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(circle at 68% 40%, #000, transparent 72%); }
 .brand { position: relative; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 620; letter-spacing: -.03em; }
 .brand svg { width: 26px; height: 26px; }
 .copy { position: relative; max-width: 640px; }
-.kicker { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .1em; color: #777c86; text-transform: uppercase; }
+.kicker { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .1em; color: #7c7c7c; text-transform: uppercase; }
 h1 { margin: 18px 0 0; font-size: 72px; line-height: .98; letter-spacing: -.07em; font-weight: 520; }
-h1 span { color: #cfcec5; }
-p { margin: 22px 0 0; max-width: 520px; color: #989ca4; font-size: 18px; line-height: 1.65; }
-.foot { position: relative; display: flex; align-items: center; justify-content: space-between; font-family: "Geist Mono", monospace; font-size: 10px; letter-spacing: .04em; color: #5f646d; }
-.panel { position: absolute; right: 64px; top: 132px; width: 424px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; overflow: hidden; background: #0a0b0e; box-shadow: 0 40px 100px rgba(0,0,0,.48); }
+h1 span { color: #cecece; }
+p { margin: 22px 0 0; max-width: 520px; color: #9c9c9c; font-size: 18px; line-height: 1.65; }
+.foot { position: relative; display: flex; align-items: center; justify-content: space-between; font-family: "Geist Mono", monospace; font-size: 10px; letter-spacing: .04em; color: #646464; }
+.panel { position: absolute; right: 64px; top: 132px; width: 424px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; overflow: hidden; background: #0b0b0b; box-shadow: 0 40px 100px rgba(0,0,0,.48); }
 .panel img { width: 100%; height: auto; display: block; }
-.panel .bar { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.1); font-family: "Geist Mono", monospace; font-size: 9px; color: #777c86; }
+.panel .bar { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.1); font-family: "Geist Mono", monospace; font-size: 9px; color: #7c7c7c; }
 .dots { display: flex; gap: 4px; }
-.dots i { width: 6px; height: 6px; border-radius: 50%; background: #2c3037; }
-.verdict { position: absolute; right: 14px; top: 54px; padding: 5px 8px; border: 1px solid rgba(127,224,168,.3); border-radius: 4px; background: rgba(10,11,14,.84); color: #7fe0a8; font-family: "Geist Mono", monospace; font-size: 9px; letter-spacing: .04em; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: #303030; }
+.verdict { position: absolute; right: 14px; top: 54px; padding: 5px 8px; border: 1px solid rgba(199, 199, 199,.3); border-radius: 4px; background: rgba(11, 11, 11,.84); color: #c7c7c7; font-family: "Geist Mono", monospace; font-size: 9px; letter-spacing: .04em; }
 </style>
 </head>
 <body>

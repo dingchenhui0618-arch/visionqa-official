@@ -135,48 +135,6 @@
     window.addEventListener("resize", resizeWaves);
   }
 
-  /* hero card wall tilt */
-  const wall = doc.querySelector("[data-wall]");
-  if (heroStage && wall) {
-    const cards = Array.from(wall.querySelectorAll("[data-tilt]"));
-    const reduceTilt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    cards.forEach((card, i) => {
-      card.style.setProperty("--d", 260 + i * 70 + "ms");
-      window.requestAnimationFrame(() => window.requestAnimationFrame(() => card.classList.add("is-in")));
-    });
-    if (!reduceTilt) {
-      const state = cards.map(() => ({ rx: 0, ry: 0 }));
-      let pointer = { x: 0, y: 0, active: false };
-      let tiltRaf = 0;
-      heroStage.addEventListener("pointermove", (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        pointer.active = true;
-      });
-      heroStage.addEventListener("pointerleave", () => { pointer.active = false; });
-      const tick = () => {
-        const stageW = Math.max(480, heroStage.clientWidth);
-        const stageH = Math.max(480, heroStage.clientHeight);
-        cards.forEach((card, i) => {
-          let targetRx = 0, targetRy = 0;
-          if (pointer.active) {
-            const r = card.getBoundingClientRect();
-            const cx = r.left + r.width / 2;
-            const cy = r.top + r.height / 2;
-            targetRy = Math.max(-18, Math.min(18, ((pointer.x - cx) / stageW) * 25));
-            targetRx = Math.max(-18, Math.min(18, (-(pointer.y - cy) / stageH) * 25));
-          }
-          const s = state[i];
-          s.rx += (targetRx - s.rx) * 0.12;
-          s.ry += (targetRy - s.ry) * 0.12;
-          card.style.transform = "rotateX(" + s.rx.toFixed(2) + "deg) rotateY(" + s.ry.toFixed(2) + "deg)";
-        });
-        tiltRaf = window.requestAnimationFrame(tick);
-      };
-      tiltRaf = window.requestAnimationFrame(tick);
-    }
-  }
-
   /* contact sheet tilt */
   const sheet = doc.querySelector("[data-sheet]");
   if (sheet) {
