@@ -43,18 +43,19 @@ async def main():
         # nav tone over the white hero
         results["nav_tone_top"] = await page.evaluate("({tone: document.querySelector('.nav').dataset.tone, body: document.body.dataset.navTone, heroBg: getComputedStyle(document.querySelector('.hero')).backgroundColor})")
 
-        results["hero_bento"] = await page.evaluate("""() => {
-          const list = [...document.querySelectorAll('.hero__bento .bento')];
-          const host = document.querySelector('.hero__bento');
-          const box = host.getBoundingClientRect();
-          return {
-            count: list.length,
-            revealed: host.classList.contains('is-revealed'),
-            columns: getComputedStyle(host).gridTemplateColumns.split(' ').length,
-            width: Math.round(box.width),
-            insideHero: !!host.closest('.hero--light')
-          };
+        cards = await page.evaluate("""() => {
+          const list = [...document.querySelectorAll('.hero__card')];
+          return {count: list.length, revealed: list.filter(c=>c.classList.contains('is-in')).length};
         }""")
+        results["hero_cards"] = cards
+        heroBox = await (await page.query_selector(".hero--stage")).bounding_box()
+        await page.mouse.move(heroBox["x"] + heroBox["width"] * 0.55, heroBox["y"] + 700)
+        await page.wait_for_timeout(700)
+        results["hero_tilt"] = await page.evaluate("""() => {
+          const t = [...document.querySelectorAll('.hero__card')].map(c=>c.style.transform).filter(Boolean);
+          return t.some(v => v && !v.includes('matrix(1, 0, 0, 1') && v !== '');
+        }""")
+        await page.mouse.move(10, 10)
 
         # contact sheet (second screen)
         await page.evaluate("document.querySelector('#gallery').scrollIntoView()")
@@ -88,19 +89,27 @@ async def main():
           return b - a;
         }""")
 
-        sheet = await page.query_selector("[data-sheet]")
-        if sheet:
-            await sheet.scroll_into_view_if_needed()
-            await page.wait_for_timeout(600)
-            box = await sheet.bounding_box()
-            await page.mouse.move(box["x"] + box["width"] * 0.2, box["y"] + box["height"] * 0.2)
-            await page.mouse.move(box["x"] + box["width"] * 0.8, box["y"] + box["height"] * 0.8, steps=8)
+        # 02 工作台：六颗胶囊必须能真的切面板（活的前端示意，不是截图）
+        await page.evaluate("document.querySelector('#workbench').scrollIntoView()")
+        await page.wait_for_timeout(500)
+        before = await page.evaluate("document.querySelector('[data-mock-title]').textContent.trim()")
+        tabs = await page.query_selector_all("[data-wb-tab]")
+        if tabs:
+            await tabs[3].click()
             await page.wait_for_timeout(300)
-            results["sheet_transform"] = await page.evaluate("""() => {
-              const el = document.querySelector('[data-sheet]');
-              return { inline: el.style.transform.length > 0, computed: getComputedStyle(el).transform };
-            }""")
-            await page.mouse.move(10, 10)
+        results["workbench_tabs"] = await page.evaluate("""() => {
+          const on = [...document.querySelectorAll('[data-wb-tab]')].filter(t=>t.getAttribute('aria-selected')==='true');
+          return {
+            tabs: document.querySelectorAll('[data-wb-tab]').length,
+            active: on.length,
+            label: document.querySelector('[data-wb-label]').textContent.trim(),
+            title: document.querySelector('[data-mock-title]').textContent.trim(),
+            rows: document.querySelectorAll('.mock__row').length,
+            bg: getComputedStyle(document.querySelector('#workbench')).backgroundColor,
+            navTone: document.querySelector('.nav').dataset.tone
+          };
+        }""")
+        results["workbench_tabs"]["before"] = before
 
         # 指针压在联系表上滚轮，必须能一路滚到底（旧 bundle 会劫持滚轮）
         await page.evaluate("document.querySelector('#gallery').scrollIntoView()")

@@ -6,27 +6,31 @@
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/shots/home.webp",
+          "src": "/assets/img/reel/radar.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/radar.webp",
+          "src": "/assets/img/reel/templates.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/flow.webp",
+          "src": "/assets/img/reel/replicate.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/canvas.webp",
+          "src": "/assets/img/reel/studio.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/review.webp",
+          "src": "/assets/img/reel/review.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/metrics.webp",
+          "src": "/assets/img/reel/metrics.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/delivery.svg",
           "ok": true
         },
         {
@@ -60,27 +64,31 @@
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/shots/home.webp",
+          "src": "/assets/img/reel/radar.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/radar.webp",
+          "src": "/assets/img/reel/templates.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/flow.webp",
+          "src": "/assets/img/reel/replicate.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/canvas.webp",
+          "src": "/assets/img/reel/studio.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/review.webp",
+          "src": "/assets/img/reel/review.svg",
           "ok": true
         },
         {
-          "src": "/assets/img/shots/metrics.webp",
+          "src": "/assets/img/reel/metrics.svg",
+          "ok": true
+        },
+        {
+          "src": "/assets/img/reel/delivery.svg",
           "ok": true
         },
         {

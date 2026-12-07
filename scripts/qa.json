@@ -56,10 +56,6 @@
         "ok": true
       },
       {
-        "href": "#pipeline",
-        "ok": true
-      },
-      {
         "href": "#workbench",
         "ok": true
       },
@@ -74,34 +70,39 @@
     ],
     "imgs": [
       {
-        "src": "/assets/img/shots/home.webp",
+        "src": "/assets/img/reel/radar.svg",
         "ok": true,
-        "alt": "评审台首页：待审样本、规则库与最近评审"
+        "alt": "违禁词扫描"
       },
       {
-        "src": "/assets/img/shots/radar.webp",
+        "src": "/assets/img/reel/templates.svg",
         "ok": true,
-        "alt": "违禁词扫描：文本与画面的命中列表"
+        "alt": "规则库"
       },
       {
-        "src": "/assets/img/shots/flow.webp",
+        "src": "/assets/img/reel/replicate.svg",
         "ok": true,
-        "alt": "规则比对：法条与平台规则逐条核对"
+        "alt": "条款比对"
       },
       {
-        "src": "/assets/img/shots/canvas.webp",
+        "src": "/assets/img/reel/studio.svg",
         "ok": true,
-        "alt": "证据截图：命中区域框选与原图对照"
+        "alt": "证据截图"
       },
       {
-        "src": "/assets/img/shots/review.webp",
+        "src": "/assets/img/reel/review.svg",
         "ok": true,
-        "alt": "合规评审：三分类结论与条款依据"
+        "alt": "合规评审"
       },
       {
-        "src": "/assets/img/shots/metrics.webp",
+        "src": "/assets/img/reel/metrics.svg",
         "ok": true,
-        "alt": "风险看板：命中数、风险等级与整改状态"
+        "alt": "风险看板"
+      },
+      {
+        "src": "/assets/img/reel/delivery.svg",
+        "ok": true,
+        "alt": "评审单"
       },
       {
         "src": "/assets/img/shots/metrics.webp",
@@ -111,9 +112,9 @@
     ],
     "title": "VisionQA — 有据可查的合规评审工作台",
     "overflow": 0,
-    "height": 8092,
+    "height": 8209,
     "waveW": 1440,
-    "waveH": 1152,
+    "waveH": 1231,
     "sections": [
       "top",
       "gallery",
@@ -132,13 +133,11 @@
     "body": "light",
     "heroBg": "rgb(255, 255, 255)"
   },
-  "hero_bento": {
-    "count": 5,
-    "revealed": true,
-    "columns": 6,
-    "width": 1120,
-    "insideHero": true
+  "hero_cards": {
+    "count": 7,
+    "revealed": 7
   },
+  "hero_tilt": true,
   "gallery": {
     "sectionHeight": 1000,
     "viewport": 1000,
@@ -159,14 +158,20 @@
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 14,
-  "sheet_transform": {
-    "inline": true,
-    "computed": "matrix3d(0.993657, -8.20729e-05, -0.00673115, 3.54198e-06, 2.73728e-05, 0.993647, -0.00807474, 4.24899e-06, 0.00677441, 0.00812573, 0.999944, -0.000526178, 0, 13.4841, 0, 1)"
+  "gallery_frames_advance": 16,
+  "workbench_tabs": {
+    "tabs": 6,
+    "active": 1,
+    "label": "app.visionqa / 证据截图",
+    "title": "证据截图",
+    "rows": 3,
+    "bg": "rgb(246, 246, 246)",
+    "navTone": "light",
+    "before": "评审台"
   },
   "scroll_bottom": {
-    "y": 7092,
-    "max": 7092
+    "y": 7209,
+    "max": 7209
   },
   "nav_current": 1,
   "mobile_menu": {
@@ -183,7 +188,7 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 1,
+    "frames": 4,
     "visibleCards": 18
   },
   "widths": {
