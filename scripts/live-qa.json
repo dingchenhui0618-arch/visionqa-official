@@ -6,34 +6,6 @@
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/reel/radar.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/templates.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/replicate.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/studio.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/review.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/metrics.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/delivery.svg",
-          "ok": true
-        },
-        {
           "src": "/assets/img/shots/home.webp",
           "ok": true
         },
@@ -58,7 +30,7 @@
           "ok": true
         },
         {
-          "src": "/assets/img/shots/review.webp",
+          "src": "/assets/img/shots/metrics.webp",
           "ok": true
         }
       ],
@@ -88,34 +60,6 @@
       "unrevealed": 0,
       "imgs": [
         {
-          "src": "/assets/img/reel/radar.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/templates.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/replicate.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/studio.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/review.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/metrics.svg",
-          "ok": true
-        },
-        {
-          "src": "/assets/img/reel/delivery.svg",
-          "ok": true
-        },
-        {
           "src": "/assets/img/shots/home.webp",
           "ok": true
         },
@@ -140,7 +84,7 @@
           "ok": true
         },
         {
-          "src": "/assets/img/shots/review.webp",
+          "src": "/assets/img/shots/metrics.webp",
           "ok": true
         }
       ],
