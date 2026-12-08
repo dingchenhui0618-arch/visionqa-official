@@ -755,8 +755,8 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 /* 护栏上先走右、再走回左；左脚一滑掉到输入框，再从面板顶上掉回护栏，站起来接着走 */
 @keyframes crab-walk {
   0%   { left: 0; top: 2px; transform: rotate(0deg); opacity: 1; }
-  20%  { left: calc(100% - var(--cw)); top: 2px; transform: rotate(0deg); }
-  27%  { left: calc(100% - var(--cw)); top: 2px; transform: rotate(-3deg); }
+  20%  { left: calc(100% - var(--cw) - 58px); top: 2px; transform: rotate(0deg); }
+  27%  { left: calc(100% - var(--cw) - 58px); top: 2px; transform: rotate(-3deg); }
   45%  { left: 0; top: 2px; transform: rotate(0deg); }
   50%  { left: 0; top: 2px; transform: rotate(7deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.55); }
   54%  { left: 4px; top: calc(100% - 62px); transform: rotate(52deg); opacity: 1; }
