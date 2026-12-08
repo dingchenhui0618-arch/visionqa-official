@@ -112,7 +112,7 @@
     ],
     "title": "VisionQA — 有据可查的合规评审工作台",
     "overflow": 0,
-    "height": 8209,
+    "height": 8219,
     "waveW": 1440,
     "waveH": 1231,
     "sections": [
@@ -158,20 +158,26 @@
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 16,
+  "gallery_frames_advance": 18,
   "workbench_tabs": {
     "tabs": 6,
     "active": 1,
-    "label": "app.visionqa / 证据截图",
+    "label": "证据截图",
+    "crumbs": "app.visionqa / 证据截图",
     "title": "证据截图",
     "rows": 3,
     "bg": "rgb(246, 246, 246)",
     "navTone": "light",
     "before": "评审台"
   },
+  "workbench_tilt": {
+    "moved": true,
+    "reset": true,
+    "value": "matrix3d(0.999835, -0.000123545, -0.01815, 1.5125e-05, 0, 0."
+  },
   "scroll_bottom": {
-    "y": 7209,
-    "max": 7209
+    "y": 7219,
+    "max": 7219
   },
   "nav_current": 1,
   "mobile_menu": {
@@ -188,7 +194,7 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 4,
+    "frames": 0,
     "visibleCards": 18
   },
   "widths": {

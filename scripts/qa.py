@@ -103,6 +103,7 @@ async def main():
             tabs: document.querySelectorAll('[data-wb-tab]').length,
             active: on.length,
             label: document.querySelector('[data-wb-label]').textContent.trim(),
+            crumbs: document.querySelector('.wb__host').textContent.trim() + ' / ' + document.querySelector('[data-wb-label]').textContent.trim(),
             title: document.querySelector('[data-mock-title]').textContent.trim(),
             rows: document.querySelectorAll('.mock__row').length,
             bg: getComputedStyle(document.querySelector('#workbench')).backgroundColor,
@@ -110,6 +111,18 @@ async def main():
           };
         }""")
         results["workbench_tabs"]["before"] = before
+        # 跟手卡片：指针移动后必须有 transform，离开归零
+        card = await page.query_selector("[data-wb-tilt]")
+        if card:
+            cb = await card.bounding_box()
+            await page.mouse.move(cb["x"] + cb["width"] * 0.3, cb["y"] + cb["height"] * 0.3)
+            await page.mouse.move(cb["x"] + cb["width"] * 0.7, cb["y"] + cb["height"] * 0.6, steps=6)
+            await page.wait_for_timeout(240)
+            moved = await page.evaluate("getComputedStyle(document.querySelector('[data-wb-tilt]')).transform")
+            await page.mouse.move(8, 8)
+            await page.wait_for_timeout(420)
+            after = await page.evaluate("getComputedStyle(document.querySelector('[data-wb-tilt]')).transform")
+            results["workbench_tilt"] = {"moved": moved != "none" and "matrix" in moved, "reset": after == "none" or after == "matrix(1, 0, 0, 1, 0, 0)", "value": moved[:60]}
 
         # 指针压在联系表上滚轮，必须能一路滚到底（旧 bundle 会劫持滚轮）
         await page.evaluate("document.querySelector('#gallery').scrollIntoView()")
