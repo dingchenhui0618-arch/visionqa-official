@@ -112,7 +112,7 @@
     ],
     "title": "VisionQA — 有据可查的合规评审工作台",
     "overflow": 0,
-    "height": 8206,
+    "height": 8336,
     "waveW": 1440,
     "waveH": 1231,
     "sections": [
@@ -158,14 +158,14 @@
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 16,
+  "gallery_frames_advance": 14,
   "workbench_tabs": {
     "tabs": 6,
     "active": 1,
     "label": "无限画布",
     "crumbs": "app.visionqa / 无限画布",
     "title": "无限画布",
-    "blocks": 2,
+    "blocks": 1,
     "bg": "rgb(246, 246, 246)",
     "navTone": "light",
     "before": "爆款雷达"
@@ -173,11 +173,11 @@
   "workbench_tilt": {
     "moved": true,
     "reset": true,
-    "value": "matrix3d(0.999835, -0.000123545, -0.01815, 1.5125e-05, 0, 0."
+    "value": "matrix3d(0.999835, -0.000126713, -0.01815, 1.5125e-05, 0, 0."
   },
   "scroll_bottom": {
-    "y": 7206,
-    "max": 7206
+    "y": 7336,
+    "max": 7336
   },
   "nav_current": 1,
   "mobile_menu": {
@@ -194,7 +194,7 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 2,
+    "frames": 1,
     "visibleCards": 18
   },
   "widths": {

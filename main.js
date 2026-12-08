@@ -205,6 +205,65 @@
       tilt.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
     }
 
+    const radarRows = [
+      ["01", "白色连衣裙 · 一镜到底的版型演示", "3.2w", "播放", "1.2k", "点赞"],
+      ["02", "家居布艺 · 三次对比镜头", "2.6w", "播放", "980", "收藏"],
+      ["03", "面料特写 · 口播带节奏", "1.9w", "播放", "760", "评论"],
+      ["04", "同款不同色 · 五套穿搭", "1.4w", "播放", "620", "转发"]
+    ].map((r) =>
+      '<div class="rdr__row"><span class="rdr__no">' + r[0] + '</span><span class="rdr__t">' + r[1] + '</span>' +
+      '<span class="rdr__n"><b>' + r[2] + '</b> ' + r[3] + '</span>' +
+      '<span class="rdr__n rdr__n--alt"><b>' + r[4] + '</b> ' + r[5] + '</span>' +
+      '<span class="rdr__act">拆解</span></div>'
+    ).join("");
+
+    const chat = [
+      ["CC", "Claude Code", "11:02", "白色连衣裙这组检索回来了 37 条，我按前三秒的钩子分成三类。"],
+      ["CX", "Codex", "11:05", "拆解任务已经跑完：钩子、分镜和依据都写进模板库了，可以直接套。"],
+      ["WB", "WorkBuddy", "11:07", "要不要我按 9:16 重排一版分镜？素材我已经拉进画布了。"],
+      ["豆", "豆包", "11:09", "口播我改短了两句，现在 12 秒，念下来不赶。"],
+      ["DS", "DeepSeek", "11:12", "先改合规那两条命中，不然大概率限流，改完再发。"]
+    ].map((m) =>
+      '<div class="rms__msg"><span class="rms__av">' + m[0] + '</span><div><b>' + m[1] + '</b><i>' + m[2] + '</i><p>' + m[3] + '</p></div></div>'
+    ).join("");
+
+    const rooms = [
+      ["电", "电商选题房", "5 个智能体 · 3 条未读", true],
+      ["素", "素材复刻房", "2 个智能体", false],
+      ["合", "合规答疑房", "1 个智能体", false]
+    ].map((r) =>
+      '<div class="rms__room' + (r[3] ? " on" : "") + '"><span class="rms__av">' + r[0] + '</span><div><b>' + r[1] + '</b><i>' + r[2] + '</i></div></div>'
+    ).join("");
+
+    const clips = [
+      ["01 主图 · 白色连衣裙", "00:04"],
+      ["02 分镜 · 三次对比", "00:08"],
+      ["03 成片 · 竖版 9:16", "00:12"],
+      ["04 口播 · 短句版", "00:12"],
+      ["05 封面 · 文字占比 10%", "00:02"],
+      ["06 复刻 · 同款不同色", "00:15"]
+    ].map((c) =>
+      '<figure class="crt__clip"><div class="crt__film"><span class="crt__play"><i></i></span><span class="crt__dur">' + c[1] + '</span></div>' +
+      '<figcaption><b>' + c[0] + '</b></figcaption></figure>'
+    ).join("");
+
+    const hits = [
+      ["红线", "block", "命中平台红线词：「全网最低价」", "《广告法》第九条：禁止使用「国家级 / 最高级 / 最佳」等绝对化用语", "改：换成「本次活动价」"],
+      ["红线", "block", "出现站外导流：「加微 · 私信领券」", "抖音社区规范：不得引导站外交易或私域导流", "改：删掉导流口播与字幕"],
+      ["整改", "fix", "没有标注 AI 生成", "抖音 / 小红书 2025 年起要求对 AI 生成内容做显著标识", "改：发布时勾选「AI 生成」"],
+      ["整改", "fix", "封面文字占比 26%（建议 ≤ 20%）", "各平台封面规范：文字面积不超过封面 1/5", "改：缩到 18% 以内"]
+    ].map((h) =>
+      '<div class="rev__hit rev__hit--' + h[1] + '"><i>' + h[0] + '</i><b>' + h[2] + '</b><p>' + h[3] + '</p><em>' + h[4] + '</em></div>'
+    ).join("");
+
+    const tableRows = [
+      ["春日白色连衣裙 · 种草图", "抖音 · 小红书", "250", "0 秒", "可发布", "5.1 万", "48.83"],
+      ["坚果礼盒 15s · 开箱", "小红书", "180", "15 秒", "需修改", "2.4 万", "75.00"]
+    ].map((r) =>
+      '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="is-num">' + r[2] + '</td><td class="is-num">' + r[3] + '</td>' +
+      '<td>' + r[4] + '</td><td class="is-num">' + r[5] + '</td><td class="is-num">' + r[6] + '</td></tr>'
+    ).join("");
+
     const PANELS = [
       {
         page: "爆款雷达",
@@ -213,37 +272,31 @@
         html:
           '<div class="rdr__search"><span class="rdr__q">白色连衣裙 · 家居布艺</span>' +
           '<span class="rdr__pf"><i class="on">抖音</i><i>小红书</i></span><span class="rdr__go">检索</span></div>' +
-          '<div class="rdr__list">' +
-            '<div class="rdr__row"><span class="rdr__no">01</span><span class="rdr__t">白色连衣裙 · 一镜到底的版型演示</span><span class="rdr__n"><b>3.2w</b> 播放</span><span class="rdr__n rdr__n--alt"><b>1.2k</b> 点赞</span><span class="rdr__act">拆解</span></div>' +
-            '<div class="rdr__row"><span class="rdr__no">02</span><span class="rdr__t">家居布艺 · 三次对比镜头</span><span class="rdr__n"><b>2.6w</b> 播放</span><span class="rdr__n rdr__n--alt"><b>980</b> 收藏</span><span class="rdr__act">拆解</span></div>' +
-            '<div class="rdr__row"><span class="rdr__no">03</span><span class="rdr__t">面料特写 · 口播带节奏</span><span class="rdr__n"><b>1.9w</b> 播放</span><span class="rdr__n rdr__n--alt"><b>760</b> 评论</span><span class="rdr__act">拆解</span></div>' +
-          '</div>' +
+          '<div class="rdr__list">' + radarRows + '</div>' +
           '<div class="rdr__deco"><span class="rdr__dk">拆解任务</span>' +
             '<span class="rdr__steps"><i>pending</i><i>parsing</i><i class="on">ready</i></span>' +
             '<span class="rdr__out">产出：钩子 · 分镜 · 拆解依据</span></div>' +
-          '<p class="rdr__note">检索取平台原始互动数；拆解是把一条的口播或分镜贴进来，跑成可改的脚本模板——不加这一步，检索到的只是一条链接。</p>'
+          '<div class="rdr__hist"><span>白色连衣裙</span><span>家居布艺</span><span>夏季新品</span><em>历史只存条件，点一下填回表单</em></div>' +
+          '<p class="mock__hint">每次检索 2 积分，检索失败原路退回；示例结果不扣积分。拆解出来的模板可以反复套，不另扣检索费。</p>'
       },
       {
         page: "智能体接入",
-        kicker: "ROOMS · 配对码接入",
-        chip: "Beta",
+        kicker: "ROOMS · 多智能体同房",
+        chip: "Beta · 5 个已接入",
         html:
-          '<div class="mag">' +
-            '<div class="mag__rooms">' +
-              '<div class="mag__room on"><span>电商选题房</span><i>3 个智能体</i></div>' +
-              '<div class="mag__room"><span>素材复刻房</span><i>1 个智能体</i></div>' +
-              '<div class="mag__room"><span>合规答疑房</span><i>未接入</i></div>' +
-            '</div>' +
-            '<div class="mag__pair"><p class="mag__k">房间配对码</p><p class="mag__code">7419 23</p>' +
-              '<p class="mag__hint">外部 Agent 用配对码换令牌、走 MCP 进房间，读得到模板就能直接复刻。人说的话与智能体说的话在同一条时间线上。</p>' +
-              '<div class="mag__agents"><span>Claude Code</span><span>Cursor</span><span>CLI</span><span>MCP</span></div>' +
+          '<div class="rms">' +
+            '<div class="rms__list">' + rooms + '</div>' +
+            '<div class="rms__thread">' +
+              '<div class="rms__head"><b>电商选题房</b><span class="rms__pair">配对码 7419 23</span></div>' +
+              '<div class="rms__msgs">' + chat + '</div>' +
+              '<div class="rms__compose"><span>说点什么…</span><button>发送</button></div>' +
             '</div>' +
           '</div>'
       },
       {
         page: "快捷创作",
         kicker: "STUDIO · 对话 / 生图 / 生视频",
-        chip: "已自建对话预设",
+        chip: "样片 6 条",
         html:
           '<div class="crt__compose"><span class="crt__input">写一句：给谁看、卖什么、几秒、什么调性…</span><span class="crt__send">生成</span></div>' +
           '<div class="crt__params">' +
@@ -253,48 +306,51 @@
             '<span class="crt__p"><i>画质</i>标准</span>' +
             '<span class="crt__p"><i>参考</i>我的资产 · 1</span>' +
           '</div>' +
-          '<div class="crt__out">' +
-            '<div class="crt__card on">01 主图</div>' +
-            '<div class="crt__card">02 分镜</div>' +
-            '<div class="crt__card">03 成片</div>' +
-          '</div>'
+          '<div class="crt__grid">' + clips + '</div>' +
+          '<p class="crt__note">样片是渲染出来的占位动效，不是真视频；成片出来后可按 9:16 / 16:9 重排。</p>'
       },
       {
         page: "无限画布",
         kicker: "BOARD · 自由摆放",
-        chip: "排队位 2",
+        chip: "3 节点 · 排队 2",
         html:
-          '<div class="cvs">' +
-            '<svg class="cvs__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
-              '<path d="M 12 34 C 24 34, 26 52, 40 52" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-              '<path d="M 12 72 C 24 72, 26 52, 40 52" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-              '<path d="M 40 52 C 54 52, 58 32, 74 32" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-              '<path d="M 40 52 C 54 52, 58 72, 74 72" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-            '</svg>' +
-            '<div class="cvs__node" style="left:12%;top:34%">素材 01</div>' +
-            '<div class="cvs__node" style="left:12%;top:72%">商品图 03</div>' +
-            '<div class="cvs__node on" style="left:40%;top:52%">分镜 02</div>' +
-            '<div class="cvs__node" style="left:74%;top:32%">出图 · 4 张</div>' +
-            '<div class="cvs__node" style="left:74%;top:72%">出视频 · 12s</div>' +
-          '</div>' +
-          '<div class="cvs__status"><span>画布：电商 A</span><span>已连通</span><span>出图就地发生</span><span>专注</span></div>'
+          '<div class="cvsx">' +
+            '<div class="cvsx__bar"><span class="cvsx__logo"><i></i>VisionQA Canvas</span><span class="cvsx__ver">v2.0.9.7</span>' +
+              '<span class="cvsx__crumb">默认画布</span><span class="cvsx__meta">3 节点</span>' +
+              '<span class="cvsx__btns"><i>导入</i><i>写笔记</i><i>专注</i><i>新窗口</i></span></div>' +
+            '<div class="cvsx__body">' +
+              '<div class="cvsx__rail"><i>+</i><i>▭</i><i>◇</i><i>◯</i><i>◈</i><i>⚙</i></div>' +
+              '<div class="cvsx__canvas">' +
+                '<svg class="cvsx__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+                  '<path d="M 20 40 C 32 40, 34 34, 46 34" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 46 34 C 58 34, 60 62, 72 62" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                '</svg>' +
+                '<div class="cvsx__card" style="left:20%;top:42%;transform:translate(-50%,-50%)">主题<div class="cvsx__ph"></div></div>' +
+                '<div class="cvsx__card cvsx__card--on" style="left:46%;top:34%;transform:translate(-50%,-50%)">分镜 02</div>' +
+                '<div class="cvsx__card" style="left:72%;top:62%;transform:translate(-50%,-50%)">素材 01<div class="cvsx__ph"></div></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cvsx__foot">画布：默认 · 已连通 · 出图就地发生<em><i>100%</i><i>适应</i><i>全屏</i></em></div>' +
+          '</div>'
       },
       {
         page: "合规评审",
         kicker: "REVIEW · 能不能发",
-        chip: "3 项命中",
+        chip: "4 项命中",
         html:
           '<div class="rev">' +
-            '<div class="rev__card"><span class="rev__verdict">需人工确认</span><span class="rev__count">红线词 · 违禁表述 · 站外导流 · AI 标识 · 时长与比例</span>' +
-              '<div class="rev__meta"><span>抖音</span><span>9:16 · 15s</span></div>' +
-              '<div class="rev__acts"><span class="on">改完再审</span><span>仍要发布</span></div>' +
+            '<div class="rev__form">' +
+              '<div class="rev__row"><i>平台</i><span class="on">抖音</span><span>小红书</span><span>视频号</span></div>' +
+              '<div class="rev__row"><i>类型</i><span class="on">短视频</span><span>图文</span><span>纯文案</span></div>' +
+              '<div class="rev__row"><i>参数</i><span>9:16</span><span>15s</span><span>标题 22 字</span></div>' +
+              '<div class="rev__verdict"><b>不可发布</b><em>2 项红线 · 2 项整改</em>' +
+                '<p>命中平台红线或法规禁止项，发出去大概率被拒审。</p>' +
+                '<div class="rev__acts"><span class="on">改完再审</span><span>仍要发布</span></div>' +
+              '</div>' +
             '</div>' +
-            '<div class="rev__hits">' +
-              '<div class="rev__hit"><i>01</i><b>绝对化用语「全网最低价」</b><em>广告法 9 条</em></div>' +
-              '<div class="rev__hit"><i>02</i><b>资质缺 1 页 · 食品经营许可</b><em>行业规则</em></div>' +
-              '<div class="rev__hit"><i>03</i><b>AI 生成内容未标识</b><em>平台规则 3.2</em></div>' +
-            '</div>' +
-          '</div>'
+            '<div class="rev__hits">' + hits + '</div>' +
+          '</div>' +
+          '<div class="rev__hist">最近判定<span>12-08 11:02 · 不可发布</span><span>12-07 18:20 · 可发布</span><span>12-06 09:41 · 需修改</span></div>'
       },
       {
         page: "数据看板",
@@ -302,20 +358,16 @@
         chip: "本周 12 条",
         html:
           '<div class="mtr__kpis">' +
-            '<div class="mtr__kpi"><i>总播放</i><b>113,737</b></div>' +
-            '<div class="mtr__kpi"><i>每万播放成本</i><b>¥0.42</b></div>' +
-            '<div class="mtr__kpi"><i>未采集</i><b>1</b></div>' +
+            '<div class="mtr__kpi"><i>总播放</i><b>5.1 万</b><span>已采集 2 / 3 条链接，只算采到的部分</span></div>' +
+            '<div class="mtr__kpi"><i>总成本</i><b>250</b><span>积分 · 评分 · 工作流消耗</span></div>' +
+            '<div class="mtr__kpi"><i>每万播放成本</i><b>48.83</b><span>播放为 0 或未采集时不显示</span></div>' +
           '</div>' +
-          '<div class="mtr__chart" aria-hidden="true">' +
-            '<i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:68%"></i>' +
-            '<i style="--h:58%"></i><i class="on" style="--h:86%"></i><i style="--h:74%"></i><i style="--h:62%"></i>' +
-            '<i style="--h:48%"></i><i style="--h:56%"></i><i style="--h:40%"></i><i style="--h:70%"></i>' +
-          '</div>' +
-          '<div class="mtr__rows">' +
-            '<div class="mtr__row"><span>春日白色连衣裙 · 抖音</span><b>11.3w</b><i>¥0.42 / 万</i></div>' +
-            '<div class="mtr__row"><span>坚果礼盒 15s · 小红书</span><b>4.8w</b><i>¥0.71 / 万</i></div>' +
-            '<div class="mtr__row"><span>IP 设定板 · 视频号</span><b>未采集</b><i>—</i></div>' +
-          '</div>'
+          '<div class="mtr__head"><b>作品表现</b><span>2 条作品 · 2 / 3 条链接已采集</span></div>' +
+          '<table class="mtr__table"><thead><tr><th>作品</th><th>平台</th><th class="is-num">成本</th><th class="is-num">时长</th><th>发布风险</th><th class="is-num">播放</th><th class="is-num">每万成本</th></tr></thead>' +
+          '<tbody>' + tableRows + '</tbody></table>' +
+          '<div class="mtr__cand"><b>待确认的候选：手冲咖啡入门 · 水温 92 度的理由</b><span>18.2 万播放 · 1.3 万赞</span><button>确认收录</button></div>' +
+          '<div class="mtr__empty">还有 1 条链接没采到数据，采不到的写「未采集」，不估算<button>立即检索</button></div>' +
+          '<p class="mock__hint">指标按天从平台公开数据回填；播放为 0 或未采集时不参与每万播放成本的计算。</p>'
       }
     ];
 
@@ -344,7 +396,7 @@
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         e.preventDefault();
         const step = e.key === "ArrowRight" ? 1 : wbTabs.length - 1;
-        const next = wbTabs[(i + step) % wbTabs.length];
+        const next = wbTabs[(step + i) % wbTabs.length];
         next.focus();
         next.click();
       });
