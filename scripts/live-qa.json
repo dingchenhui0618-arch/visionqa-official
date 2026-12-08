@@ -32,14 +32,10 @@
         {
           "src": "/assets/img/reel/delivery.svg",
           "ok": true
-        },
-        {
-          "src": "/assets/img/shots/metrics.webp",
-          "ok": true
         }
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-      "h1": "先过合规，\n再谈爆款。",
+      "h1": "每一帧，\n都有依据。",
       "scrollBottom": true
     },
     "hero": {
@@ -90,14 +86,10 @@
         {
           "src": "/assets/img/reel/delivery.svg",
           "ok": true
-        },
-        {
-          "src": "/assets/img/shots/metrics.webp",
-          "ok": true
         }
       ],
       "font": "Geist, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-      "h1": "先过合规，\n再谈爆款。",
+      "h1": "每一帧，\n都有依据。",
       "scrollBottom": true
     },
     "hero": {

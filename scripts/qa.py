@@ -134,7 +134,7 @@ async def main():
         await page.wait_for_timeout(700)
         results["scroll_bottom"] = await page.evaluate("() => ({y: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight})")
 
-        await page.evaluate("document.querySelector('#review').scrollIntoView()")
+        await page.evaluate("document.querySelector('#compliance').scrollIntoView()")
         await page.wait_for_timeout(400)
         results["nav_current"] = await page.evaluate("document.querySelectorAll('[data-nav-link][aria-current=\"true\"]').length")
 

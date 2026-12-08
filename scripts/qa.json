@@ -20,15 +20,15 @@
         "ok": true
       },
       {
-        "href": "#review",
+        "href": "#replicate",
         "ok": true
       },
       {
-        "href": "#delivery",
+        "href": "#compliance",
         "ok": true
       },
       {
-        "href": "#boundaries",
+        "href": "#about",
         "ok": true
       },
       {
@@ -40,19 +40,19 @@
         "ok": true
       },
       {
-        "href": "#review",
+        "href": "#replicate",
         "ok": true
       },
       {
-        "href": "#delivery",
+        "href": "#compliance",
         "ok": true
       },
       {
-        "href": "#boundaries",
+        "href": "#about",
         "ok": true
       },
       {
-        "href": "#pipeline",
+        "href": "#workbench",
         "ok": true
       }
     ],
@@ -60,57 +60,52 @@
       {
         "src": "/assets/img/reel/radar.svg",
         "ok": true,
-        "alt": "违禁词扫描"
+        "alt": "爆款雷达"
       },
       {
         "src": "/assets/img/reel/templates.svg",
         "ok": true,
-        "alt": "规则库"
+        "alt": "模板库"
       },
       {
         "src": "/assets/img/reel/replicate.svg",
         "ok": true,
-        "alt": "条款比对"
+        "alt": "一键复刻"
       },
       {
         "src": "/assets/img/reel/studio.svg",
         "ok": true,
-        "alt": "证据截图"
+        "alt": "快捷创作"
       },
       {
         "src": "/assets/img/reel/review.svg",
         "ok": true,
-        "alt": "合规评审"
+        "alt": "合规审核"
       },
       {
         "src": "/assets/img/reel/metrics.svg",
         "ok": true,
-        "alt": "风险看板"
+        "alt": "数据看板"
       },
       {
         "src": "/assets/img/reel/delivery.svg",
         "ok": true,
-        "alt": "评审单"
-      },
-      {
-        "src": "/assets/img/shots/metrics.webp",
-        "ok": true,
-        "alt": "数据看板：播放、成本、每万播放与违规率"
+        "alt": "交付清单"
       }
     ],
     "title": "VisionQA — 有据可查的合规评审工作台",
     "overflow": 0,
-    "height": 8313,
+    "height": 8484,
     "waveW": 1440,
-    "waveH": 1231,
+    "waveH": 1171,
     "sections": [
       "top",
       "gallery",
       "workbench",
       "pipeline",
-      "review",
-      "delivery",
-      "boundaries",
+      "replicate",
+      "compliance",
+      "about",
       "access"
     ]
   },
@@ -146,7 +141,7 @@
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 14,
+  "gallery_frames_advance": 13,
   "workbench_tabs": {
     "tabs": 6,
     "active": 1,
@@ -164,8 +159,8 @@
     "value": "matrix3d(0.999835, -0.000123545, -0.01815, 1.5125e-05, 0, 0."
   },
   "scroll_bottom": {
-    "y": 7313,
-    "max": 7313
+    "y": 7484,
+    "max": 7484
   },
   "nav_current": 1,
   "mobile_menu": {
@@ -182,7 +177,7 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 2,
+    "frames": 0,
     "visibleCards": 18
   },
   "widths": {
