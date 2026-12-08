@@ -954,9 +954,9 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 .wb__tab[aria-selected="true"] { background: #0a0a0b; border-color: #0a0a0b; color: #ffffff; }
 .wb__tab:focus-visible { outline: 2px solid #0a0a0b; outline-offset: 2px; }
 .wb__tab i { font-family: var(--font-mono); font-size: 9px; font-style: normal; opacity: 0.55; }
-.wb__stats { width: 100%; margin-top: var(--space-16); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--wb-line); text-align: left; }
-.wb__stat { padding: var(--space-8) var(--space-6) 0 0; }
-.wb__stat + .wb__stat { border-left: 1px solid var(--wb-line); padding-left: var(--space-6); }
+.wb__stats { width: 100%; max-width: 1040px; margin-top: var(--space-16); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--wb-line); text-align: left; }
+.wb__stat { padding: var(--space-8) var(--space-6) 0; }
+.wb__stat + .wb__stat { border-left: 1px solid var(--wb-line); }
 .wb__stat h3 { margin-top: 6px; font-size: 15px; font-weight: 560; color: #0a0a0b; }
 .wb__stat p { margin-top: var(--space-3); color: #5f5f5f; font-size: 13px; line-height: 1.75; }
 .wb__kicker { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; color: #8a8a8a; text-transform: uppercase; }
