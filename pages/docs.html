@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>文档 · VisionQA</title>
+<meta name="description" content="VisionQA 文档：六个工作面怎么用、一键复刻的 Spec 与四步协议、合规审核判定口径、数据看板怎么算、积分与配额怎么走。" />
+<meta name="theme-color" content="#080808" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://visionqa.dionysusding.cn/docs/" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="doc-page">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="nav nav--page" data-nav>
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="VisionQA 首页"><svg class="brand__mark" viewBox="0 0 256 256" aria-hidden="true"><path d="M38 78V38h40v16H54v24Z" fill="currentColor"/><path d="M178 178h24v-24h16v40h-40Z" fill="currentColor"/><circle cx="136" cy="116" r="49" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="20"/><path d="M48 82h27l37 59 37-59h27l-52 90h-24Z" fill="currentColor"/><path d="M151 149l39 39-15 15-39-39Z" fill="currentColor"/></svg><span class="brand__word">VisionQA</span></a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="/#workbench">功能</a>
+      <a href="/docs/" aria-current="true">文档</a>
+      <a href="/#about">关于</a>
+    </nav>
+    <div class="nav__right">
+      <a class="btn btn--small btn--accent" href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单" data-menu-toggle><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <a href="/#workbench">功能</a>
+    <a href="/docs/">文档</a>
+    <a href="/#about">关于</a>
+    <a href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
+  </div>
+</header>
+
+<div class="docs">
+  <aside class="docs__side" aria-label="文档目录">
+    <p class="docs__group">开始</p>
+    <a href="#start" data-doc-link>注册与进入</a>
+    <a href="#surfaces" data-doc-link>六个工作面</a>
+
+    <p class="docs__group">机制</p>
+    <a href="#replicate" data-doc-link>一键复刻</a>
+    <a href="#compliance" data-doc-link>合规审核</a>
+    <a href="#metrics" data-doc-link>数据看板口径</a>
+    <a href="#credits" data-doc-link>积分与配额</a>
+
+    <p class="docs__group">帮助</p>
+    <a href="#faq" data-doc-link>常见问题</a>
+    <a href="#limits" data-doc-link>边界与安全</a>
+    <a class="docs__cta" href="/survey/">填一份调研问卷 →</a>
+  </aside>
+
+  <main class="docs__main" id="main">
+    <p class="docs__kicker">VISIONQA · 文档</p>
+    <h1>文档</h1>
+    <p class="docs__lede">工作台的每一屏在做什么、判定怎么出、积分怎么算。看完这一页，你能把一条内容从找参考跑到看数据。</p>
+    <p class="docs__meta">公开测试 · 文档随产品更新 · 最后更新 2026-12-08</p>
+
+    <section id="start">
+      <h2>注册与进入</h2>
+      <ul>
+        <li>用邮箱或手机号注册，验证码一次性有效、有冷却与试错上限；建议顺手开两步验证。</li>
+        <li>登录后进的是<b>工作台首页</b>，六个入口在同一屏：爆款雷达、模板库、快捷创作、无限画布、合规审核、数据看板。</li>
+        <li>这里还有一个房间可以接入你自己的智能体：8 位配对码换令牌，智能体按只读 / 写操作分级，写操作要你逐次批准。</li>
+      </ul>
+    </section>
+
+    <section id="surfaces">
+      <h2>六个工作面</h2>
+      <table class="doc-table">
+        <thead><tr><th>工作面</th><th>做什么</th><th>产出</th></tr></thead>
+        <tbody>
+          <tr><td>爆款雷达</td><td>按平台与关键词检索公开内容，看标题、作者、时长、播放、点赞、评论、转发、收藏</td><td>链接与拆解结果（不下载、不转存原片）</td></tr>
+          <tr><td>模板库</td><td>把内容拆成脚本骨架与分镜：段落、时长、台词、画面、运镜；保留版本历史与公共模板</td><td>可复用的脚本与分镜，可直接开成作品</td></tr>
+          <tr><td>一键复刻</td><td>写一张 Spec 下单，本机执行器领任务、逐步上报</td><td>成片 + manifest 清单</td></tr>
+          <tr><td>快捷创作</td><td>一句话出图出视频，比例、画质、时长、分辨率都能改；参考图可沿用</td><td>图片 / 视频素材</td></tr>
+          <tr><td>无限画布</td><td>素材自由摆放，出图出片就地发生</td><td>画布与节点产物</td></tr>
+          <tr><td>合规审核</td><td>选平台、填内容，按平台规则逐条判定</td><td>判定 + 依据 + 整改建议</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="replicate">
+      <h2>一键复刻</h2>
+      <p>复刻不是把别人的片子下下来改。平台侧写 Spec，本机执行器按这张单子干活，每一步都留记录。</p>
+      <h3>Spec 字段</h3>
+      <table class="doc-table">
+        <thead><tr><th>字段</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td><code>source</code></td><td>来源平台与时长，只能引用公开链接</td></tr>
+          <tr><td><code>intent</code></td><td>想复刻成什么，一句话写清楚</td></tr>
+          <tr><td><code>budget</code></td><td>这次允许多少积分、多少次工具调用</td></tr>
+          <tr><td><code>steps</code></td><td>要跑的步骤（分镜 / 出帧 / 预览…）</td></tr>
+          <tr><td><code>deliverables</code></td><td>交付物（final.mp4、manifest.json）</td></tr>
+          <tr><td><code>accept</code></td><td>验收断言：步数、体积上限、容器、首帧非黑</td></tr>
+        </tbody>
+      </table>
+      <h3>四步落地</h3>
+      <ol>
+        <li><b>写 Spec，先 dry-run</b>：全 strict 校验、错误带 path；写错在 dry-run 就被挡下——不开任务、不扣费、不落盘。</li>
+        <li><b>执行器领任务，租约 10 分钟</b>：配对码换令牌后领任务；租约超时自动回收，重领有上限。</li>
+        <li><b>逐步上报，四重预算闸</b>：claim / heartbeat / step / tools 四个接口；工具调用受「注册表开关 + spec 白名单 + 次数上限 + 积分预算」四重约束。</li>
+        <li><b>交片校验，过了才收</b>：前 5 步必须完成、≤ 64 MB、mp4 / h264、时长与比例、首帧非黑。</li>
+      </ol>
+      <p class="doc-note">执行器 v1 只出预览成片：分镜图定帧拼接，不是动效引擎——manifest 里如实写 <code>renderer=preview-montage</code>。执行器跑在你自己的机器上，不持有任何模型密钥。</p>
+    </section>
+
+    <section id="compliance">
+      <h2>合规审核</h2>
+      <p>选平台 → 填内容 → 判定能不能发。<b>这里只给判定，发不发由你决定</b>；选「仍要发布」会留痕。</p>
+      <h3>查什么</h3>
+      <ul>
+        <li><b>红线词</b>：按平台profile 的违禁词表逐条对，命中的词会直接标出来。</li>
+        <li><b>违禁表述</b>：绝对化用语、承诺性表述一类。</li>
+        <li><b>站外导流</b>：加微、私信领券这类写进画面或口播的行为。</li>
+        <li><b>AI 标识</b>：AI 生成内容需要显著标识。</li>
+        <li><b>时长与比例</b>：超出平台规格的会先被拦。</li>
+      </ul>
+      <h3>判定怎么给</h3>
+      <p>结论只有三种：<b>通过 / 需人工确认 / 不通过</b>。每条判断要指到画面上的具体区域；指不到证据的一律写「无法判断」，不给模糊结论。平台规则带版本，改版后旧判定标「需复核」，不自动改写历史结论。</p>
+    </section>
+
+    <section id="metrics">
+      <h2>数据看板口径</h2>
+      <ol>
+        <li>先<b>登记上线链接</b>（抖音、B站走登录态采集，知乎、头条、公众号粘贴后台表格，其余走浏览器扩展）。</li>
+        <li>平台按天采公开指标：总播放、总互动、粉丝合计，以及采集到的成本。</li>
+        <li>算<b>每万播放成本</b> = 花的积分 / 播放量 × 10000。播放为 0 或未采集时不算这个数。</li>
+        <li>采不到就写「未采集」，<b>不填 0、不估算</b>；候选匹配要先人工确认，避免把别人的数据算进自己的账。</li>
+      </ol>
+    </section>
+
+    <section id="credits">
+      <h2>积分与配额</h2>
+      <ul>
+        <li>积分账本记充值、扣费与退款，账目可逐笔对；跑失败的调用<b>全额退回</b>。</li>
+        <li>每月有额度上限，另有并发闸门，避免一个任务把额度吃光。</li>
+        <li>检索、拆解、出片、复刻各自有单价；Spec 里写死的 budget 是这次调用的硬上限。</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>常见问题</h2>
+      <h3>要自己拍吗？</h3>
+      <p>要。模板库给的是脚本与分镜结构，出成片要你用自己的素材拍或生成；平台不搬别人的原片。</p>
+      <h3>能自动发到平台吗？</h3>
+      <p>不能，也不打算做。工作台只到「能不能发」这一步，发布由你操作。</p>
+      <h3>数据多久回填？</h3>
+      <p>按天回填；当天采不到就是「未采集」，第二天补上，不会插值。</p>
+      <h3>可以把智能体接进来吗？</h3>
+      <p>可以。房间里用配对码换令牌，支持长轮询收件箱与 MCP 端点；写操作需要你逐次批准。</p>
+    </section>
+
+    <section id="limits">
+      <h2>边界与安全</h2>
+      <ul>
+        <li><b>密钥只在服务端</b>：上游密钥加密落库，接口只回掩码；执行器不持有模型密钥。</li>
+        <li><b>不转存原片</b>：只保存链接与结构，不下载、不转存来源平台的原片。</li>
+        <li><b>执行器 v1 只出预览成片</b>：分镜定帧拼接，不是动效引擎。</li>
+        <li><b>工作流仍是 Beta</b>：节点编排目前仅管理员可用。</li>
+        <li><b>不承诺 SLA</b>：公开测试阶段，可用性与数据保留以实际部署为准。</li>
+      </ul>
+      <p class="doc-note">有问题或建议：开 <a href="https://github.com/dingchenhui0618-arch/VisionQA/issues" target="_blank" rel="noreferrer">GitHub Issue</a>，或发邮件到 <a href="mailto:dingchenhui0618@gmail.com">dingchenhui0618@gmail.com</a>。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var menu = document.querySelector("[data-menu-toggle]");
+  var panel = document.querySelector("[data-mobile-menu]");
+  if (menu && panel) {
+    menu.addEventListener("click", function () {
+      var open = menu.getAttribute("aria-expanded") === "true";
+      menu.setAttribute("aria-expanded", String(!open));
+      panel.hidden = open;
+      document.body.classList.toggle("menu-open", !open);
+    });
+    panel.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") { menu.setAttribute("aria-expanded", "false"); panel.hidden = true; document.body.classList.remove("menu-open"); }
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll("[data-doc-link]"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if ("IntersectionObserver" in window && secs.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = "#" + en.target.id;
+        links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === id ? "true" : "false"); });
+      });
+    }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

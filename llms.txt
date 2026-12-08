@@ -1,19 +1,22 @@
 # VisionQA
 
-> 有据可查的合规评审工作台：收样本 → 拆风险 → 对规则 → 出证据 → 出结论 → 出评审单。
+> 每一帧，都有依据。六个工作面接成一条链，跑完一次能复用下一次；效果不靠感觉，靠播放说话。
 
 ## 事实
 
-- 产品：VisionQA Workbench（版本 0.9.361），线上 https://visionqa.cn
+- 产品：VisionQA Workbench（0.9.425），线上 https://visionqa.cn
 - 状态：公开测试中；备案 浙ICP备2026105233号-1
-- 结论只有三种：通过 / 需人工确认 / 不通过；每条判断带像素锚点与条款依据，依据不足写「无法判断」。
-- 六个工作面：收样本、拆风险（违禁词与极限词）、对规则（法条与平台规则）、出证据（区域截图）、出结论（三分类）、出评审单（整改复查）。
-- 评审器 v1 只给判定与整改建议，不替人签字（reviewer=rule+vision）；不承诺 SLA；规则库按版本发布，平台改规则后旧评审单自动进复核队列。
-- 只保存公开内容的链接与结构，不下载、不转存原片。
+- 链路六个环节：找参考（爆款雷达）→ 拆结构（模板库）→ 一键复刻（Spec + 本机执行器）→ 出片（快捷创作 / 无限画布）→ 合规审核 → 看数据（数据看板）。
+- 合规审核只给结论，只有三种：通过 / 需人工确认 / 不通过；每条判断要指到画面区域，指不到写「无法判断」；判定只判能不能发，发不发由用户决定。
+- 一键复刻：写 Spec（来源 / 意图 / 预算 / 步骤 / 交付物 / 验收断言）→ 执行器领任务（10 分钟租约）→ 逐步上报 → 交片校验（前 5 步完成、≤64 MB、mp4/h264、时长比例、首帧非黑）。执行器 v1 只出预览成片（分镜定帧拼接，manifest 写 renderer=preview-montage）。
+- 数据看板：登记上线链接 → 采公开指标（总播放 / 总互动 / 粉丝 / 成本）→ 算每万播放成本；采不到写「未采集」，不填 0、不估算。
+- 只保存公开内容的链接与结构，不下载、不转存原片；密钥只在服务端；不承诺 SLA；工作流仍是 Beta（仅管理员）。
 
 ## 链接
 
 - 官网：https://visionqa.dionysusding.cn/
+- 文档：https://visionqa.dionysusding.cn/docs/
+- 调研问卷：https://visionqa.dionysusding.cn/survey/
 - 工作台：https://visionqa.cn
 - 产品源码（PolyForm Noncommercial 1.0.0）：https://github.com/dingchenhui0618-arch/VisionQA
 - 官网源码：https://github.com/dingchenhui0618-arch/visionqa-official

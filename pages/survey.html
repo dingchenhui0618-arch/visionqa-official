@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>调研问卷 · VisionQA</title>
+<meta name="description" content="8 个问题，两分钟：帮我们把 VisionQA 工作台做对。你的答案只用来决定下一步做什么。" />
+<meta name="theme-color" content="#080808" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="form-page">
+
+<header class="nav nav--page" data-nav>
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="VisionQA 首页"><svg class="brand__mark" viewBox="0 0 256 256" aria-hidden="true"><path d="M38 78V38h40v16H54v24Z" fill="currentColor"/><path d="M178 178h24v-24h16v40h-40Z" fill="currentColor"/><circle cx="136" cy="116" r="49" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="20"/><path d="M48 82h27l37 59 37-59h27l-52 90h-24Z" fill="currentColor"/><path d="M151 149l39 39-15 15-39-39Z" fill="currentColor"/></svg><span class="brand__word">VisionQA</span></a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="/#workbench">功能</a>
+      <a href="/docs/">文档</a>
+      <a href="/#about">关于</a>
+    </nav>
+    <div class="nav__right">
+      <a class="btn btn--small btn--accent" href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单" data-menu-toggle><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <a href="/#workbench">功能</a>
+    <a href="/docs/">文档</a>
+    <a href="/#about">关于</a>
+    <a href="https://visionqa.cn" target="_blank" rel="noreferrer">进入工作台</a>
+  </div>
+</header>
+
+<main class="form-wrap">
+  <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>VISIONQA · 调研</p>
+  <h1 class="form-title">花两分钟，<br />帮我们把工作台做对。</h1>
+  <p class="form-lede">8 个问题。你的答案只用来决定我们下一步做什么——不公开、不转卖、不做广告画像。愿意留联系方式的话，我们会回你一封邮件。</p>
+
+  <form class="form" data-form novalidate>
+    <div class="form__body">
+      <fieldset class="q" data-q="role">
+        <legend><span class="q__no">01</span>你现在做什么？</legend>
+        <div class="q__opts">
+          <label class="opt"><input type="radio" name="role" value="内容运营" required /><span>内容运营</span></label>
+          <label class="opt"><input type="radio" name="role" value="编导 / 策划" required /><span>编导 / 策划</span></label>
+          <label class="opt"><input type="radio" name="role" value="剪辑 / 后期" required /><span>剪辑 / 后期</span></label>
+          <label class="opt"><input type="radio" name="role" value="投放 / 增长" required /><span>投放 / 增长</span></label>
+          <label class="opt"><input type="radio" name="role" value="团队负责人" required /><span>团队负责人</span></label>
+          <label class="opt"><input type="radio" name="role" value="都不是" required /><span>都不是</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="volume">
+        <legend><span class="q__no">02</span>团队每月出多少条短视频？</legend>
+        <div class="q__opts">
+          <label class="opt"><input type="radio" name="volume" value="10 条以内" required /><span>10 条以内</span></label>
+          <label class="opt"><input type="radio" name="volume" value="10–30 条" required /><span>10–30 条</span></label>
+          <label class="opt"><input type="radio" name="volume" value="30–100 条" required /><span>30–100 条</span></label>
+          <label class="opt"><input type="radio" name="volume" value="100 条以上" required /><span>100 条以上</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="pain">
+        <legend><span class="q__no">03</span>现在最花时间的是哪一环？ <em>最多选 2 项</em></legend>
+        <div class="q__opts">
+          <label class="opt"><input type="checkbox" name="pain" value="找选题" /><span>找选题</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="拆爆款结构" /><span>拆爆款结构</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="写脚本 / 分镜" /><span>写脚本 / 分镜</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="出片" /><span>出片</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="上线前审核" /><span>上线前审核</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="看数据复盘" /><span>看数据复盘</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="review">
+        <legend><span class="q__no">04</span>上线前怎么过审？</legend>
+        <div class="q__opts">
+          <label class="opt"><input type="radio" name="review" value="凭经验看一遍" required /><span>凭经验看一遍</span></label>
+          <label class="opt"><input type="radio" name="review" value="人工逐条查" required /><span>人工逐条查</span></label>
+          <label class="opt"><input type="radio" name="review" value="第三方审核服务" required /><span>第三方审核服务</span></label>
+          <label class="opt"><input type="radio" name="review" value="平台预审工具" required /><span>平台预审工具</span></label>
+          <label class="opt"><input type="radio" name="review" value="基本不审" required /><span>基本不审</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="reject">
+        <legend><span class="q__no">05</span>过去半年，被拒审或限流过几次？</legend>
+        <div class="q__opts">
+          <label class="opt"><input type="radio" name="reject" value="0 次" required /><span>0 次</span></label>
+          <label class="opt"><input type="radio" name="reject" value="1–2 次" required /><span>1–2 次</span></label>
+          <label class="opt"><input type="radio" name="reject" value="3 次以上" required /><span>3 次以上</span></label>
+          <label class="opt"><input type="radio" name="reject" value="不清楚" required /><span>不清楚</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="cycle">
+        <legend><span class="q__no">06</span>一条内容从选题到上线要多久？</legend>
+        <div class="q__opts">
+          <label class="opt"><input type="radio" name="cycle" value="1 天内" required /><span>1 天内</span></label>
+          <label class="opt"><input type="radio" name="cycle" value="1–3 天" required /><span>1–3 天</span></label>
+          <label class="opt"><input type="radio" name="cycle" value="3–7 天" required /><span>3–7 天</span></label>
+          <label class="opt"><input type="radio" name="cycle" value="一周以上" required /><span>一周以上</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="value">
+        <legend><span class="q__no">07</span>如果为工具付费，你最想买到什么？ <em>可多选</em></legend>
+        <div class="q__opts">
+          <label class="opt"><input type="checkbox" name="value" value="省时间" /><span>省时间</span></label>
+          <label class="opt"><input type="checkbox" name="value" value="少踩审核的坑" /><span>少踩审核的坑</span></label>
+          <label class="opt"><input type="checkbox" name="value" value="数据能复盘" /><span>数据能复盘</span></label>
+          <label class="opt"><input type="checkbox" name="value" value="模板能复用" /><span>模板能复用</span></label>
+          <label class="opt"><input type="checkbox" name="value" value="团队协作留痕" /><span>团队协作留痕</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="replicate">
+        <legend><span class="q__no">08</span>「把一条公开爆款拆成自己的片子」这套能力，对你有用吗？</legend>
+        <div class="q__opts">
+          <label class="opt"><input type="radio" name="replicate" value="很有用，现在就在做" required /><span>很有用，现在就在做</span></label>
+          <label class="opt"><input type="radio" name="replicate" value="有用，但还没试过" required /><span>有用，但还没试过</span></label>
+          <label class="opt"><input type="radio" name="replicate" value="不太确定" required /><span>不太确定</span></label>
+          <label class="opt"><input type="radio" name="replicate" value="用不上" required /><span>用不上</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="contact">
+        <legend><span class="q__no">09</span>愿意的话，留个联系方式 <em>选填</em></legend>
+        <input class="form__input" type="text" name="contact" placeholder="邮箱或微信，方便我们回你一封邮件" autocomplete="email" />
+      </fieldset>
+    </div>
+
+    <div class="form__foot">
+      <button class="btn btn--accent btn--large" type="submit">生成我的答案</button>
+      <p class="form__hint">提交后会把你的答案整理成一段文字：可以直接复制发给我们，也可以用邮件发出去。</p>
+    </div>
+  </form>
+
+  <section class="form-result" data-result hidden>
+    <h2>答案整理好了</h2>
+    <p class="form-result__lede">复制下面这段发邮件即可；也可以直接点「用邮件发送」，邮件正文已经填好。</p>
+    <pre class="form-result__text" data-result-text></pre>
+    <div class="form-result__acts">
+      <button class="btn btn--accent" type="button" data-copy-answer>复制答案</button>
+      <a class="btn btn--ghost" data-mail-link href="mailto:dingchenhui0618@gmail.com">用邮件发送</a>
+      <button class="btn btn--ghost" type="button" data-again>重填</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var menu = document.querySelector("[data-menu-toggle]");
+  var panel = document.querySelector("[data-mobile-menu]");
+  if (menu && panel) {
+    menu.addEventListener("click", function () {
+      var open = menu.getAttribute("aria-expanded") === "true";
+      menu.setAttribute("aria-expanded", String(!open));
+      panel.hidden = open;
+    });
+  }
+  var form = document.querySelector("[data-form]");
+  var result = document.querySelector("[data-result]");
+  var out = document.querySelector("[data-result-text]");
+  var mail = document.querySelector("[data-mail-link]");
+  var copyBtn = document.querySelector("[data-copy-answer]");
+  var again = document.querySelector("[data-again]");
+  var MAX_PICK = 2;
+
+  // 多选最多两项：超了就顶掉最早勾的那项
+  form.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.type !== "checkbox") return;
+    var group = form.querySelectorAll('input[type="checkbox"][name="' + el.name + '"]');
+    var picked = Array.prototype.filter.call(group, function (i) { return i.checked; });
+    if (picked.length > MAX_PICK) {
+      var oldest = picked.filter(function (i) { return i !== el; })[0];
+      if (oldest) oldest.checked = false;
+    }
+  });
+
+  var LABELS = { role: "角色", volume: "月产量", pain: "最花时间的环节", review: "过审方式", reject: "被拒审/限流", cycle: "选题到上线", value: "付费最想买到", replicate: "一键复刻的用处", contact: "联系方式" };
+  var ORDER = ["role", "volume", "pain", "review", "reject", "cycle", "value", "replicate", "contact"];
+  var NO = { role: "01", volume: "02", pain: "03", review: "04", reject: "05", cycle: "06", value: "07", replicate: "08", contact: "09" };
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var lines = ["VisionQA 调研", "——"];
+    ORDER.forEach(function (k) {
+      var picked = Array.prototype.filter.call(form.querySelectorAll('[name="' + k + '"]:checked'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+      if (k === "contact") {
+        var v = form.elements[k].value.trim();
+        picked = v ? [v] : ["（未填）"];
+      }
+      if (!picked.length) picked = ["（未选）"];
+      lines.push(NO[k] + " " + LABELS[k] + "：" + picked.join("、"));
+    });
+    lines.push("——", "提交于 " + new Date().toLocaleString("zh-CN"));
+    var text = lines.join("\n");
+    out.textContent = text;
+    mail.setAttribute("href", "mailto:dingchenhui0618@gmail.com?subject=" + encodeURIComponent("VisionQA 调研问卷") + "&body=" + encodeURIComponent(text));
+    result.hidden = false;
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = out.textContent;
+    var done = function () { copyBtn.textContent = "已复制"; setTimeout(function () { copyBtn.textContent = "复制答案"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); done(); }
+  });
+
+  again.addEventListener("click", function () {
+    result.hidden = true;
+    form.reset();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>

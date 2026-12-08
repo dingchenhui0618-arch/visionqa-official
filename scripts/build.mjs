@@ -12,6 +12,14 @@ for (const file of ["index.html", "404.html", "og.html", "styles.css", "main.js"
 }
 fs.cpSync(path.join(root, "assets"), path.join(dist, "assets"), { recursive: true });
 
+// 二级页面：pages/x.html -> /x/index.html（目录式 URL，nginx 的 $uri/ + index 直接命中）
+for (const [src2, out] of [["pages/docs.html", "docs/index.html"], ["pages/survey.html", "survey/index.html"]]) {
+  const from = path.join(root, src2);
+  if (!fs.existsSync(from)) continue;
+  fs.mkdirSync(path.dirname(path.join(dist, out)), { recursive: true });
+  fs.copyFileSync(from, path.join(dist, out));
+}
+
 // nginx 给静态资源发的是 30 天 immutable 缓存，改完样式/脚本必须换 URL，
 // 否则用户浏览器会一直跑旧 bundle（旧的联系表会劫持滚轮，页面就卡在第二屏）。
 const version = (file) =>
@@ -21,7 +29,7 @@ const assets = {
   "/main.js": version("main.js"),
   "/assets/contact-sheet.js": version("assets/contact-sheet.js"),
 };
-for (const page of ["index.html", "404.html", "og.html"]) {
+for (const page of ["index.html", "404.html", "og.html", "docs/index.html", "survey/index.html"]) {
   const file = path.join(dist, page);
   if (!fs.existsSync(file)) continue;
   let html = fs.readFileSync(file, "utf8");
