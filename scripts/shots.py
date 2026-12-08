@@ -91,6 +91,8 @@ async def main():
             page.on("pageerror", lambda e: errors.append(str(e)))
             await page.goto(BASE, wait_until="networkidle")
             await page.evaluate("document.querySelectorAll('img').forEach(i=>{i.loading='eager'})")
+            # 工作台会自动轮换，截图时先按住（派发 pointerenter 暂停，不触发倾斜）
+            await page.evaluate("document.querySelector('#workbench').dispatchEvent(new PointerEvent('pointerenter'))")
             await page.evaluate("document.querySelectorAll('[data-reveal]').forEach(e=>e.classList.add('is-revealed'))")
             await scroll_through(page)
             await page.wait_for_timeout(2400)
@@ -104,6 +106,7 @@ async def main():
         page = await ctx.new_page()
         await page.goto(BASE, wait_until="networkidle")
         await page.evaluate("document.querySelectorAll('img').forEach(i=>{i.loading='eager'})")
+        await page.evaluate("document.querySelector('#workbench').dispatchEvent(new PointerEvent('pointerenter'))")
         await page.wait_for_timeout(2600)
         await shot(page, path=rf"{OUT}\hero-workbench.png")
         await page.mouse.move(860, 820)

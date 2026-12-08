@@ -488,17 +488,39 @@
       if (i === 5) runCounters();
     };
 
+    const mock = q("[data-wb-mock]");
+    const stage = q("#workbench");
+    const SWAP_MS = 220;
+    let swapTimer = 0;
+    let autoTimer = 0;
+    let inView = false;
+    let holding = false;
+
+    const current = () => wbTabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+
+    /* 只在这一屏可见、且没被指针压住时轮换；每切一块重新计时 */
+    const sync = () => {
+      window.clearInterval(autoTimer);
+      autoTimer = 0;
+      if (!inView || holding || doc.hidden) return;
+      autoTimer = window.setInterval(() => go((current() + 1) % wbTabs.length), 2000);
+    };
+
+    /* 切一块：淡出 → 全透明时换内容 → 淡入，中间不闪 */
+    const go = (i) => {
+      if (i === current()) return;
+      wbTabs.forEach((t, k) => t.setAttribute("aria-selected", String(k === i)));
+      mock.classList.add("is-swapping");
+      window.clearTimeout(swapTimer);
+      swapTimer = window.setTimeout(() => {
+        render(i);
+        mock.classList.remove("is-swapping");
+      }, SWAP_MS);
+      sync();
+    };
+
     wbTabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => {
-        if (tab.getAttribute("aria-selected") === "true") return;
-        wbTabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
-        const mock = q("[data-wb-mock]");
-        mock.classList.add("is-swapping");
-        window.setTimeout(() => {
-          render(i);
-          mock.classList.remove("is-swapping");
-        }, 130);
-      });
+      tab.addEventListener("click", () => go(i));
       tab.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         e.preventDefault();
@@ -508,7 +530,28 @@
         next.click();
       });
     });
+
+    /* 鼠标移上去（或键盘焦点落进来）就停；移开再接着轮 */
+    stage.addEventListener("pointerenter", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      holding = true;
+      sync();
+    });
+    stage.addEventListener("pointerleave", () => { holding = false; sync(); });
+    stage.addEventListener("focusin", () => { holding = true; sync(); });
+    stage.addEventListener("focusout", () => { holding = false; sync(); });
+    doc.addEventListener("visibilitychange", sync);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        sync();
+      }, { threshold: 0.2 }).observe(stage);
+    } else {
+      inView = true;
+    }
+
     render(0);
+    sync();
   }
 
   /* copy buttons */

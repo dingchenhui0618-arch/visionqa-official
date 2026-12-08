@@ -695,7 +695,7 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
   color: #9a9a9a;
   white-space: nowrap;
 }
-.mock > * { transition: opacity 180ms var(--ease), transform 180ms var(--ease); }
+.mock > * { transition: opacity 220ms var(--ease), transform 220ms var(--ease); }
 .mock.is-swapping > * { opacity: 0; }
 .mock { padding: clamp(24px, 3.2vw, 44px) clamp(20px, 2.8vw, 40px) clamp(20px, 2.4vw, 34px); background: #ffffff; text-align: left; }
 .mock__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); }

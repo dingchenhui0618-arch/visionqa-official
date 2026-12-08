@@ -87,6 +87,7 @@ async def main():
             page.on("requestfailed", lambda r: failed.append(r.url))
             await page.goto(BASE, wait_until="networkidle", timeout=60000)
             await page.evaluate("document.querySelectorAll('img').forEach(i=>{i.loading='eager'})")
+            await page.evaluate("document.querySelector('#workbench').dispatchEvent(new PointerEvent('pointerenter'))")
             await page.evaluate("document.querySelectorAll('[data-reveal]').forEach(e=>e.classList.add('is-revealed'))")
             hero = await page.evaluate("({tone: document.querySelector('.nav').dataset.tone, bg: getComputedStyle(document.querySelector('.hero')).backgroundColor})")
             await scroll_through(page)
