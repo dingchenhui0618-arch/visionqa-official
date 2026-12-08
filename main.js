@@ -491,6 +491,7 @@
     const mock = q("[data-wb-mock]");
     const stage = q("#workbench");
     const SWAP_MS = 220;
+    const AUTO_MS = 5000;
     let swapTimer = 0;
     let autoTimer = 0;
     let inView = false;
@@ -503,7 +504,7 @@
       window.clearInterval(autoTimer);
       autoTimer = 0;
       if (!inView || holding || doc.hidden) return;
-      autoTimer = window.setInterval(() => go((current() + 1) % wbTabs.length), 2000);
+      autoTimer = window.setInterval(() => go((current() + 1) % wbTabs.length), AUTO_MS);
     };
 
     /* 切一块：淡出 → 全透明时换内容 → 淡入，中间不闪 */
@@ -518,6 +519,12 @@
       }, SWAP_MS);
       sync();
     };
+
+    /* 左右两侧的切换按钮：和胶囊同一个 go()，点完重新计时 */
+    const stepPrev = q("[data-wb-prev]");
+    const stepNext = q("[data-wb-next]");
+    if (stepPrev) stepPrev.addEventListener("click", () => go((current() - 1 + wbTabs.length) % wbTabs.length));
+    if (stepNext) stepNext.addEventListener("click", () => go((current() + 1) % wbTabs.length));
 
     wbTabs.forEach((tab, i) => {
       tab.addEventListener("click", () => go(i));
