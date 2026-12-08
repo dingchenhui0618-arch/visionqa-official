@@ -154,11 +154,11 @@
     "flowing": null
   },
   "gallery_debug": {
-    "alpha1": 18,
+    "alpha1": 14,
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 11,
+  "gallery_frames_advance": 14,
   "workbench_tabs": {
     "tabs": 6,
     "active": 1,
@@ -194,7 +194,7 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 4,
+    "frames": 2,
     "visibleCards": 18
   },
   "widths": {

@@ -187,8 +187,7 @@
   if (wbTabs.length) {
     const q = (sel) => doc.querySelector(sel);
 
-    /* 登录页那种「跟手卡片」：≤2.6° 倾角 + ≤6px 位移，指针离开归零，
-       系统开了减少动态效果就完全不跟手（不做缩放，文字不会变形） */
+    /* 登录页那种「跟手卡片」：≤2.6° 倾角 + ≤6px 位移，指针离开归零 */
     const tilt = q("[data-wb-tilt]");
     if (tilt && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const MAX_ROTATE = 2.6;
@@ -205,6 +204,86 @@
       tilt.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
     }
 
+    /* 每个面板自己的动效：切走时必须停，免得在隐藏节点上跑 */
+    let panelTimer = 0;
+    const stopPanel = () => {
+      if (panelTimer) { window.clearInterval(panelTimer); panelTimer = 0; }
+    };
+
+    /* A2：用户先发一句（右侧），五个智能体逐条回 */
+    const runChat = () => {
+      const msgs = Array.from(doc.querySelectorAll("[data-chat-msg]"));
+      if (!msgs.length) return;
+      const chat = doc.querySelector("[data-chat]");
+      let i = 0;
+      let hold = false;
+      const step = () => {
+        if (!chat || !chat.isConnected) { stopPanel(); return; }
+        if (i >= msgs.length) {
+          /* 最后一轮多停一拍再重来，清空后立刻放回用户那句，中间不留空白 */
+          if (!hold) { hold = true; return; }
+          hold = false;
+          msgs.forEach((m) => m.classList.add("is-hidden"));
+          i = 1;
+          msgs[0].classList.remove("is-hidden");
+          return;
+        }
+        msgs[i].classList.remove("is-hidden");
+        i += 1;
+      };
+      msgs.forEach((m) => m.classList.add("is-hidden"));
+      step();
+      panelTimer = window.setInterval(step, 1150);
+    };
+
+    /* B3：播放数从 0 涨到目标值，之后每隔一会儿跳一下 */
+    const runCounters = () => {
+      const els = Array.from(doc.querySelectorAll("[data-count]"));
+      if (!els.length) return;
+      const paint = (el, v) => {
+        const t = el.dataset.fmt;
+        if (t === "wan") el.textContent = (v / 10000).toFixed(1) + " 万";
+        else if (t === "num") el.textContent = Math.round(v).toLocaleString("en-US");
+        else if (t === "money") el.textContent = (v / 100).toFixed(2);
+        else el.textContent = String(v);
+      };
+      els.forEach((el) => {
+        const target = Number(el.dataset.count) || 0;
+        const t0 = performance.now();
+        const dur = 900;
+        const tick = (t) => {
+          if (!el.isConnected) return;
+          const p = Math.min(1, (t - t0) / dur);
+          paint(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+      });
+      const live = doc.querySelector("[data-live-plays]");
+      if (live) {
+        const perWan = doc.querySelector("[data-live-per-wan]");
+        let v = Number(live.dataset.count) || 0;
+        panelTimer = window.setInterval(() => {
+          if (!live.isConnected) { stopPanel(); return; }
+          v += 60 + Math.round(Math.random() * 260);
+          live.dataset.count = String(v);
+          paint(live, v);
+          if (perWan) perWan.textContent = ((Number(perWan.dataset.cost) || 0) * 10000 / v).toFixed(2);
+          live.classList.add("is-tick");
+          window.setTimeout(() => live.classList.remove("is-tick"), 260);
+        }, 2200);
+      }
+    };
+
+    const AV = {
+      claude: '<span class="rms__av rms__av--img" title="Claude Code"><img src="/assets/img/agents/claude.svg" alt="Claude Code" /></span>',
+      openai: '<span class="rms__av rms__av--img" title="Codex"><img src="/assets/img/agents/openai.svg" alt="Codex" /></span>',
+      deepseek: '<span class="rms__av rms__av--img" title="DeepSeek"><img src="/assets/img/agents/deepseek.svg" alt="DeepSeek" /></span>',
+      buddy: '<span class="rms__av rms__av--img rms__av--app" title="WorkBuddy"><img src="/assets/img/agents/workbuddy.png" alt="WorkBuddy" /></span>',
+      doubao: '<span class="rms__av rms__av--img rms__av--app" title="豆包"><img src="/assets/img/agents/doubao.png" alt="豆包" /></span>',
+      me: '<span class="rms__av" title="你">我</span>'
+    };
+
     const radarRows = [
       ["01", "白色连衣裙 · 一镜到底的版型演示", "3.2w", "播放", "1.2k", "点赞"],
       ["02", "家居布艺 · 三次对比镜头", "2.6w", "播放", "980", "收藏"],
@@ -217,22 +296,19 @@
       '<span class="rdr__act">拆解</span></div>'
     ).join("");
 
-    const AV = {
-      claude: '<span class="rms__av rms__av--img" title="Claude Code"><img src="/assets/img/agents/claude.svg" alt="Claude Code" /></span>',
-      openai: '<span class="rms__av rms__av--img" title="Codex"><img src="/assets/img/agents/openai.svg" alt="Codex" /></span>',
-      deepseek: '<span class="rms__av rms__av--img" title="DeepSeek"><img src="/assets/img/agents/deepseek.svg" alt="DeepSeek" /></span>',
-      buddy: '<span class="rms__av rms__av--mono" title="WorkBuddy">WB</span>',
-      doubao: '<span class="rms__av rms__av--mono" title="豆包">豆</span>'
-    };
     const chat = [
-      ["claude", "Claude Code", "11:02", "白色连衣裙这组检索回来了 37 条，我按前三秒的钩子分成三类。"],
-      ["openai", "Codex", "11:05", "拆解任务已经跑完：钩子、分镜和依据都写进模板库了，可以直接套。"],
-      ["buddy", "WorkBuddy", "11:07", "要不要我按 9:16 重排一版分镜？素材我已经拉进画布了。"],
-      ["doubao", "豆包", "11:09", "口播我改短了两句，现在 12 秒，念下来不赶。"],
-      ["deepseek", "DeepSeek", "11:12", "先改合规那两条命中，不然大概率限流，改完再发。"]
-    ].map((m) =>
-      '<div class="rms__msg">' + AV[m[0]] + '<div><b>' + m[1] + '</b><i>' + m[2] + '</i><p>' + m[3] + '</p></div></div>'
-    ).join("");
+      ["me", "这条白色连衣裙要发抖音，帮我从选题到成片走一遍。", "现在"],
+      ["claude", "Claude Code", "11:02", "检索回来了 37 条，我按前三秒的钩子分成三类：版型演示、对比镜头、面料特写。"],
+      ["openai", "Codex", "11:05", "拆解任务跑完了：钩子、分镜和依据都写进模板库，可以直接套。"],
+      ["buddy", "WorkBuddy", "11:07", "我按 9:16 重排了一版分镜，素材已经拉进画布。"],
+      ["doubao", "豆包", "11:09", "口播改短了两句，现在 12 秒，念下来不赶。"],
+      ["deepseek", "DeepSeek", "11:12", "合规那两条命中先改，不然大概率限流，改完再发。"]
+    ].map((m) => {
+      const me = m[0] === "me";
+      /* 自己那句只留气泡，不叠「你 / 现在」，右侧对齐更像真在用 */
+      return '<div class="rms__msg' + (me ? " rms__msg--me" : "") + '" data-chat-msg>' + AV[m[0]] +
+        '<div>' + (me ? "" : "<b>" + m[1] + "</b><i>" + m[2] + "</i>") + "<p>" + (me ? m[1] : m[3]) + "</p></div></div>";
+    }).join("");
 
     const rooms = [
       ["claude", "电商选题房", "5 个智能体 · 3 条未读", true],
@@ -243,16 +319,16 @@
     ).join("");
 
     const clips = [
-      ["/assets/img/works/work-burger-film.webp", "汉堡 · 15s 成片", "00:15"],
-      ["/assets/img/works/work-nuts-film.webp", "坚果 · 产品特写", "00:12"],
-      ["/assets/img/works/work-ip-sheet.webp", "IP 设定板 · 形象一致", "00:06"],
-      ["/assets/img/works/work-kitty.webp", "猫咪 · 角色动效", "00:08"],
-      ["/assets/img/board/scene-greenhouse.webp", "场景 · 雪地温室", "00:03"],
-      ["/assets/img/board/char-child.webp", "角色 · 三视图设定", "00:04"]
+      ["/assets/img/works/work-burger-film.webp", "汉堡 · 15s 成片", "00:15", false],
+      ["/assets/img/works/work-nuts-film.webp", "坚果 · 产品特写", "00:12", false],
+      ["/assets/img/works/work-ip-sheet.webp", "IP 设定板 · 形象一致", "00:06", false],
+      ["/assets/img/works/work-kitty.webp", "猫咪 · 角色动效", "00:08", false],
+      ["/assets/img/board/scene-greenhouse.webp", "场景 · 雪地温室", "00:03", false],
+      ["/assets/img/board/char-child.webp", "角色 · 三视图设定", "", true]
     ].map((c) =>
-      '<figure class="crt__clip"><div class="crt__film"><img src="' + c[0] + '" alt="' + c[1] + '" loading="lazy" />' +
-      '<span class="crt__play"><i></i></span><span class="crt__dur">' + c[2] + '</span></div>' +
-      '<figcaption><b>' + c[1] + '</b></figcaption></figure>'
+      '<figure class="crt__clip' + (c[3] ? " crt__clip--still" : "") + '"><div class="crt__film"><img src="' + c[0] + '" alt="' + c[1] + '" loading="lazy" />' +
+      (c[3] ? "" : '<span class="crt__play"><i></i></span><span class="crt__dur">' + c[2] + '</span>') +
+      '</div><figcaption><b>' + c[1] + '</b></figcaption></figure>'
     ).join("");
 
     const hits = [
@@ -265,8 +341,8 @@
     ).join("");
 
     const tableRows = [
-      ["春日白色连衣裙 · 种草图", "抖音 · 小红书", "250", "0 秒", "可发布", "5.1 万", "48.83"],
-      ["坚果礼盒 15s · 开箱", "小红书", "180", "15 秒", "需修改", "2.4 万", "75.00"]
+      ["春日白色连衣裙 · 种草图", "抖音 · 小红书", "250", "0 秒", "可发布", "51,247", "48.78"],
+      ["坚果礼盒 15s · 开箱", "小红书", "180", "15 秒", "需修改", "24,000", "75.00"]
     ].map((r) =>
       '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="is-num">' + r[2] + '</td><td class="is-num">' + r[3] + '</td>' +
       '<td>' + r[4] + '</td><td class="is-num">' + r[5] + '</td><td class="is-num">' + r[6] + '</td></tr>'
@@ -294,10 +370,17 @@
         html:
           '<div class="rms">' +
             '<div class="rms__list">' + rooms + '</div>' +
-            '<div class="rms__thread">' +
-              '<div class="rms__head"><b>电商选题房</b><span class="rms__pair">配对码 7419 23</span></div>' +
-              '<div class="rms__msgs">' + chat + '</div>' +
-              '<div class="rms__compose"><span>说点什么…</span><button>发送</button></div>' +
+            '<div class="rms__right">' +
+              '<div class="crab-stage" aria-hidden="true">' +
+                '<span class="crab-stage__label">ROOMS · 1a</span>' +
+                '<div class="crab-rail"></div>' +
+                '<span class="crab"><img src="/assets/img/agents/crab.webp" alt="" /></span>' +
+              '</div>' +
+              '<div class="rms__thread" data-chat>' +
+                '<div class="rms__head"><b>电商选题房</b><span class="rms__pair">配对码 7419 23</span></div>' +
+                '<div class="rms__msgs">' + chat + '</div>' +
+                '<div class="rms__compose"><span>说点什么…</span><button>发送</button></div>' +
+              '</div>' +
             '</div>' +
           '</div>'
       },
@@ -315,29 +398,31 @@
             '<span class="crt__p"><i>参考</i>我的资产 · 1</span>' +
           '</div>' +
           '<div class="crt__grid">' + clips + '</div>' +
-          '<p class="crt__note">样片是我们已交付的成片首帧，加了轻微运镜当预览；点开播的是真视频。</p>'
+          '<p class="crt__note">前五条是已交付成片的首帧，加了轻微运镜当预览；最后一条是三视图设定，只出图不出片。</p>'
       },
       {
         page: "无限画布",
         kicker: "BOARD · 自由摆放",
-        chip: "4 节点 · 排队 2",
+        chip: "5 节点 · 排队 2",
         html:
           '<div class="cvsx">' +
             '<div class="cvsx__bar"><span class="cvsx__logo"><i></i>VisionQA Canvas</span><span class="cvsx__ver">v2.0.9.7</span>' +
-              '<span class="cvsx__crumb">默认画布</span><span class="cvsx__meta">4 节点</span>' +
+              '<span class="cvsx__crumb">默认画布</span><span class="cvsx__meta">5 节点</span>' +
               '<span class="cvsx__btns"><i>导入</i><i>写笔记</i><i>专注</i><i>新窗口</i></span></div>' +
             '<div class="cvsx__body">' +
               '<div class="cvsx__rail"><i>+</i><i>▭</i><i>◇</i><i>◯</i><i>◈</i><i>⚙</i></div>' +
               '<div class="cvsx__canvas">' +
                 '<svg class="cvsx__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
-                  '<path d="M 15 46 C 26 46, 28 34, 38 34" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-                  '<path d="M 38 34 C 50 34, 52 34, 62 34" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-                  '<path d="M 62 34 C 74 34, 76 62, 87 62" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 24 27 C 40 27, 56 42, 74 46" fill="none" stroke="rgba(10,10,11,.22)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 54 27 C 62 27, 68 38, 74 45" fill="none" stroke="rgba(10,10,11,.22)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 24 73 C 40 73, 56 60, 74 54" fill="none" stroke="rgba(10,10,11,.22)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 54 73 C 62 73, 68 62, 74 55" fill="none" stroke="rgba(10,10,11,.22)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
                 '</svg>' +
-                '<div class="cvsx__card" style="left:15%;top:46%;transform:translate(-50%,-50%)"><img src="/assets/img/board/char-child.webp" alt="角色三视图" /><span>角色 · 儿童</span></div>' +
-                '<div class="cvsx__card cvsx__card--on" style="left:38%;top:34%;transform:translate(-50%,-50%)"><img src="/assets/img/board/scene-grow.webp" alt="场景参考" /><span>场景 · 室内</span></div>' +
-                '<div class="cvsx__card" style="left:62%;top:34%;transform:translate(-50%,-50%)"><img src="/assets/img/board/char-worker.webp" alt="角色设定" /><span>角色 · 工人</span></div>' +
-                '<div class="cvsx__card" style="left:87%;top:62%;transform:translate(-50%,-50%)"><img src="/assets/img/board/scene-station.webp" alt="场景参考" /><span>场景 · 站台</span></div>' +
+                '<div class="cvsx__card" style="left:17%;top:27%;width:118px;height:66px;transform:translate(-50%,-50%)"><img src="/assets/img/board/char-child.webp" alt="角色 儿童三视图" /><span>角色 · 儿童</span></div>' +
+                '<div class="cvsx__card" style="left:47%;top:27%;width:118px;height:66px;transform:translate(-50%,-50%)"><img src="/assets/img/board/char-worker.webp" alt="角色 工人设定" /><span>角色 · 工人</span></div>' +
+                '<div class="cvsx__card" style="left:17%;top:73%;width:118px;height:66px;transform:translate(-50%,-50%)"><img src="/assets/img/board/scene-grow.webp" alt="场景 室内" /><span>场景 · 室内</span></div>' +
+                '<div class="cvsx__card" style="left:47%;top:73%;width:118px;height:66px;transform:translate(-50%,-50%)"><img src="/assets/img/board/scene-station.webp" alt="场景 站台" /><span>场景 · 站台</span></div>' +
+                '<div class="cvsx__video" style="left:81%;top:50%;width:104px;height:150px;transform:translate(-50%,-50%)"><img src="/assets/img/board/video-cover.webp" alt="成片封面" /><span class="cvsx__play"><i></i></span><span>成片 · 12s · 已生成</span></div>' +
               '</div>' +
             '</div>' +
             '<div class="cvsx__foot">画布：默认 · 已连通 · 出图就地发生<em><i>100%</i><i>适应</i><i>全屏</i></em></div>' +
@@ -368,9 +453,9 @@
         chip: "本周 12 条",
         html:
           '<div class="mtr__kpis">' +
-            '<div class="mtr__kpi"><i>总播放</i><b>5.1 万</b><span>已采集 2 / 3 条链接，只算采到的部分</span></div>' +
-            '<div class="mtr__kpi"><i>总成本</i><b>250</b><span>积分 · 评分 · 工作流消耗</span></div>' +
-            '<div class="mtr__kpi"><i>每万播放成本</i><b>48.83</b><span>播放为 0 或未采集时不显示</span></div>' +
+            '<div class="mtr__kpi"><i>总播放</i><b class="is-live" data-count="75247" data-fmt="num" data-live-plays="75247">75,247</b><span>已采集 2 / 3 条链接，只算采到的部分</span></div>' +
+            '<div class="mtr__kpi"><i>总成本</i><b data-count="430">430</b><span>积分 · 评分 · 工作流消耗</span></div>' +
+            '<div class="mtr__kpi"><i>每万播放成本</i><b data-count="5714" data-fmt="money" data-live-per-wan="5714" data-cost="430">57.14</b><span>按已采集的播放实时重算</span></div>' +
           '</div>' +
           '<div class="mtr__head"><b>作品表现</b><span>2 条作品 · 2 / 3 条链接已采集</span></div>' +
           '<table class="mtr__table"><thead><tr><th>作品</th><th>平台</th><th class="is-num">成本</th><th class="is-num">时长</th><th>发布风险</th><th class="is-num">播放</th><th class="is-num">每万成本</th></tr></thead>' +
@@ -384,11 +469,15 @@
     const render = (i) => {
       const d = PANELS[i];
       if (!d) return;
+      stopPanel();
       q("[data-wb-label]").textContent = d.page;
       q("[data-mock-kicker]").textContent = d.kicker;
       q("[data-mock-title]").textContent = d.page;
       q("[data-mock-chip]").textContent = d.chip;
-      q("[data-mock-body]").innerHTML = d.html;
+      const body = q("[data-mock-body]");
+      body.innerHTML = d.html;
+      if (i === 1) runChat();
+      if (i === 5) runCounters();
     };
 
     wbTabs.forEach((tab, i) => {
