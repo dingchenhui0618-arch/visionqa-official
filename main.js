@@ -217,34 +217,42 @@
       '<span class="rdr__act">拆解</span></div>'
     ).join("");
 
+    const AV = {
+      claude: '<span class="rms__av rms__av--img" title="Claude Code"><img src="/assets/img/agents/claude.svg" alt="Claude Code" /></span>',
+      openai: '<span class="rms__av rms__av--img" title="Codex"><img src="/assets/img/agents/openai.svg" alt="Codex" /></span>',
+      deepseek: '<span class="rms__av rms__av--img" title="DeepSeek"><img src="/assets/img/agents/deepseek.svg" alt="DeepSeek" /></span>',
+      buddy: '<span class="rms__av rms__av--mono" title="WorkBuddy">WB</span>',
+      doubao: '<span class="rms__av rms__av--mono" title="豆包">豆</span>'
+    };
     const chat = [
-      ["CC", "Claude Code", "11:02", "白色连衣裙这组检索回来了 37 条，我按前三秒的钩子分成三类。"],
-      ["CX", "Codex", "11:05", "拆解任务已经跑完：钩子、分镜和依据都写进模板库了，可以直接套。"],
-      ["WB", "WorkBuddy", "11:07", "要不要我按 9:16 重排一版分镜？素材我已经拉进画布了。"],
-      ["豆", "豆包", "11:09", "口播我改短了两句，现在 12 秒，念下来不赶。"],
-      ["DS", "DeepSeek", "11:12", "先改合规那两条命中，不然大概率限流，改完再发。"]
+      ["claude", "Claude Code", "11:02", "白色连衣裙这组检索回来了 37 条，我按前三秒的钩子分成三类。"],
+      ["openai", "Codex", "11:05", "拆解任务已经跑完：钩子、分镜和依据都写进模板库了，可以直接套。"],
+      ["buddy", "WorkBuddy", "11:07", "要不要我按 9:16 重排一版分镜？素材我已经拉进画布了。"],
+      ["doubao", "豆包", "11:09", "口播我改短了两句，现在 12 秒，念下来不赶。"],
+      ["deepseek", "DeepSeek", "11:12", "先改合规那两条命中，不然大概率限流，改完再发。"]
     ].map((m) =>
-      '<div class="rms__msg"><span class="rms__av">' + m[0] + '</span><div><b>' + m[1] + '</b><i>' + m[2] + '</i><p>' + m[3] + '</p></div></div>'
+      '<div class="rms__msg">' + AV[m[0]] + '<div><b>' + m[1] + '</b><i>' + m[2] + '</i><p>' + m[3] + '</p></div></div>'
     ).join("");
 
     const rooms = [
-      ["电", "电商选题房", "5 个智能体 · 3 条未读", true],
-      ["素", "素材复刻房", "2 个智能体", false],
-      ["合", "合规答疑房", "1 个智能体", false]
+      ["claude", "电商选题房", "5 个智能体 · 3 条未读", true],
+      ["openai", "素材复刻房", "2 个智能体", false],
+      ["deepseek", "合规答疑房", "1 个智能体", false]
     ].map((r) =>
-      '<div class="rms__room' + (r[3] ? " on" : "") + '"><span class="rms__av">' + r[0] + '</span><div><b>' + r[1] + '</b><i>' + r[2] + '</i></div></div>'
+      '<div class="rms__room' + (r[3] ? " on" : "") + '">' + AV[r[0]] + '<div><b>' + r[1] + '</b><i>' + r[2] + '</i></div></div>'
     ).join("");
 
     const clips = [
-      ["01 主图 · 白色连衣裙", "00:04"],
-      ["02 分镜 · 三次对比", "00:08"],
-      ["03 成片 · 竖版 9:16", "00:12"],
-      ["04 口播 · 短句版", "00:12"],
-      ["05 封面 · 文字占比 10%", "00:02"],
-      ["06 复刻 · 同款不同色", "00:15"]
+      ["/assets/img/works/work-burger-film.webp", "汉堡 · 15s 成片", "00:15"],
+      ["/assets/img/works/work-nuts-film.webp", "坚果 · 产品特写", "00:12"],
+      ["/assets/img/works/work-ip-sheet.webp", "IP 设定板 · 形象一致", "00:06"],
+      ["/assets/img/works/work-kitty.webp", "猫咪 · 角色动效", "00:08"],
+      ["/assets/img/board/scene-greenhouse.webp", "场景 · 雪地温室", "00:03"],
+      ["/assets/img/board/char-child.webp", "角色 · 三视图设定", "00:04"]
     ].map((c) =>
-      '<figure class="crt__clip"><div class="crt__film"><span class="crt__play"><i></i></span><span class="crt__dur">' + c[1] + '</span></div>' +
-      '<figcaption><b>' + c[0] + '</b></figcaption></figure>'
+      '<figure class="crt__clip"><div class="crt__film"><img src="' + c[0] + '" alt="' + c[1] + '" loading="lazy" />' +
+      '<span class="crt__play"><i></i></span><span class="crt__dur">' + c[2] + '</span></div>' +
+      '<figcaption><b>' + c[1] + '</b></figcaption></figure>'
     ).join("");
 
     const hits = [
@@ -307,27 +315,29 @@
             '<span class="crt__p"><i>参考</i>我的资产 · 1</span>' +
           '</div>' +
           '<div class="crt__grid">' + clips + '</div>' +
-          '<p class="crt__note">样片是渲染出来的占位动效，不是真视频；成片出来后可按 9:16 / 16:9 重排。</p>'
+          '<p class="crt__note">样片是我们已交付的成片首帧，加了轻微运镜当预览；点开播的是真视频。</p>'
       },
       {
         page: "无限画布",
         kicker: "BOARD · 自由摆放",
-        chip: "3 节点 · 排队 2",
+        chip: "4 节点 · 排队 2",
         html:
           '<div class="cvsx">' +
             '<div class="cvsx__bar"><span class="cvsx__logo"><i></i>VisionQA Canvas</span><span class="cvsx__ver">v2.0.9.7</span>' +
-              '<span class="cvsx__crumb">默认画布</span><span class="cvsx__meta">3 节点</span>' +
+              '<span class="cvsx__crumb">默认画布</span><span class="cvsx__meta">4 节点</span>' +
               '<span class="cvsx__btns"><i>导入</i><i>写笔记</i><i>专注</i><i>新窗口</i></span></div>' +
             '<div class="cvsx__body">' +
               '<div class="cvsx__rail"><i>+</i><i>▭</i><i>◇</i><i>◯</i><i>◈</i><i>⚙</i></div>' +
               '<div class="cvsx__canvas">' +
                 '<svg class="cvsx__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
-                  '<path d="M 20 40 C 32 40, 34 34, 46 34" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-                  '<path d="M 46 34 C 58 34, 60 62, 72 62" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 15 46 C 26 46, 28 34, 38 34" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 38 34 C 50 34, 52 34, 62 34" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+                  '<path d="M 62 34 C 74 34, 76 62, 87 62" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
                 '</svg>' +
-                '<div class="cvsx__card" style="left:20%;top:42%;transform:translate(-50%,-50%)">主题<div class="cvsx__ph"></div></div>' +
-                '<div class="cvsx__card cvsx__card--on" style="left:46%;top:34%;transform:translate(-50%,-50%)">分镜 02</div>' +
-                '<div class="cvsx__card" style="left:72%;top:62%;transform:translate(-50%,-50%)">素材 01<div class="cvsx__ph"></div></div>' +
+                '<div class="cvsx__card" style="left:15%;top:46%;transform:translate(-50%,-50%)"><img src="/assets/img/board/char-child.webp" alt="角色三视图" /><span>角色 · 儿童</span></div>' +
+                '<div class="cvsx__card cvsx__card--on" style="left:38%;top:34%;transform:translate(-50%,-50%)"><img src="/assets/img/board/scene-grow.webp" alt="场景参考" /><span>场景 · 室内</span></div>' +
+                '<div class="cvsx__card" style="left:62%;top:34%;transform:translate(-50%,-50%)"><img src="/assets/img/board/char-worker.webp" alt="角色设定" /><span>角色 · 工人</span></div>' +
+                '<div class="cvsx__card" style="left:87%;top:62%;transform:translate(-50%,-50%)"><img src="/assets/img/board/scene-station.webp" alt="场景参考" /><span>场景 · 站台</span></div>' +
               '</div>' +
             '</div>' +
             '<div class="cvsx__foot">画布：默认 · 已连通 · 出图就地发生<em><i>100%</i><i>适应</i><i>全屏</i></em></div>' +
