@@ -744,27 +744,29 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 .rms__av--img img { width: 14px; height: 14px; object-fit: contain; }
 .rms__av--app img { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; }
 .rms__av--mono { background: #ffffff; color: #2f2f2f; font-size: 8.5px; letter-spacing: 0; }
-.rms__right { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+.rms__right { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 0; }
 .crab-stage { position: relative; height: 30px; overflow: visible; }
 .crab-rail { position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: rgba(10, 10, 11, 0.16); }
 .crab-rail::before, .crab-rail::after { content: ""; position: absolute; top: -5px; width: 1px; height: 6px; background: rgba(10, 10, 11, 0.16); }
 .crab-rail::before { left: 0; } .crab-rail::after { right: 0; }
-.crab { --cw: 38px; position: absolute; left: 0; bottom: 3px; width: var(--cw); height: auto; animation: crab-walk 15s cubic-bezier(0.35, 0, 0.65, 1) infinite; }
+.crab { --cw: 38px; position: absolute; left: 0; top: 2px; width: var(--cw); height: auto; animation: crab-walk 16s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 .crab img { display: block; width: 100%; height: auto; animation: crab-bob 0.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 @keyframes crab-bob { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-1.5px) scaleY(1.02); } }
-/* 沿护栏从左走到右端，走到头踩空掉下去，再从顶上落回左端继续走 */
+/* 护栏上先走右、再走回左；左脚一滑掉到输入框，再从面板顶上掉回护栏，站起来接着走 */
 @keyframes crab-walk {
-  0%   { left: 0; transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  42%  { left: calc(100% - var(--cw)); transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  50%  { left: calc(100% - var(--cw)); transform: translate(0, 0) rotate(-4deg); opacity: 1; }
-  56%  { left: calc(100% - var(--cw)); transform: translate(0, 3px) rotate(26deg); opacity: 1; }
-  62%  { left: calc(100% - var(--cw) + 2px); transform: translate(0, 26px) rotate(70deg); opacity: 0.3; }
-  63%  { left: 0; transform: translate(0, -44px) rotate(-6deg); opacity: 0; }
-  68%  { left: 0; transform: translate(0, -44px) rotate(-6deg); opacity: 1; }
-  80%  { left: 0; transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  85%  { left: 0; transform: translate(0, -4px) rotate(0deg); opacity: 1; }
-  92%  { left: 0; transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  100% { left: 0; transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  0%   { left: 0; top: 2px; transform: rotate(0deg); opacity: 1; }
+  20%  { left: calc(100% - var(--cw)); top: 2px; transform: rotate(0deg); }
+  27%  { left: calc(100% - var(--cw)); top: 2px; transform: rotate(-3deg); }
+  45%  { left: 0; top: 2px; transform: rotate(0deg); }
+  50%  { left: 0; top: 2px; transform: rotate(7deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.55); }
+  54%  { left: 4px; top: calc(100% - 62px); transform: rotate(52deg); opacity: 1; }
+  56%  { left: 6px; top: calc(100% - 44px); transform: rotate(84deg); opacity: 0; }
+  57%  { left: 6px; top: -150px; transform: rotate(-10deg); opacity: 0; }
+  61%  { left: 6px; top: -150px; transform: rotate(-10deg); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  69%  { left: 6px; top: 2px; transform: rotate(0deg); opacity: 1; }
+  73%  { left: 6px; top: 6px; transform: scaleY(0.88); }
+  78%  { left: 5px; top: 2px; transform: scaleY(1); }
+  100% { left: 0; top: 2px; transform: rotate(0deg); opacity: 1; }
 }
 .crab-stage__label { position: absolute; right: 0; bottom: 10px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.06em; color: #b8b8b8; }
 

@@ -283,11 +283,11 @@
     };
 
     const AV = {
-      claude: '<span class="rms__av rms__av--img" title="Claude Code"><img src="/assets/img/agents/claude.svg" alt="Claude Code" /></span>',
-      openai: '<span class="rms__av rms__av--img" title="Codex"><img src="/assets/img/agents/openai.svg" alt="Codex" /></span>',
-      deepseek: '<span class="rms__av rms__av--img" title="DeepSeek"><img src="/assets/img/agents/deepseek.svg" alt="DeepSeek" /></span>',
-      buddy: '<span class="rms__av rms__av--img rms__av--app" title="WorkBuddy"><img src="/assets/img/agents/workbuddy.png" alt="WorkBuddy" /></span>',
-      doubao: '<span class="rms__av rms__av--img rms__av--app" title="豆包"><img src="/assets/img/agents/doubao.png" alt="豆包" /></span>',
+      claude: '<span class="rms__av rms__av--img" title="Claude Code"><img src="/assets/img/agents/claude.svg?v=2" alt="Claude Code" /></span>',
+      openai: '<span class="rms__av rms__av--img" title="Codex"><img src="/assets/img/agents/openai.svg?v=2" alt="Codex" /></span>',
+      deepseek: '<span class="rms__av rms__av--img" title="DeepSeek"><img src="/assets/img/agents/deepseek.svg?v=2" alt="DeepSeek" /></span>',
+      buddy: '<span class="rms__av rms__av--img rms__av--app" title="WorkBuddy"><img src="/assets/img/agents/workbuddy.png?v=2" alt="WorkBuddy" /></span>',
+      doubao: '<span class="rms__av rms__av--img rms__av--app" title="豆包"><img src="/assets/img/agents/doubao.png?v=2" alt="豆包" /></span>',
       me: '<span class="rms__av" title="你">我</span>'
     };
 
@@ -318,9 +318,9 @@
     }).join("");
 
     const rooms = [
-      ["claude", "电商选题房", "5 个智能体 · 3 条未读", true],
-      ["openai", "素材复刻房", "2 个智能体", false],
-      ["deepseek", "合规答疑房", "1 个智能体", false]
+      ["claude", "电商选题小组", "5 个智能体 · 3 条未读", true],
+      ["openai", "素材复刻小组", "2 个智能体", false],
+      ["deepseek", "合规答疑小组", "1 个智能体", false]
     ].map((r) =>
       '<div class="rms__room' + (r[3] ? " on" : "") + '">' + AV[r[0]] + '<div><b>' + r[1] + '</b><i>' + r[2] + '</i></div></div>'
     ).join("");
@@ -381,13 +381,14 @@
               '<div class="crab-stage" aria-hidden="true">' +
                 '<span class="crab-stage__label">ROOMS · 1a</span>' +
                 '<div class="crab-rail"></div>' +
-                '<span class="crab"><img src="/assets/img/agents/crab.webp" alt="" /></span>' +
               '</div>' +
               '<div class="rms__thread" data-chat>' +
-                '<div class="rms__head"><b>电商选题房</b><span class="rms__pair">配对码 7419 23</span></div>' +
+                '<div class="rms__head"><b>电商选题小组</b><span class="rms__pair">配对码 7419 23</span></div>' +
                 '<div class="rms__msgs">' + chat + '</div>' +
                 '<div class="rms__compose"><span>说点什么…</span><button>发送</button></div>' +
               '</div>' +
+              /* 螃蟹挂在整列上，才能从护栏掉到输入框、再从顶上掉回护栏 */
+              '<span class="crab" aria-hidden="true"><img src="/assets/img/agents/crab.webp" alt="" /></span>' +
             '</div>' +
           '</div>'
       },

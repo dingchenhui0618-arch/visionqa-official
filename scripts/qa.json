@@ -154,11 +154,11 @@
     "flowing": null
   },
   "gallery_debug": {
-    "alpha1": 14,
+    "alpha1": 18,
     "total": 18,
     "open": -1
   },
-  "gallery_frames_advance": 14,
+  "gallery_frames_advance": 15,
   "workbench_tabs": {
     "tabs": 6,
     "active": 1,
@@ -173,7 +173,7 @@
   "workbench_tilt": {
     "moved": true,
     "reset": true,
-    "value": "matrix3d(0.999835, -0.000123545, -0.01815, 1.5125e-05, 0, 0."
+    "value": "matrix3d(0.999835, -0.000123441, -0.018143, 1.51151e-05, 0, "
   },
   "scroll_bottom": {
     "y": 7336,
@@ -194,7 +194,7 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 2,
+    "frames": 0,
     "visibleCards": 18
   },
   "widths": {
