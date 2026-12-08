@@ -214,6 +214,11 @@
     const runChat = () => {
       const msgs = Array.from(doc.querySelectorAll("[data-chat-msg]"));
       if (!msgs.length) return;
+      /* 关掉动效时直接把整段对话摆出来，不逐条演 */
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        msgs.forEach((m) => m.classList.remove("is-hidden"));
+        return;
+      }
       const chat = doc.querySelector("[data-chat]");
       let i = 0;
       let hold = false;
@@ -247,8 +252,10 @@
         else if (t === "money") el.textContent = (v / 100).toFixed(2);
         else el.textContent = String(v);
       };
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       els.forEach((el) => {
         const target = Number(el.dataset.count) || 0;
+        if (still) { paint(el, target); return; }
         const t0 = performance.now();
         const dur = 900;
         const tick = (t) => {
@@ -260,7 +267,7 @@
         window.requestAnimationFrame(tick);
       });
       const live = doc.querySelector("[data-live-plays]");
-      if (live) {
+      if (live && !still) {
         const perWan = doc.querySelector("[data-live-per-wan]");
         let v = Number(live.dataset.count) || 0;
         panelTimer = window.setInterval(() => {
