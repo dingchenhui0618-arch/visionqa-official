@@ -182,48 +182,11 @@
     }
   }
 
-  /* workbench showcase：六块界面用胶囊按钮切换，面板是活的前端示意，不是截图 */
+  /* workbench showcase：六个工作面各自渲染一块界面（不用截图），胶囊切换 */
   const wbTabs = Array.from(doc.querySelectorAll("[data-wb-tab]"));
   if (wbTabs.length) {
-    const WB = [
-      { kicker: "WORKBENCH · 12 / 03", title: "评审台", page: "评审台", chip: "今日 3 条待审",
-        tiles: [["待审", "12"], ["本周通过", "37"], ["需复核", "3"]],
-        rows: [["RQ-0417", "春日白色连衣裙 · 抖音", "需确认", "warn", "12:40"],
-               ["RQ-0416", "坚果礼盒 15s · 小红书", "通过", "", "11:02"],
-               ["RQ-0415", "IP 设定板 · 视频号", "不通过", "fail", "09:18"]],
-        foot: "依据不足写「无法判断」，不拿示例冒充结论。" },
-      { kicker: "LEXICON · 12 / 03", title: "违禁词扫描", page: "违禁词扫描", chip: "命中 9 处",
-        tiles: [["命中", "9"], ["绝对化用语", "4"], ["医疗宣称", "2"]],
-        rows: [["LT-03", "「全网最低价」· 广告法 9 条", "命中", "fail", "00:03"],
-               ["LT-11", "「行业第一」· 广告法 9 条", "命中", "fail", "00:11"],
-               ["LT-14", "「治愈」· 平台规则 3.2", "待核", "warn", "00:14"]],
-        foot: "每处命中带时间码与条款，不写「大概违规」。" },
-      { kicker: "RULES · v3.2", title: "规则比对", page: "规则比对", chip: "规则版本 v3.2",
-        tiles: [["法条", "12"], ["平台规则", "8"], ["本月改版", "2"]],
-        rows: [["AD-09", "广告法 9 条 · 绝对化用语", "命中 4", "fail", ""],
-               ["PL-32", "平台社区规则 3.2 · 站外导流", "命中 2", "warn", ""],
-               ["QD-01", "行业资质 · 食品", "缺 1 页", "", ""]],
-        foot: "判定必须指到条款原文与生效版本，改版后旧单自动进复核。" },
-      { kicker: "EVIDENCE · bbox", title: "证据截图", page: "证据截图", chip: "区域 9 张",
-        tiles: [["区域框选", "9"], ["原片对照", "3"], ["无法判断", "1"]],
-        rows: [["BB-01", "bbox 0.61 / 0.38 / 0.08 / 0.30 · 字幕", "框选", "", "00:03"],
-               ["BB-02", "bbox 0.24 / 0.12 / 0.31 / 0.22 · 包装面", "框选", "", "00:07"],
-               ["BB-03", "分辨率不足，看不清批准文号", "转人工", "warn", "00:14"]],
-        foot: "没有坐标的命中不给结论，先补原片。" },
-      { kicker: "REVIEW · 12 / 03", title: "合规评审", page: "合规评审", chip: "3 份评审单",
-        tiles: [["通过", "37"], ["需人工确认", "5"], ["不通过", "3"]],
-        rows: [["RQ-0417", "资质缺 1 页 · 转人工复核", "需确认", "warn", "12:40"],
-               ["RQ-0416", "4 条依据齐全 · 可直接发布", "通过", "", "11:02"],
-               ["RQ-0415", "绝对化用语 2 处 · 已给整改", "不通过", "fail", "09:18"]],
-        foot: "评审器只给判定与整改建议，不替人签字。" },
-      { kicker: "METRICS · 2026-12", title: "风险看板", page: "风险看板", chip: "本周 12 条",
-        tiles: [["违规率", "1.2%"], ["每万播放", "¥0.42"], ["值得复投", "6"]],
-        rows: [["M-01", "本周 3 条超 2% 阈值 · 先停投流", "停投", "fail", ""],
-               ["M-02", "春日连衣裙 · 同批最省", "复投", "", ""],
-               ["M-03", "平台未给播放中位数", "未采集", "warn", ""]],
-        foot: "采不到的指标写「未采集」，不拿估算填表。" }
-    ];
     const q = (sel) => doc.querySelector(sel);
+
     /* 登录页那种「跟手卡片」：≤2.6° 倾角 + ≤6px 位移，指针离开归零，
        系统开了减少动态效果就完全不跟手（不做缩放，文字不会变形） */
     const tilt = q("[data-wb-tilt]");
@@ -241,24 +204,131 @@
       });
       tilt.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
     }
+
+    const PANELS = [
+      {
+        page: "爆款雷达",
+        kicker: "RADAR · 检索 + 拆解",
+        chip: "检索 2 积分 / 次",
+        html:
+          '<div class="rdr__search"><span class="rdr__q">白色连衣裙 · 家居布艺</span>' +
+          '<span class="rdr__pf"><i class="on">抖音</i><i>小红书</i></span><span class="rdr__go">检索</span></div>' +
+          '<div class="rdr__list">' +
+            '<div class="rdr__row"><span class="rdr__no">01</span><span class="rdr__t">白色连衣裙 · 一镜到底的版型演示</span><span class="rdr__n"><b>3.2w</b> 播放</span><span class="rdr__n rdr__n--alt"><b>1.2k</b> 点赞</span><span class="rdr__act">拆解</span></div>' +
+            '<div class="rdr__row"><span class="rdr__no">02</span><span class="rdr__t">家居布艺 · 三次对比镜头</span><span class="rdr__n"><b>2.6w</b> 播放</span><span class="rdr__n rdr__n--alt"><b>980</b> 收藏</span><span class="rdr__act">拆解</span></div>' +
+            '<div class="rdr__row"><span class="rdr__no">03</span><span class="rdr__t">面料特写 · 口播带节奏</span><span class="rdr__n"><b>1.9w</b> 播放</span><span class="rdr__n rdr__n--alt"><b>760</b> 评论</span><span class="rdr__act">拆解</span></div>' +
+          '</div>' +
+          '<div class="rdr__deco"><span class="rdr__dk">拆解任务</span>' +
+            '<span class="rdr__steps"><i>pending</i><i>parsing</i><i class="on">ready</i></span>' +
+            '<span class="rdr__out">产出：钩子 · 分镜 · 拆解依据</span></div>' +
+          '<p class="rdr__note">检索取平台原始互动数；拆解是把一条的口播或分镜贴进来，跑成可改的脚本模板——不加这一步，检索到的只是一条链接。</p>'
+      },
+      {
+        page: "智能体接入",
+        kicker: "ROOMS · 配对码接入",
+        chip: "Beta",
+        html:
+          '<div class="mag">' +
+            '<div class="mag__rooms">' +
+              '<div class="mag__room on"><span>电商选题房</span><i>3 个智能体</i></div>' +
+              '<div class="mag__room"><span>素材复刻房</span><i>1 个智能体</i></div>' +
+              '<div class="mag__room"><span>合规答疑房</span><i>未接入</i></div>' +
+            '</div>' +
+            '<div class="mag__pair"><p class="mag__k">房间配对码</p><p class="mag__code">7419 23</p>' +
+              '<p class="mag__hint">外部 Agent 用配对码换令牌、走 MCP 进房间，读得到模板就能直接复刻。人说的话与智能体说的话在同一条时间线上。</p>' +
+              '<div class="mag__agents"><span>Claude Code</span><span>Cursor</span><span>CLI</span><span>MCP</span></div>' +
+            '</div>' +
+          '</div>'
+      },
+      {
+        page: "快捷创作",
+        kicker: "STUDIO · 对话 / 生图 / 生视频",
+        chip: "已自建对话预设",
+        html:
+          '<div class="crt__compose"><span class="crt__input">写一句：给谁看、卖什么、几秒、什么调性…</span><span class="crt__send">生成</span></div>' +
+          '<div class="crt__params">' +
+            '<span class="crt__p"><i>模型</i>通用模型</span>' +
+            '<span class="crt__p"><i>比例</i>9:16</span>' +
+            '<span class="crt__p"><i>时长</i>12s</span>' +
+            '<span class="crt__p"><i>画质</i>标准</span>' +
+            '<span class="crt__p"><i>参考</i>我的资产 · 1</span>' +
+          '</div>' +
+          '<div class="crt__out">' +
+            '<div class="crt__card on">01 主图</div>' +
+            '<div class="crt__card">02 分镜</div>' +
+            '<div class="crt__card">03 成片</div>' +
+          '</div>'
+      },
+      {
+        page: "无限画布",
+        kicker: "BOARD · 自由摆放",
+        chip: "排队位 2",
+        html:
+          '<div class="cvs">' +
+            '<svg class="cvs__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+              '<path d="M 12 34 C 24 34, 26 52, 40 52" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+              '<path d="M 12 72 C 24 72, 26 52, 40 52" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+              '<path d="M 40 52 C 54 52, 58 32, 74 32" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+              '<path d="M 40 52 C 54 52, 58 72, 74 72" fill="none" stroke="rgba(10,10,11,.2)" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+            '</svg>' +
+            '<div class="cvs__node" style="left:12%;top:34%">素材 01</div>' +
+            '<div class="cvs__node" style="left:12%;top:72%">商品图 03</div>' +
+            '<div class="cvs__node on" style="left:40%;top:52%">分镜 02</div>' +
+            '<div class="cvs__node" style="left:74%;top:32%">出图 · 4 张</div>' +
+            '<div class="cvs__node" style="left:74%;top:72%">出视频 · 12s</div>' +
+          '</div>' +
+          '<div class="cvs__status"><span>画布：电商 A</span><span>已连通</span><span>出图就地发生</span><span>专注</span></div>'
+      },
+      {
+        page: "合规评审",
+        kicker: "REVIEW · 能不能发",
+        chip: "3 项命中",
+        html:
+          '<div class="rev">' +
+            '<div class="rev__card"><span class="rev__verdict">需人工确认</span><span class="rev__count">红线词 · 违禁表述 · 站外导流 · AI 标识 · 时长与比例</span>' +
+              '<div class="rev__meta"><span>抖音</span><span>9:16 · 15s</span></div>' +
+              '<div class="rev__acts"><span class="on">改完再审</span><span>仍要发布</span></div>' +
+            '</div>' +
+            '<div class="rev__hits">' +
+              '<div class="rev__hit"><i>01</i><b>绝对化用语「全网最低价」</b><em>广告法 9 条</em></div>' +
+              '<div class="rev__hit"><i>02</i><b>资质缺 1 页 · 食品经营许可</b><em>行业规则</em></div>' +
+              '<div class="rev__hit"><i>03</i><b>AI 生成内容未标识</b><em>平台规则 3.2</em></div>' +
+            '</div>' +
+          '</div>'
+      },
+      {
+        page: "数据看板",
+        kicker: "METRICS · 采公开指标",
+        chip: "本周 12 条",
+        html:
+          '<div class="mtr__kpis">' +
+            '<div class="mtr__kpi"><i>总播放</i><b>113,737</b></div>' +
+            '<div class="mtr__kpi"><i>每万播放成本</i><b>¥0.42</b></div>' +
+            '<div class="mtr__kpi"><i>未采集</i><b>1</b></div>' +
+          '</div>' +
+          '<div class="mtr__chart" aria-hidden="true">' +
+            '<i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:68%"></i>' +
+            '<i style="--h:58%"></i><i class="on" style="--h:86%"></i><i style="--h:74%"></i><i style="--h:62%"></i>' +
+            '<i style="--h:48%"></i><i style="--h:56%"></i><i style="--h:40%"></i><i style="--h:70%"></i>' +
+          '</div>' +
+          '<div class="mtr__rows">' +
+            '<div class="mtr__row"><span>春日白色连衣裙 · 抖音</span><b>11.3w</b><i>¥0.42 / 万</i></div>' +
+            '<div class="mtr__row"><span>坚果礼盒 15s · 小红书</span><b>4.8w</b><i>¥0.71 / 万</i></div>' +
+            '<div class="mtr__row"><span>IP 设定板 · 视频号</span><b>未采集</b><i>—</i></div>' +
+          '</div>'
+      }
+    ];
+
     const render = (i) => {
-      const d = WB[i]; if (!d) return;
+      const d = PANELS[i];
+      if (!d) return;
       q("[data-wb-label]").textContent = d.page;
       q("[data-mock-kicker]").textContent = d.kicker;
-      q("[data-mock-title]").textContent = d.title;
+      q("[data-mock-title]").textContent = d.page;
       q("[data-mock-chip]").textContent = d.chip;
-      d.tiles.forEach((t, n) => {
-        q("[data-mock-k" + (n + 1) + "]").textContent = t[0];
-        q("[data-mock-v" + (n + 1) + "]").textContent = t[1];
-      });
-      const host = q("[data-mock-rows]");
-      host.innerHTML = d.rows.map((r) => {
-        const cls = r[3] ? " mock__tag--" + r[3] : "";
-        return '<div class="mock__row"><span class="mock__no">' + r[0] + '</span><span class="mock__what">' + r[1] +
-          '</span><span class="mock__tag' + cls + '">' + r[2] + '</span><span class="mock__time">' + r[4] + '</span></div>';
-      }).join("");
-      q("[data-mock-foot]").textContent = d.foot;
+      q("[data-mock-body]").innerHTML = d.html;
     };
+
     wbTabs.forEach((tab, i) => {
       tab.addEventListener("click", () => {
         if (tab.getAttribute("aria-selected") === "true") return;

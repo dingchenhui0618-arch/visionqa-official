@@ -105,7 +105,7 @@ async def main():
             label: document.querySelector('[data-wb-label]').textContent.trim(),
             crumbs: document.querySelector('.wb__host').textContent.trim() + ' / ' + document.querySelector('[data-wb-label]').textContent.trim(),
             title: document.querySelector('[data-mock-title]').textContent.trim(),
-            rows: document.querySelectorAll('.mock__row').length,
+            blocks: document.querySelector('[data-mock-body]').children.length,
             bg: getComputedStyle(document.querySelector('#workbench')).backgroundColor,
             navTone: document.querySelector('.nav').dataset.tone
           };
