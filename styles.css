@@ -1411,7 +1411,7 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 .access__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; }
 /* ---------- 页尾：整页最底一行备案号 + 紧贴底边的描边字 ---------- */
 
-.site-end { position: relative; overflow: hidden; padding-top: var(--space-12); background: #060708; }
+.site-end { position: relative; overflow: hidden; padding-top: var(--space-16); background: #060708; }
 /* 底部那层虚化：一团极淡的光晕 + 字的下缘化进底边，不做硬裁 */
 .site-end__haze {
   position: absolute;
@@ -1424,23 +1424,22 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
   filter: blur(64px);
   pointer-events: none;
 }
-.site-end__meta { position: relative; text-align: center; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.02em; color: #4a4a4a; }
-.site-end__meta a { color: #565656; border-bottom: 1px solid transparent; }
+.site-end__meta { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; text-align: center; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.02em; color: #6a6a6a; }
+.site-end__meta a { color: #7a7a7a; border-bottom: 1px solid transparent; }
 .site-end__meta a:hover { color: #9a9a9a; border-bottom-color: rgba(255, 255, 255, 0.18); }
 .site-end__word {
   position: relative;
   display: block;
-  margin-top: var(--space-8);
-  margin-bottom: -0.022em;
+  margin-bottom: -0.06em;
   font-size: clamp(140px, 22vw, 380px);
-  line-height: 0.8;
+  line-height: 0.78;
   font-weight: 620;
   letter-spacing: -0.02em;
   text-align: center;
-  color: rgba(255, 255, 255, 0.05);
-  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
-  mask-image: linear-gradient(to bottom, #000 87%, rgba(0, 0, 0, 0.5) 94%, transparent 99.5%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 87%, rgba(0, 0, 0, 0.5) 94%, transparent 99.5%);
+  color: rgba(255, 255, 255, 0.13);
+  filter: blur(4px);
+  mask-image: linear-gradient(to bottom, #000 32%, rgba(0, 0, 0, 0.62) 70%, transparent 93%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 32%, rgba(0, 0, 0, 0.62) 70%, transparent 93%);
   pointer-events: none;
   white-space: nowrap;
 }

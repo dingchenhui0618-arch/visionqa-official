@@ -56,20 +56,31 @@ async def full_page(page, path, width):
     imgs = []
     for i, y in enumerate(ys):
         await page.evaluate(f"window.scrollTo(0, {y})")
-        await page.wait_for_timeout(280)
+        await page.wait_for_timeout(320)
+        if i == len(ys) - 1:
+            # 最后一片：滚一下再回来，逼合成层重绘（页尾的 blur+mask 大字在 headless 下会被跳过）
+            await page.evaluate(f"window.scrollTo(0, {max(0, y - 6)})")
+            await page.wait_for_timeout(180)
+            await page.evaluate(f"window.scrollTo(0, {y})")
+            await page.wait_for_timeout(320)
         if i > 0:
             await page.evaluate(f"document.querySelectorAll('{FIXED}').forEach(e=>e.style.visibility='hidden')")
+        sy = await page.evaluate("() => Math.round(window.scrollY)")
         buf = await shot(page, timeout=60000)
-        imgs.append((y, Image.open(io.BytesIO(buf)).convert("RGB")))
-    out = Image.new("RGB", (width, H))
+        imgs.append((sy, Image.open(io.BytesIO(buf)).convert("RGB")))
+    H2 = await page.evaluate("document.documentElement.scrollHeight")
+    out = Image.new("RGB", (width, H2))
     covered = 0
     for y, im in imgs:
+        if y >= H2:
+            continue
         if y >= covered:
-            out.paste(im.crop((0, 0, width, min(h, H - y))), (0, y)); covered = min(y + h, H)
+            out.paste(im.crop((0, 0, width, min(h, H2 - y))), (0, y))
+            covered = min(y + h, H2)
         else:
-            covered = min(y + h, H)
-            out.paste(im.crop((0, covered - y, width, min(h, H - y))), (0, y + (covered - y)))
-            covered = min(y + h, H)
+            skip = covered - y
+            out.paste(im.crop((0, skip, width, min(h, H2 - y))), (0, covered))
+            covered = min(y + h, H2)
     out.save(path)
     await page.evaluate(f"document.querySelectorAll('{FIXED}').forEach(e=>e.style.visibility='')")
     print("live-full", path.split("\\")[-1], out.size)
