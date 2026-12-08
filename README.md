@@ -49,7 +49,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 
 - **跟手卡片**：卡片照登录页 `TiltCard` 的克制——≤2.6° 倾角、≤6px 位移、260ms 缓动，指针离开归零，`prefers-reduced-motion` 下完全不跟手；卡片下面垫一层径向地影 + 四层阴影。
 - **静态资源版本号**：nginx 给 `styles.css` / `main.js` / `contact-sheet.js` 发的是 30 天 `immutable` 缓存，`scripts/build.mjs` 会给它们的 URL 加 `?v=<sha256 前 10 位>`——改完样式或脚本，用户刷新一次就能拿到新版本，不会被旧 bundle 卡住。
-- **页尾描边字**：整行「VisionQA」走正常文档流排在 07 入口之后，2px 描边 + 5% 填充，完整露出不裁切；字距 `-0.02em`（原来是 `-0.08em`，字挤在一起），1440 宽下字宽约 1338px、左右各留 51px。
+- **页尾**：没有传统 footer。最后一屏只剩「备案号 + 巨大描边字」：一排 8.5px 等宽小字「© 2026 VisionQA · 浙ICP备2026105233号-1」（备案号链到 `beian.miit.gov.cn`），下面是整行「VisionQA」描边字，`margin-bottom: -0.022em` 压到页面底边、`overflow: hidden` 让它贴边，再用 `mask-image` 把最下面 13% 化开，所以底边是渐隐而不是硬裁；背后一层 `blur(64px)` 的极淡径向光（`.site-end__haze`）当「底部虚化」。
 - **404**：纯静态，无脚本。
 
 ## 设计系统

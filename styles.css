@@ -1390,7 +1390,7 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 .section--access {
   position: relative;
   overflow: hidden;
-  padding-block: var(--space-32) var(--space-6);
+  padding-block: var(--space-32) var(--space-24);
   background: #060708;
 }
 .section--access::before {
@@ -1409,13 +1409,29 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 .access__copy .h2 { margin-top: var(--space-6); }
 .access__copy p:last-child { max-width: 480px; margin-top: var(--space-6); color: var(--muted); font-size: 14.5px; line-height: 1.75; }
 .access__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; }
-/* 页尾的巨大描边字走正常文档流：正文结束后空出 --space-12 再压下去，
-   底部按 0.28em 出血裁掉。之前用 absolute + bottom 定位，宽屏下字顶会顶进
-   「公开测试中……」那段正文里。 */
-.access__word {
+/* ---------- 页尾：整页最底一行备案号 + 紧贴底边的描边字 ---------- */
+
+.site-end { position: relative; overflow: hidden; padding-top: var(--space-12); background: #060708; }
+/* 底部那层虚化：一团极淡的光晕 + 字的下缘化进底边，不做硬裁 */
+.site-end__haze {
+  position: absolute;
+  left: 50%;
+  bottom: -34%;
+  width: min(1600px, 130%);
+  height: 82%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 60% at 50% 68%, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 72%);
+  filter: blur(64px);
+  pointer-events: none;
+}
+.site-end__meta { position: relative; text-align: center; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.02em; color: #4a4a4a; }
+.site-end__meta a { color: #565656; border-bottom: 1px solid transparent; }
+.site-end__meta a:hover { color: #9a9a9a; border-bottom-color: rgba(255, 255, 255, 0.18); }
+.site-end__word {
+  position: relative;
   display: block;
-  margin-top: var(--space-12);
-  margin-bottom: 0;
+  margin-top: var(--space-8);
+  margin-bottom: -0.022em;
   font-size: clamp(140px, 22vw, 380px);
   line-height: 0.8;
   font-weight: 620;
@@ -1423,28 +1439,11 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
   text-align: center;
   color: rgba(255, 255, 255, 0.05);
   -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+  mask-image: linear-gradient(to bottom, #000 87%, rgba(0, 0, 0, 0.5) 94%, transparent 99.5%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 87%, rgba(0, 0, 0, 0.5) 94%, transparent 99.5%);
   pointer-events: none;
   white-space: nowrap;
 }
-
-/* ---------- footer ---------- */
-
-.footer { background: #060708; }
-.footer__inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  flex-wrap: wrap;
-  padding-block: var(--space-8);
-  border-top: 1px solid var(--line);
-}
-.footer__brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 560; }
-.footer__brand .brand__mark { width: 16px; height: 16px; }
-.footer__line { font-family: var(--font-mono); font-size: 8.5px; color: var(--faint); letter-spacing: 0.02em; }
-.footer__links { display: flex; gap: var(--space-6); margin-left: auto; font-size: 11px; color: var(--muted); }
-.footer__links a { min-height: 36px; display: inline-flex; align-items: center; }
-.footer__links a:hover { color: var(--text); }
-.footer__meta { font-family: var(--font-mono); font-size: 8.5px; color: #505050; letter-spacing: 0.02em; }
 
 /* ---------- reveal ---------- */
 
@@ -1538,9 +1537,7 @@ html.js [data-reveal].is-revealed {
   .boundary-grid { grid-template-columns: 1fr; }
   .boundary-grid article { min-height: 0; }
   .access__actions { flex-direction: column; align-items: stretch; }
-  .access__word { font-size: 88px; }
-  .footer__inner { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-  .footer__links { margin-left: 0; }
+  .site-end__word { font-size: 88px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
