@@ -71,7 +71,7 @@
     ],
     "title": "VisionQA — 每一帧，都有依据。",
     "overflow": 0,
-    "height": 8186,
+    "height": 8050,
     "waveW": 1440,
     "waveH": 1171,
     "sections": [
@@ -107,13 +107,13 @@
       999
     ],
     "fallback": null,
-    "children": 7,
+    "children": 8,
     "overflowX": 0,
     "label": "01 / WORKS",
     "flowing": null
   },
   "gallery_debug": {
-    "alpha1": 2,
+    "alpha1": 5,
     "total": 18,
     "open": -1
   },
@@ -135,8 +135,8 @@
     "value": "matrix3d(0.999835, -0.000123545, -0.01815, 1.5125e-05, 0, 0."
   },
   "scroll_bottom": {
-    "y": 7186,
-    "max": 7186
+    "y": 7050,
+    "max": 7050
   },
   "nav_current": 1,
   "mobile_menu": {
@@ -153,8 +153,8 @@
   "notfound_errors": [],
   "reduced": "1",
   "reduced_gallery": {
-    "frames": 9,
-    "visibleCards": 11
+    "frames": 8,
+    "visibleCards": 18
   },
   "widths": {
     "320": 0,

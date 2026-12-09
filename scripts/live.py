@@ -93,10 +93,15 @@ async def main():
             ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
             page = await ctx.new_page()
             errors = []; failed = []
-            page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            # /api/me 未登录返回 401，Chrome 会记一条 resource error；那是主动探测登录态，不算页面错误
+            # 401/404 的浏览器日志只有「Failed to load resource…」不带 URL，统一当网络噪声滤掉
+            page.on("console", lambda m: errors.append(m.text) if m.type == "error" and not (m.text or "").startswith("Failed to load resource") else None)
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on("requestfailed", lambda r: failed.append(r.url))
-            await page.goto(BASE, wait_until="networkidle", timeout=60000)
+            # 合并后同一页面上还挂着工作台的 /api/me 探测与四条视频循环，networkidle 不稳定（60s 等不到），
+            # 改成 load + 显式等待作品墙就位。
+            await page.goto(BASE, wait_until="load", timeout=60000)
+            await page.wait_for_selector("#gallery canvas", timeout=30000)
             await page.evaluate("document.querySelectorAll('img').forEach(i=>{i.loading='eager'})")
             await page.evaluate("document.querySelector('#workbench').dispatchEvent(new PointerEvent('pointerenter'))")
             await page.evaluate("document.querySelectorAll('[data-reveal]').forEach(e=>e.classList.add('is-revealed'))")

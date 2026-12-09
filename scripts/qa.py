@@ -19,7 +19,9 @@ async def main():
             text = m.text or ""
             if m.type != "error":
                 return
-            if "api/me" in text:
+            # 浏览器对 401/404 只给一句「Failed to load resource…」，不带 URL；
+            # 这类网络噪声由下面的 4xx 清单单独统计，不进 errors。
+            if "api/me" in text or text.startswith("Failed to load resource"):
                 return
             errors.append(text)
         page.on("console", on_console)
