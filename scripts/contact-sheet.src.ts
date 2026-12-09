@@ -1420,7 +1420,8 @@ export const contactItems = [
   { src: "/assets/img/works-wall-v2/p12-bath.webp", alt: "浴室场景：家居 · 场景", title: "浴室场景", subtitle: "家居 · 场景 · 2:3" },
   { src: "/assets/img/works-wall-v2/v13-skin.mp4", video: true, alt: "数字人肤质：仿真人 · 3 秒循环", title: "数字人肤质", subtitle: "仿真人 · 3 秒循环" },
   { src: "/assets/img/works-wall-v2/v14-film.mp4", video: true, alt: "真人成片：影视 · 3 秒循环", title: "真人成片", subtitle: "影视 · 3 秒循环" },
-  { src: "/assets/img/works-wall-v2/v15-ecom.mp4", video: true, alt: "试穿成片：电商 · 3 秒循环", title: "试穿成片", subtitle: "电商 · 3 秒循环" }
+  { src: "/assets/img/works-wall-v2/v15-ecom.mp4", video: true, alt: "试穿成片：电商 · 3 秒循环", title: "试穿成片", subtitle: "电商 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v16-icefilm.mp4", video: true, alt: "剧情成片：短剧 · 3 秒循环", title: "剧情成片", subtitle: "短剧 · 3 秒循环" }
 ];
 
 const hiddenText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;";
