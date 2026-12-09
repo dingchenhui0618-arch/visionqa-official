@@ -157,6 +157,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 | `/workbench/` | 200，1032 字节（Vite base=/workbench/ 的 index.html，资源全在 /workbench/assets/） |
 | `/api/health` | 200（Node 健康检查，仍是工作台的后端） |
 | `/api/me` | 401 `{"error":"未登录"}`（顶部按钮据此显示「登录」） |
+| 老链接 | `visionqa.cn/#/projects` 这类 hash 地址在 index.html 里 `location.replace('/workbench/' + hash)`，实测跳到 `/workbench/#/projects`；`#about` 这类锚点不受影响 |
 | 顶部登录态按钮 | 无会话：显示「登录」→ `/workbench/#/login`（headless 实测）；用户真实浏览器有会话：显示「进入工作台」→ `/workbench/`（`data-auth="in"`，2026-12-09 实测） |
 | `/assets/contact-sheet.js` | 200，500784 字节（版本号 `?v=7d97bbbc5a`） |
 | `/assets/img/works-wall-v2/p01-necklace.webp` | 200，103688 字节 |
