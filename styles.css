@@ -1411,20 +1411,24 @@ body[data-nav-tone="light"] .mobile-menu a { border-bottom-color: rgba(10, 10, 1
 @media (prefers-reduced-motion: reduce) {
   .about__item.is-active .about__bar { animation: none; transform: scaleX(1); }
 }
-.about__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-8); }
-.about__link {
-  display: grid;
-  gap: 6px;
-  padding: var(--space-4) var(--space-6);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.015);
-  transition: border-color 160ms var(--ease), background 160ms var(--ease);
+.access__side { display: grid; justify-items: end; gap: var(--space-6); }
+.access__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--faint);
 }
-.about__link:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.035); }
-.about__link span { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; color: var(--faint); }
-.about__link b { font-size: 14px; font-weight: 520; color: var(--text); }
-.about__link em { font-style: normal; font-size: 12px; color: var(--muted); }
+.access__contact a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.access__contact a:hover { color: var(--text); border-bottom-color: var(--line-strong); }
+.access__dot { color: var(--faint); }
 
 /* ---------- access ---------- */
 
@@ -1649,7 +1653,7 @@ html.js [data-reveal].is-revealed {
   .code-card pre { font-size: 10px; padding: var(--space-4); }
   .about__values { grid-template-columns: 1fr; gap: var(--space-6); margin-top: var(--space-16); }
   .about__word { font-size: clamp(3rem, 16vw, 4.5rem); }
-  .about__links { grid-template-columns: 1fr; }
+  .access__side { justify-items: stretch; }
   .access__actions { flex-direction: column; align-items: stretch; }
   .site-end__word { font-size: 88px; }
 }
