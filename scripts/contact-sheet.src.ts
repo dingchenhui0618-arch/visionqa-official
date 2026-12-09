@@ -13,6 +13,8 @@ export interface ContactSheetItem {
   title?: string;
   subtitle?: string;
   href?: string;
+  /** 是无声循环视频时设为 true：卡片按视频原始比例、自动播放静音循环。 */
+  video?: boolean;
 }
 
 export interface ContactSheetProps {
@@ -80,7 +82,8 @@ interface Overlay {
 }
 
 interface Picture {
-  image: HTMLImageElement;
+  image: HTMLImageElement | null;
+  video: HTMLVideoElement | null;
   texture: THREE.Texture;
   aspect: number;
   ready: boolean;
@@ -524,10 +527,67 @@ const createStream = (
     if (key === itemsKey) return;
     itemsKey = key;
     pictures.forEach((picture) => {
-      picture.image.onload = null;
+      if (picture.image) picture.image.onload = null;
+      if (picture.video) {
+        picture.video.pause();
+        picture.video.removeAttribute("src");
+        picture.video.load();
+        picture.video.remove();
+      }
       picture.texture.dispose();
     });
     pictures = items.map((item) => {
+      if (item.video) {
+        const video = document.createElement("video");
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.preload = "auto";
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        // 挂进 DOM（1px、不可见）再播放：脱离文档树的 <video> 在部分浏览器里不推进解码，
+        // 贴图就会一直是黑的。
+        video.style.cssText = "position:absolute;left:0;top:0;width:2px;height:2px;opacity:0.001;pointer-events:none;";
+        root.appendChild(video);
+        // 必须用 VideoTexture：普通 Texture 按 image.width 取尺寸（video 上是 0），
+        // 首帧会以 0×0 建不可变纹理，之后整条贴图都传不上去（黑卡）。
+        const texture = new THREE.VideoTexture(video);
+        texture.colorSpace = THREE.NoColorSpace;
+        texture.minFilter = THREE.LinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        texture.generateMipmaps = false;
+        texture.anisotropy = 1;
+        const picture: Picture = {
+          image: null,
+          video,
+          texture,
+          aspect: clamp(settingsRef.current.aspect, 0.4, 2.5),
+          ready: false,
+          uploaded: false,
+          fade: 0,
+          used: -1,
+        };
+        const start = () => {
+          if (destroyed || picture.ready) return;
+          const vw = video.videoWidth;
+          const vh = video.videoHeight;
+          if (!vw || !vh) return;
+          picture.aspect = clamp(vw / Math.max(vh, 1), 0.4, 2.5);
+          picture.ready = true;
+          texture.needsUpdate = true;
+          schedule();
+        };
+        video.addEventListener("loadeddata", start);
+        video.addEventListener("playing", start);
+        video.addEventListener("canplay", start);
+        video.src = item.src;
+        const started = video.play();
+        if (started && typeof started.catch === "function") started.catch(() => {});
+        return picture;
+      }
       const image = new Image();
       image.crossOrigin = "anonymous";
       image.decoding = "async";
@@ -539,6 +599,7 @@ const createStream = (
       texture.anisotropy = anisotropy;
       const picture: Picture = {
         image,
+        video: null,
         texture,
         aspect: 0.8,
         ready: false,
@@ -826,9 +887,26 @@ const createStream = (
     readSize();
     if (!seeded) seedStream();
     if (uploadOne()) busy = true;
+    const videosPaused = !!settings.held || reduced || document.hidden;
     for (const picture of pictures) {
       if (picture.uploaded && picture.fade < 1) {
         picture.fade = reduced ? 1 : Math.min(1, picture.fade + dt / 0.6);
+        busy = true;
+      }
+      if (!picture.video) continue;
+      if (videosPaused) {
+        if (!picture.video.paused) {
+          picture.video.pause();
+          busy = true;
+        }
+        continue;
+      }
+      if (picture.video.paused && picture.ready) {
+        const started = picture.video.play();
+        if (started && typeof started.catch === "function") started.catch(() => {});
+      }
+      if (picture.uploaded && !picture.video.paused) {
+        picture.texture.needsUpdate = true;
         busy = true;
       }
     }
@@ -900,9 +978,11 @@ const createStream = (
       }
       const rho = card.rho0 / card.w;
       const angle = card.theta + phi + spiral * Math.log(Math.max(rho / card.rho0, 1e-4));
+      const picture = pictures[card.image];
       const s = baseSize * rho * card.scale;
+      const cardAspect = clamp(picture && picture.ready ? picture.aspect : aspect, 0.4, 2.5);
       card.sh = s;
-      card.sw = s * aspect;
+      card.sw = s * cardAspect;
       card.x = width / 2 + Math.cos(angle) * rho * R;
       card.y = height / 2 + Math.sin(angle) * rho * R;
       card.rot = rollMax * card.roll;
@@ -915,7 +995,6 @@ const createStream = (
         respawn(card, true);
         continue;
       }
-      const picture = pictures[card.image];
       const developing = smooth(card.rho0, card.rho0 * 1.5, rho);
       card.reveal = Math.max(developing, card.grip);
       const giant = 1 - smooth(maxDim * 0.7, maxDim * 1.05, card.sh);
@@ -1200,9 +1279,15 @@ const createStream = (
       phi, frames, raf, seeded, lost, sized, visible, active: count(), openId, openTarget, hovered, pointerInside,
       press: press ? { moved: press.moved } : null,
       pendingZoom, zoomVelocity, spinVelocity,
+      pictures: pictures.map((p) => ({
+        aspect: +p.aspect.toFixed(3), ready: p.ready, uploaded: p.uploaded,
+        video: !!p.video, paused: p.video ? p.video.paused : null,
+        vw: p.video ? p.video.videoWidth : 0, vh: p.video ? p.video.videoHeight : 0,
+        vt: p.video ? +p.video.currentTime.toFixed(2) : 0, rs: p.video ? p.video.readyState : 0,
+      })),
       cards: cards.slice(0, count()).map((c: Card) => ({
         w: +c.w.toFixed(4), alpha: +c.alpha.toFixed(3), x: Math.round(c.x), y: Math.round(c.y),
-        sh: +c.sh.toFixed(1), grip: +c.grip.toFixed(2), shown: c.shown,
+        sw: +c.sw.toFixed(1), sh: +c.sh.toFixed(1), grip: +c.grip.toFixed(2), shown: c.shown,
       })),
     });
   }
@@ -1224,6 +1309,11 @@ const createStream = (
       : new IntersectionObserver(
           ([entry]) => {
             visible = entry.isIntersecting;
+            for (const picture of pictures) {
+              if (!picture.video) continue;
+              if (visible && !picture.video.paused) continue;
+              if (!visible) picture.video.pause();
+            }
             if (visible) {
               last = 0;
               schedule();
@@ -1288,7 +1378,13 @@ const createStream = (
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
       pictures.forEach((picture) => {
-        picture.image.onload = null;
+        if (picture.image) picture.image.onload = null;
+        if (picture.video) {
+          picture.video.pause();
+          picture.video.removeAttribute("src");
+          picture.video.load();
+          picture.video.remove();
+        }
         picture.texture.dispose();
       });
       cards.forEach((card) => card.mesh.material.dispose());
@@ -1303,17 +1399,28 @@ const createStream = (
 
 /* ---------------- 原生挂载 ---------------- */
 
-/* 八类高频违规样本：替换成自己的截图时保持同名覆盖即可，
-   title 是风险名，subtitle 是命中依据（条款 / 平台规则 / 缺失材料）。 */
+/* 01 作品墙的 18 条作品：图片按各自原始比例展示（不裁切），
+   video: true 的三条是 3 秒无声循环（720 宽、CRF 30，单条 ≤ 0.4 MB）。
+   换作品时把新文件放进 assets/img/works-wall-v2/ 再改这里的 src 即可。 */
 export const contactItems = [
-  { src: "/assets/img/contact/sienna.webp", alt: "绝对化用语样本：极限词命中画面", title: "绝对化用语", subtitle: "广告法 第 9 条 · 极限词" },
-  { src: "/assets/img/contact/silver.webp", alt: "医疗宣称样本：无依据功效表述", title: "医疗宣称", subtitle: "无依据功效 · 需人工确认" },
-  { src: "/assets/img/contact/indigo.webp", alt: "价格对比样本：原价无法提供证明", title: "价格对比", subtitle: "原价无法证明 · 不通过" },
-  { src: "/assets/img/contact/rose.webp", alt: "资质缺失样本：许可证已过期", title: "资质缺失", subtitle: "许可证过期 · 打回补件" },
-  { src: "/assets/img/contact/olive.webp", alt: "版权音乐样本：未授权 BGM", title: "版权音乐", subtitle: "未授权 BGM · 需替换" },
-  { src: "/assets/img/contact/pearl.webp", alt: "肖像授权样本：未成年人出镜", title: "肖像授权", subtitle: "未成年人出镜 · 需监护人" },
-  { src: "/assets/img/contact/teal.webp", alt: "金融承诺样本：保本保收益表述", title: "金融承诺", subtitle: "保本保收益 · 不通过" },
-  { src: "/assets/img/contact/ochre.webp", alt: "导流站外样本：平台规则命中", title: "导流站外", subtitle: "平台规则 3.2 · 限流" }
+  { src: "/assets/img/works-wall-v2/p01-necklace.webp", alt: "项链特写：珠宝 · 静物", title: "项链特写", subtitle: "珠宝 · 静物 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p02-toast.webp", alt: "吐司海报：食品 · 静物", title: "吐司海报", subtitle: "食品 · 静物 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p03-baguette.webp", alt: "法棍陈列：配饰 · 创意", title: "法棍陈列", subtitle: "配饰 · 创意 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p04-apple.webp", alt: "苹果首饰：配饰 · 创意", title: "苹果首饰", subtitle: "配饰 · 创意 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p05-beauty.webp", alt: "美妆侧脸：美妆 · 特写", title: "美妆侧脸", subtitle: "美妆 · 特写 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p06-1.webp", alt: "雪松香氛：香氛 · 场景主图", title: "雪松香氛", subtitle: "香氛 · 场景主图 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p06-2.webp", alt: "瞬吸干爽：母婴 · 产品主图", title: "瞬吸干爽", subtitle: "母婴 · 产品主图 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p06-3.webp", alt: "晨间慢磨：家电 · 场景主图", title: "晨间慢磨", subtitle: "家电 · 场景主图 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p06-4.webp", alt: "轻量露营：户外 · 场景主图", title: "轻量露营", subtitle: "户外 · 场景主图 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p07-blackdress.webp", alt: "黑裙 lookbook：服饰 · 人像", title: "黑裙 lookbook", subtitle: "服饰 · 人像 · 2:3" },
+  { src: "/assets/img/works-wall-v2/p08-street.webp", alt: "街头 lookbook：服饰 · 双人", title: "街头 lookbook", subtitle: "服饰 · 双人 · 2:3" },
+  { src: "/assets/img/works-wall-v2/p09-gown.webp", alt: "室内成衣：服饰 · 场景", title: "室内成衣", subtitle: "服饰 · 场景 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p10-poster.webp", alt: "内衣海报：服饰 · 海报", title: "内衣海报", subtitle: "服饰 · 海报 · 竖版" },
+  { src: "/assets/img/works-wall-v2/p11-sport.webp", alt: "运动内衣：运动 · 模特", title: "运动内衣", subtitle: "运动 · 模特 · 3:4" },
+  { src: "/assets/img/works-wall-v2/p12-bath.webp", alt: "浴室场景：家居 · 场景", title: "浴室场景", subtitle: "家居 · 场景 · 2:3" },
+  { src: "/assets/img/works-wall-v2/v13-skin.mp4", video: true, alt: "数字人肤质：仿真人 · 3 秒循环", title: "数字人肤质", subtitle: "仿真人 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v14-film.mp4", video: true, alt: "真人成片：影视 · 3 秒循环", title: "真人成片", subtitle: "影视 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v15-ecom.mp4", video: true, alt: "试穿成片：电商 · 3 秒循环", title: "试穿成片", subtitle: "电商 · 3 秒循环" }
 ];
 
 const hiddenText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;";

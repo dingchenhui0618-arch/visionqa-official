@@ -20,7 +20,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 | 区块 | 内容 |
 | --- | --- |
 | Hero（白底） | 居中标题「每一帧，都有依据。」+ 副标「六个工作面接成一条链，跑完一次能复用下一次；效果不靠感觉，靠播放说话。」+ 七张工作面卡片墙（两列错落 + 三张单卡）。指针在区域内移动时每张卡按距离做 rotateX / rotateY（±18°，弹簧插值），进场逐张上浮。**纯白底、只用黑白灰**，卡片去色；导航压在白底上时反色为黑字 |
-| 01 作品墙 | **第二个整屏区块**：WebGL 作品流从中心向外涌出，18 条真实作品（口播成片 / 测评对比 / 动效包装 / 仿真人特写 / 服饰 lookbook / 电商图），封面统一 640×800 webp。可拖动、点击放大（Esc 关闭）、方向键推流、空格暂停；滚轮不劫持，停在画面上也能直接滚到下一屏。数据在 `assets/contact-sheet.js` 的 `Ka` 数组里，封面在 `assets/img/works-wall/` |
+| 01 作品墙 | **第二个整屏区块**：WebGL 作品流从中心向外涌出，18 条真实作品（珠宝与食品静物 / 场景主图 / 服饰 lookbook / 3 条 3 秒无声循环），**每条按自己原始比例出卡（3:4、2:3、9:16、16:9 混排，不裁不压扁）**，图片 900 宽 webp，视频 720 宽 H.264、单条 ≤0.32 MB。可拖动、点击放大（Esc 关闭）、方向键推流、空格暂停（同时暂停视频）；滚轮不劫持，停在画面上也能直接滚到下一屏。数据在 `scripts/contact-sheet.src.ts` 的 `contactItems`（打包进 `assets/contact-sheet.js`），素材在 `assets/img/works-wall-v2/` |
 | 02 工作台 | **浅底、居中、单张大卡 + 六颗胶囊**（参照 DeepSeek 官网的功能展示写法）：六块**渲染界面**，版式各不相同——① 爆款雷达：检索结果 + 拆解任务（pending→parsing→ready，产出钩子·分镜·依据）；② 智能体接入：三个小组（电商选题 / 素材复刻 / 合规答疑）+ 配对码 + Claude Code / Codex / WorkBuddy / 豆包 / DeepSeek 的对话流；③ 快捷创作：一句话输入 + 参数条 + 六条样片（前五条是成片首帧带播放标识与时长，最后一条是三视图设定，只出图不出片、不挂播放键）；④ 无限画布：照真实画布渲染的状态条 + 工具轨 + 2×2 四张卡（左上角色·儿童、右上角色·工人、左下场景·室内、右下场景·站台）按原图比例 118×66 排布，四根虚线统一汇到右侧 104×150 的竖版成片节点（p4 当封面，只有封面与播放键）+ 缩放条；⑤ 合规评审：平台/类型/参数 + 判成三档 + 四条命中（带条款依据与整改建议）+ 最近判定；⑥ 数据看板：三格 KPI + 作品表现表 + 待确认候选 + 未采集，全部按真实页面口径 |
 | 03 链路 | **一条内容走完六个环节**：找参考 → 拆结构 → 一键复刻 → 出片 → 合规审核 → 看数据，六步串在同一条内容记录上（桌面 3×2） |
 | 04 一键复刻 | 左：一张单子四步落地（dry-run / 10 分钟租约 / 四重预算闸 / 交片校验）；右：`replicate-1 / spec.json` 真字段；底部如实写「执行器 v1 只出预览成片」 |
@@ -72,8 +72,9 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
     og.html / og.png                1200×630 社交卡片（og.html 是源）
     assets/img/reel/*.svg           卡片墙的七张封面（程序化 SVG）
     assets/img/shots/*.webp         真实产品界面（已裁掉侧栏与账号）
-    assets/img/contact/*.webp       风险样本的八张占位人像（替换成自己的截图即可）
-    assets/contact-sheet.js         风险样本打包产物（esbuild，内含 three.js）
+    assets/img/works-wall-v2/*.webp 作品墙 15 张作品图（900 宽，按各自原始比例）
+    assets/img/works-wall-v2/*.mp4  作品墙 3 条 3 秒无声循环（720 宽 H.264，单条 ≤0.32 MB）
+    assets/contact-sheet.js         作品墙打包产物（esbuild，内含 three.js）
     scripts/contact-sheet.src.ts    联系表组件源码（从组件抽出、去掉 React 包装）
     scripts/vendor/three.module.js  three.js r169（MIT，只参与打包，不进 dist）
     scripts/build.mjs               生成 dist，并给静态资源加版本号
@@ -86,19 +87,20 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
     deploy/nginx.conf               nginx 静态站点配置
     docs/                           真实渲染截图
 
-## 风险样本：怎么换图
+## 作品墙：怎么换作品
 
-样本写在 `scripts/contact-sheet.src.ts` 的 `contactItems` 里，`title` 是风险名，`subtitle` 是命中依据（条款 / 平台规则 / 缺失材料）。改完重新打包：
+作品写在 `scripts/contact-sheet.src.ts` 的 `contactItems` 里，`title` 是作品名，`subtitle` 是「品类 · 形式 · 比例」。改完重新打包：
 
     npx --yes esbuild scripts/contact-sheet.src.ts --bundle --minify --format=esm --target=es2020 --outfile=assets/contact-sheet.js
     node scripts/build.mjs
 
-两种改法：
+三条硬规则：
 
-1. **只换图**：按同名覆盖 `assets/img/contact/*.webp`（建议 4:5 竖图、单张 ≤300 KB）。文案沿用现有风险名。
-2. **换图 + 换文案 + 改数量**：改 `contactItems` 的 `src` / `title` / `subtitle`，数组长度随意；卡片数由挂载时的 `count`（默认 18）决定，与图片数量无关。
+1. **不裁不压扁**：卡片宽高按图片/视频自身比例算（`card.sw = 高 × 自身比例`），所以 3:4、2:3、9:16、16:9 可以混排；新素材直接用原图转 webp（900 宽、q84）即可。
+2. **视频当封面**：在条目上加 `video: true`，卡片会按视频原始比例、静音自动循环播放。素材请先转成 3 秒无声循环（720 宽、CRF 30、`-an -movflags +faststart`），单条控制在 0.4 MB 内；三条视频同时解码已经够重，别再加。
+3. **暂停联动**：空格暂停、滚出视口、切到后台、`prefers-reduced-motion` 都会把视频一起暂停，回来再播。
 
-样式参数集中在 `mountContactSheet` 的 `settings`：`size` 卡片大小、`speed` 流速、`aspect` 比例、`radius` 圆角、`develop` 显影、`edgeFade` 边缘渐隐、`hoverSlow` 悬停减速。
+样式参数集中在 `mountContactSheet` 的 `settings`：`size` 卡片大小、`speed` 流速、`aspect` 加载前的回落比例、`radius` 圆角、`develop` 显影、`edgeFade` 边缘渐隐、`hoverSlow` 悬停减速。
 
 ## 本地运行
 
@@ -141,17 +143,18 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261204193418`（`official/current` 符号链接） |
+| release | `site-20261209103705`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
-| `/assets/contact-sheet.js` | 200，496312 字节 |
-| `/assets/img/contact/sienna.webp` | 200，176002 字节 |
+| `/assets/contact-sheet.js` | 200，500567 字节（版本号 `?v=d8d127bb9b`） |
+| `/assets/img/works-wall-v2/p01-necklace.webp` | 200，103688 字节 |
+| `/assets/img/works-wall-v2/v13-skin.mp4` | 200（Range 206），118115 字节 |
 | 横向溢出 | 320 / 390 / 768 / 1024 / 1440 / 1920 六档均为 0 |
 | 控制台错误 / 失败请求 | 0 / 0；14 张 `<img>` 全部加载 |
 | 导航反色 | Hero 内 `tone=light`（黑字白底），滚出 Hero 回 `dark` |
 | Hero | 白底 `rgb(255,255,255)`，7 张卡片全部进场，指针倾斜 transform 生效 |
 | 板块进场 | 31 个 `[data-reveal]` 分属 8 个板块，初始 `translateY(64px) scale(.97)`，进入视口后全部归位且只播一次 |
-| 风险样本 | 整屏 1000px，canvas 1440×999，18 张卡片，帧号持续增长，无回退提示 |
+| 作品墙 | 整屏 1000px，canvas 1440×999，18 张卡片；每条按自身比例出卡（3:4 / 2:3 / 16:9 混排，17 个不同宽高比），3 条视频 `readyState=4`、`currentTime` 持续前进，帧号持续增长 |
 | 工作台联系表 | 指针移动后整块倾斜（computed transform 带 perspective），离开复位 |
 | 滚动 | 指针压在风险样本上滚轮，`scrollY` 直达 `scrollHeight - innerHeight`，不会停在第二屏 |
 | 页尾描边字 | 2px 描边 + 5% 填充，整行完整露出，不与正文重叠 |
@@ -163,7 +166,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 
 - 界面截图来自产品仓库 `D:/Projects/VisionQA/docs`，已裁掉侧栏与账号信息；demo 数据不代表客户采用或生产稳定性。
 - 版式参照 **React Bits Pro** 的 Hero2 卡片墙、ContactSheet 联系表与 404 场景（项目已获授权）。联系表是把这个组件的 three.js 部分抽出来、去掉 React 包装后接在本站上，所以 `scripts/contact-sheet.src.ts` 里的着色器与 `createStream` 与上游一致；其余版式是用原生 HTML/CSS/JS 重写的。
-- 风险样本的八张人像来自 React Bits Pro 的演示素材，**是占位图**，上线前应替换为自有截图；文件名与替换方法见上文。
+- 作品墙的 15 张图与 3 条视频由业主提供：12 张为业主发来的作品截图（附件转 webp），4 张取自 [lumoai.art/beta](https://lumoai.art/beta/) 的公开案例图，3 条循环从业主素材（仿真人皮肤 / 真人作品 / 电商素材）各截 3 秒重压。**素材版权归业主或其上游作者**，上线前如需替换，按上文「作品墙：怎么换作品」做。
 - three.js 为 r169（MIT），随包打进 `assets/contact-sheet.js`，不进 `dist`。
 - 产品源码按 PolyForm Noncommercial 1.0.0 授权；本仓库只包含官网静态资源。
 
