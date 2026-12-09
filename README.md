@@ -2,8 +2,9 @@
 
 有据可查的合规评审工作台的官网。静态站点，无运行时框架依赖。
 
-- 线上：https://visionqa.dionysusding.cn/
-- 工作台：https://visionqa.cn
+- 线上：https://visionqa.cn/（官网根路径）
+- 工作台：https://visionqa.cn/workbench/（登录态由顶部「登录 / 进入工作台」按钮判断）
+- 旧域名 https://visionqa.dionysusding.cn/ 已 301 到新域名
 - 产品仓库：https://github.com/dingchenhui0618-arch/VisionQA
 - 官网源码：https://github.com/dingchenhui0618-arch/visionqa-official
 
@@ -30,7 +31,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 | 404 | 静态 404 页：大号描边 404 + 回首页 |
 | /docs/ | **二级页：文档**。左侧粘性目录（开始 / 机制 / 帮助）+ 右侧正文：注册与进入、六个工作面（表格）、一键复刻（Spec 字段表 + 四步 + 预览片边界）、合规审核（查什么 / 判定三分类）、数据看板口径、积分与配额、常见问题、边界与安全；目录跟着滚动高亮 |
 | /survey/ | **二级页：调研问卷**。9 题（单选胶囊 / 多选最多 2 项 / 联系方式选填），提交后在本地整理成一段文字，可复制或一键 mailto；没有后端，不落库 |
-| 顶部导航 | 功能（#workbench）/ 文档（/docs/）/ 关于（#about）+ 进入工作台 |
+| 顶部导航 | 功能（#workbench）/ 文档（/docs/）/ 关于（#about）+ 登录态按钮（未登录显示「登录」→ /workbench/#/login；已登录显示「进入工作台」→ /workbench/，由 main.js 读同源 /api/me 决定） |
 
 ![六个工作面](docs/workbench-panels.png)
 
@@ -127,29 +128,35 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 2. 风险样本是 WebGL，会一直重绘。截图前把它 focus 后按空格（`held`）暂停，并用 `window.__csDebug().frames` 确认帧号不再增长；这个探针只在地址带 `?csdebug=1` 时挂载，线上默认没有。
 3. 用默认 headless 参数（ANGLE / SwiftShader 自带的快路径）。显式加 `--use-gl=angle --use-angle=swiftshader` 会慢四倍且截图偶发失败；整页一次性截图在软件渲染下同样会失败，所以改成按屏截取再用 Pillow 拼接。
 
-## 部署
+## 部署（2026-12-09 合并后）
 
-目标机与密钥记录在 `.local/deploy-target.md`（不入库）。域名与证书已就绪。
+目标机与密钥记录在 `.local/deploy-target.md`（不入库）。**官网和工作台现在同一台机器、同一个 vhost**：
 
-    node scripts/build.mjs
-    $ts = Get-Date -Format yyyyMMddHHmmss
-    tar -czf "site-$ts.tgz" -C dist .
-    scp -i "$env:USERPROFILE/.ssh/<deploy-key>" "site-$ts.tgz" root@<deploy-host>:/tmp/
-    ssh -i "$env:USERPROFILE/.ssh/<deploy-key>" root@<deploy-host> \
-      "set -e; BASE=/www/wwwroot/visionqa.dionysusding.cn/official; \
-       mkdir -p \$BASE/releases/site-$ts; tar -xzf /tmp/site-$ts.tgz -C \$BASE/releases/site-$ts; \
-       chown -R www:www \$BASE; ln -sfn \$BASE/releases/site-$ts \$BASE/current; \
-       nginx -t && systemctl reload nginx"
+| 路径 | 内容 | 谁发 |
+| --- | --- | --- |
+| `https://visionqa.cn/` | 本仓库的静态站 | 本仓库 `scripts/deploy.sh` |
+| `https://visionqa.cn/workbench/` | 工作台（Vite `base=/workbench/` 产物） | 产品仓库 `D:\Projects\VisionQA` |
+| `/api/` `/media/` `/print/` `/mcp` `/visionchat.md` | Node 8799 | 产品仓库 |
 
-回滚：把 `official/current` 指回上一版 release，再 `systemctl reload nginx`。
+    本地：node scripts/build.mjs
+          $ts = Get-Date -Format yyyyMMddHHmmss
+          tar -czf "site-$ts.tgz" -C dist .
+    上传：scp site-$ts.tgz scripts/deploy.sh root@<deploy-host>:/tmp/
+    发布：ssh root@<deploy-host> "bash /tmp/deploy.sh $ts"
+
+`deploy.sh` 用 `rsync -a --delete --exclude 'workbench/'` 铺到 `/www/wwwroot/visionqa.cn/site`，**不会碰工作台目录**，也不需要重载 nginx（vhost 由产品仓库模板渲染）。
+
+回滚：把上一版 `site-$ts.tgz` 再跑一次 `deploy.sh` 即可（工作台目录不受影响）。
 
 ## 线上核验
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261209134936`（`official/current` 符号链接） |
+| 站点形态 | 官网 `/`（静态，/www/wwwroot/visionqa.cn/site）+ 工作台 `/workbench/`（同 vhost，Node 8799 供 /api） |
 | 首页 | 200，text/html，nginx 1.30.2 |
-| `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
+| `/workbench/` | 200，1032 字节（Vite base=/workbench/ 的 index.html，资源全在 /workbench/assets/） |
+| `/api/health` | 200（Node 健康检查，仍是工作台的后端） |
+| `/api/me` | 401 `{"error":"未登录"}`（顶部按钮据此显示「登录」） |
 | `/assets/contact-sheet.js` | 200，500784 字节（版本号 `?v=7d97bbbc5a`） |
 | `/assets/img/works-wall-v2/p01-necklace.webp` | 200，103688 字节 |
 | `/assets/img/works-wall-v2/v13-skin.mp4` | 200（Range 206），118115 字节 |

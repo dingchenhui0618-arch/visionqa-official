@@ -13,7 +13,16 @@ async def main():
         ctx = await b.new_context(viewport={"width":1440,"height":1000}, device_scale_factor=1)
         page = await ctx.new_page()
         errors=[]; failed=[]
-        page.on("console", lambda m: errors.append(m.text) if m.type in ("error",) else None)
+        # /api/me 未登录时返回 401，Chrome 会把这次请求记成一条 console error；
+        # 访客本来就没登录，这条是页面主动探测登录态造成的，不算页面错误。
+        def on_console(m):
+            text = m.text or ""
+            if m.type != "error":
+                return
+            if "api/me" in text:
+                return
+            errors.append(text)
+        page.on("console", on_console)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("requestfailed", lambda r: failed.append(r.url))
         await page.goto(HOME, wait_until="networkidle")

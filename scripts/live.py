@@ -3,7 +3,7 @@ import asyncio, io, json
 from playwright.async_api import async_playwright
 from PIL import Image
 
-BASE = "https://visionqa.dionysusding.cn/?csdebug=1"
+BASE = "https://visionqa.cn/?csdebug=1"
 OUT = r"D:\Projects\visionqa-official\docs"
 FIXED = ".nav, .scroll-progress, .skip-link"
 

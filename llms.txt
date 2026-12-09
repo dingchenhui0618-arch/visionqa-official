@@ -14,9 +14,9 @@
 
 ## 链接
 
-- 官网：https://visionqa.dionysusding.cn/
-- 文档：https://visionqa.dionysusding.cn/docs/
-- 调研问卷：https://visionqa.dionysusding.cn/survey/
+- 官网：https://visionqa.cn/
+- 文档：https://visionqa.cn/docs/
+- 调研问卷：https://visionqa.cn/survey/
 - 工作台：https://visionqa.cn
 - 产品源码（PolyForm Noncommercial 1.0.0）：https://github.com/dingchenhui0618-arch/VisionQA
 - 官网源码：https://github.com/dingchenhui0618-arch/visionqa-official

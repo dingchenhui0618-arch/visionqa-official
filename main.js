@@ -587,4 +587,24 @@
       }, 1600);
     });
   });
+  /* 登录态 CTA：同源 /api/me 有会话就直接进工作台，没会话就去登录页。
+     静态站没有后端，这里只做“读一次会话”，失败一律按未登录处理，不阻塞渲染。 */
+  const authLinks = doc.querySelectorAll("[data-auth-cta]");
+  if (authLinks.length) {
+    const paint = (signedIn) => {
+      authLinks.forEach((link) => {
+        const inHref = link.getAttribute("data-auth-href-in") || "/workbench/";
+        const outHref = link.getAttribute("data-auth-href-out") || "/workbench/#/login";
+        link.setAttribute("href", signedIn ? inHref : outHref);
+        link.textContent = signedIn ? "进入工作台" : "登录";
+        link.dataset.auth = signedIn ? "in" : "out";
+      });
+    };
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = window.setTimeout(() => ctrl && ctrl.abort(), 4000);
+    fetch("/api/me", { credentials: "same-origin", headers: { accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+      .then((res) => paint(res.ok))
+      .catch(() => paint(false))
+      .finally(() => window.clearTimeout(timer));
+  }
 })();
