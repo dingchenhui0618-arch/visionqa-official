@@ -127,6 +127,13 @@ async def main():
         await page.wait_for_timeout(2600)
         await freeze_gallery(page)
         await shot(page, path=rf"{OUT}\gallery.png", timeout=60000)
+
+        # 06 关于：字形变形是 WebGL，等它挂上 canvas 再截，避免截到降级态的第一个词
+        await page.evaluate("document.querySelector('#about').scrollIntoView()")
+        await page.wait_for_selector("#about canvas", timeout=15000)
+        await page.wait_for_timeout(1800)
+        await shot(page, path=rf"{OUT}\about.png", timeout=60000)
+        print("about canvas", await page.evaluate("!!document.querySelector('#about canvas')"))
         await ctx.close()
 
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)

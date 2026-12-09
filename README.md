@@ -25,7 +25,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 | 03 链路 | **一条内容走完六个环节**：找参考 → 拆结构 → 一键复刻 → 出片 → 合规审核 → 看数据，六步串在同一条内容记录上（桌面 3×2） |
 | 04 一键复刻 | 左：一张单子四步落地（dry-run / 10 分钟租约 / 四重预算闸 / 交片校验）；右：`replicate-1 / spec.json` 真字段；底部如实写「执行器 v1 只出预览成片」 |
 | 05 合规审核 | 评审单 + `review.json` 校验：结论带区域、条款可追溯、整改建议可执行、复查可回看 |
-| 06 关于我们 | 六条硬边界（只给判定不签字、不承诺 SLA、规则有版本、不转存原片、执行器只出预览成片、工作流仍 Beta）+ 开源仓库与联系邮箱 |
+| 06 关于 | WebGL 字形变形（React Bits Pro 的 about-13 移植成原生 TS）：大字「每一帧，」+ 四个词轮播（可核对 / 有依据 / 能复现 / 说得清，3.6 秒一换、悬停跳转、可点选），下面四栏各配一句做法；旧的六条「边界」卡片已删除，边界里真正要留的「能给什么、给不了什么」并进「说得清」一栏。底部保留开源仓库与联系邮箱 |
 | 07 入口 | 进入工作台 / GitHub / 反馈（页尾，整页到此结束） |
 | 404 | 静态 404 页：大号描边 404 + 回首页 |
 | /docs/ | **二级页：文档**。左侧粘性目录（开始 / 机制 / 帮助）+ 右侧正文：注册与进入、六个工作面（表格）、一键复刻（Spec 字段表 + 四步 + 预览片边界）、合规审核（查什么 / 判定三分类）、数据看板口径、积分与配额、常见问题、边界与安全；目录跟着滚动高亮 |
@@ -35,6 +35,8 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 ![六个工作面](docs/workbench-panels.png)
 
 ![作品墙](docs/gallery.png)
+
+![06 关于：每一帧，可核对 / 有依据 / 能复现 / 说得清](docs/about.png)
 
 ![手机首屏](docs/mobile-hero.png)
 
@@ -75,6 +77,8 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
     assets/img/works-wall-v2/*.webp 作品墙 15 张作品图（900 宽，按各自原始比例）
     assets/img/works-wall-v2/*.mp4  作品墙 3 条 3 秒无声循环（720 宽 H.264，单条 ≤0.32 MB）
     assets/contact-sheet.js         作品墙打包产物（esbuild，内含 three.js）
+    assets/about-morph.js           关于页字形变形打包产物（esbuild，内含 three.js）
+    scripts/about-morph.src.ts      about-13 的原生移植（WebGL 字形变形，无 React）
     scripts/contact-sheet.src.ts    联系表组件源码（从组件抽出、去掉 React 包装）
     scripts/vendor/three.module.js  three.js r169（MIT，只参与打包，不进 dist）
     scripts/build.mjs               生成 dist，并给静态资源加版本号
@@ -112,7 +116,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 截图与检查：
 
     $py = "C:/Users/123/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe"
-    & $py scripts/shots.py     # docs/site-desktop.png · site-tablet.png · site-mobile.png · hero-workbench.png · gallery.png · mobile-hero.png
+    & $py scripts/shots.py     # docs/site-desktop.png · site-tablet.png · site-mobile.png · hero-workbench.png · gallery.png · about.png · mobile-hero.png
     & $py scripts/qa.py        # scripts/qa.json
     & $py scripts/og.py        # og.png（1200×630）
     & $py scripts/live.py      # docs/live-desktop.png · live-mobile.png · scripts/live-qa.json
@@ -143,17 +147,19 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 
 | 项目 | 结果 |
 | --- | --- |
-| release | `site-20261209103705`（`official/current` 符号链接） |
+| release | `site-20261209121314`（`official/current` 符号链接） |
 | 首页 | 200，text/html，nginx 1.30.2 |
 | `/api/health` | 200 `{"ok":true,"service":"visionqa-official"}` |
 | `/assets/contact-sheet.js` | 200，500567 字节（版本号 `?v=d8d127bb9b`） |
 | `/assets/img/works-wall-v2/p01-necklace.webp` | 200，103688 字节 |
 | `/assets/img/works-wall-v2/v13-skin.mp4` | 200（Range 206），118115 字节 |
+| `/assets/about-morph.js` | 200，490789 字节（版本号 `?v=8eb94950c2`） |
 | 横向溢出 | 320 / 390 / 768 / 1024 / 1440 / 1920 六档均为 0 |
 | 控制台错误 / 失败请求 | 0 / 0；14 张 `<img>` 全部加载 |
 | 导航反色 | Hero 内 `tone=light`（黑字白底），滚出 Hero 回 `dark` |
 | Hero | 白底 `rgb(255,255,255)`，7 张卡片全部进场，指针倾斜 transform 生效 |
 | 板块进场 | 31 个 `[data-reveal]` 分属 8 个板块，初始 `translateY(64px) scale(.97)`，进入视口后全部归位且只播一次 |
+| 关于页字形变形 | canvas 墨迹 332×112 与 DOM 文字 337×112 对齐（误差 ≤2%）；`data-active` 3.6 秒从 0 推进到 1，悬停第 3 栏跳到 2；console 0 错误 |
 | 作品墙 | 整屏 1000px，canvas 1440×999，18 张卡片；每条按自身比例出卡（3:4 / 2:3 / 16:9 混排，17 个不同宽高比），3 条视频 `readyState=4`、`currentTime` 持续前进，帧号持续增长 |
 | 工作台联系表 | 指针移动后整块倾斜（computed transform 带 perspective），离开复位 |
 | 滚动 | 指针压在风险样本上滚轮，`scrollY` 直达 `scrollHeight - innerHeight`，不会停在第二屏 |
@@ -165,7 +171,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 ## 素材与许可
 
 - 界面截图来自产品仓库 `D:/Projects/VisionQA/docs`，已裁掉侧栏与账号信息；demo 数据不代表客户采用或生产稳定性。
-- 版式参照 **React Bits Pro** 的 Hero2 卡片墙、ContactSheet 联系表与 404 场景（项目已获授权）。联系表是把这个组件的 three.js 部分抽出来、去掉 React 包装后接在本站上，所以 `scripts/contact-sheet.src.ts` 里的着色器与 `createStream` 与上游一致；其余版式是用原生 HTML/CSS/JS 重写的。
+- 版式参照 **React Bits Pro** 的 Hero2 卡片墙、ContactSheet 联系表、About 13（关于页字形变形）与 404 场景（项目已获授权）。联系表是把这个组件的 three.js 部分抽出来、去掉 React 包装后接在本站上，所以 `scripts/contact-sheet.src.ts` 里的着色器与 `createStream` 与上游一致；其余版式是用原生 HTML/CSS/JS 重写的。
 - 作品墙的 15 张图与 3 条视频由业主提供：12 张为业主发来的作品截图（附件转 webp），4 张取自 [lumoai.art/beta](https://lumoai.art/beta/) 的公开案例图，3 条循环从业主素材（仿真人皮肤 / 真人作品 / 电商素材）各截 3 秒重压。**素材版权归业主或其上游作者**，上线前如需替换，按上文「作品墙：怎么换作品」做。
 - three.js 为 r169（MIT），随包打进 `assets/contact-sheet.js`，不进 `dist`。
 - 产品源码按 PolyForm Noncommercial 1.0.0 授权；本仓库只包含官网静态资源。

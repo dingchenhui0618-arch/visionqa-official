@@ -28,6 +28,7 @@ const assets = {
   "/styles.css": version("styles.css"),
   "/main.js": version("main.js"),
   "/assets/contact-sheet.js": version("assets/contact-sheet.js"),
+  "/assets/about-morph.js": version("assets/about-morph.js"),
 };
 for (const page of ["index.html", "404.html", "og.html", "docs/index.html", "survey/index.html"]) {
   const file = path.join(dist, page);
