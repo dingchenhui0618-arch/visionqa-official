@@ -1404,15 +1404,15 @@ const createStream = (
    换作品时把新文件放进 assets/img/works-wall-v2/ 再改这里的 src 即可。 */
 export const contactItems = [
   { src: "/assets/img/works-wall-v2/p01-necklace.webp", alt: "项链特写：珠宝 · 静物", title: "项链特写", subtitle: "珠宝 · 静物 · 3:4" },
-  { src: "/assets/img/works-wall-v2/v23-toast.mp4", video: true, alt: "吐司海报：食品 · 静物 · 3 秒循环", title: "吐司海报", subtitle: "食品 · 静物 · 3 秒循环" },
-  { src: "/assets/img/works-wall-v2/v22-baguette.mp4", video: true, alt: "法棍陈列：配饰 · 创意 · 3 秒循环", title: "法棍陈列", subtitle: "配饰 · 创意 · 3 秒循环" },
-  { src: "/assets/img/works-wall-v2/v20-apple.mp4", video: true, alt: "苹果首饰：配饰 · 创意 · 3 秒循环", title: "苹果首饰", subtitle: "配饰 · 创意 · 3 秒循环" },
-  { src: "/assets/img/works-wall-v2/v24-beauty.mp4", video: true, alt: "美妆侧脸：美妆 · 特写 · 3 秒循环", title: "美妆侧脸", subtitle: "美妆 · 特写 · 3 秒循环" },
-  { src: "/assets/img/works-wall-v2/v25-cedar.mp4", video: true, alt: "雪松香氛：香氛 · 场景主图 · 3 秒循环", title: "雪松香氛", subtitle: "香氛 · 场景主图 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v23-toast.mp4", video: true, alt: "古装真人剧：真人剧 · 古装 · 3 秒循环", title: "古装真人剧", subtitle: "真人剧 · 古装 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v22-baguette.mp4", video: true, alt: "电商信息流：电商 · 信息流 · 3 秒循环", title: "电商信息流", subtitle: "电商 · 信息流 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v20-apple.mp4", video: true, alt: "现代真人剧：真人剧 · 现代 · 3 秒循环", title: "现代真人剧", subtitle: "真人剧 · 现代 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v24-beauty.mp4", video: true, alt: "猫狗宠物剧：宠物 · 剧情 · 3 秒循环", title: "猫狗宠物剧", subtitle: "宠物 · 剧情 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v25-cedar.mp4", video: true, alt: "电商口播：电商 · 口播 · 3 秒循环", title: "电商口播", subtitle: "电商 · 口播 · 3 秒循环" },
   { src: "/assets/img/works-wall-v2/p06-2.webp", alt: "瞬吸干爽：母婴 · 产品主图", title: "瞬吸干爽", subtitle: "母婴 · 产品主图 · 3:4" },
   { src: "/assets/img/works-wall-v2/p06-3.webp", alt: "晨间慢磨：家电 · 场景主图", title: "晨间慢磨", subtitle: "家电 · 场景主图 · 3:4" },
   { src: "/assets/img/works-wall-v2/p06-4.webp", alt: "轻量露营：户外 · 场景主图", title: "轻量露营", subtitle: "户外 · 场景主图 · 3:4" },
-  { src: "/assets/img/works-wall-v2/v21-blackdress.mp4", video: true, alt: "黑裙 lookbook：服饰 · 人像 · 3 秒循环", title: "黑裙 lookbook", subtitle: "服饰 · 人像 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v21-blackdress.mp4", video: true, alt: "职场真人剧：真人剧 · 职场 · 3 秒循环", title: "职场真人剧", subtitle: "真人剧 · 职场 · 3 秒循环" },
   { src: "/assets/img/works-wall-v2/p08-street.webp", alt: "街头 lookbook：服饰 · 双人", title: "街头 lookbook", subtitle: "服饰 · 双人 · 2:3" },
   { src: "/assets/img/works-wall-v2/p09-gown.webp", alt: "室内成衣：服饰 · 场景", title: "室内成衣", subtitle: "服饰 · 场景 · 3:4" },
   { src: "/assets/img/works-wall-v2/p10-poster.webp", alt: "内衣海报：服饰 · 海报", title: "内衣海报", subtitle: "服饰 · 海报 · 竖版" },
@@ -1420,8 +1420,8 @@ export const contactItems = [
   { src: "/assets/img/works-wall-v2/p12-bath.webp", alt: "浴室场景：家居 · 场景", title: "浴室场景", subtitle: "家居 · 场景 · 2:3" },
   { src: "/assets/img/works-wall-v2/v13-skin.mp4", video: true, alt: "数字人肤质：仿真人 · 3 秒循环", title: "数字人肤质", subtitle: "仿真人 · 3 秒循环" },
   { src: "/assets/img/works-wall-v2/v14-film.mp4", video: true, alt: "真人成片：影视 · 3 秒循环", title: "真人成片", subtitle: "影视 · 3 秒循环" },
-  { src: "/assets/img/works-wall-v2/v15-ecom.mp4", video: true, alt: "试穿成片：电商 · 3 秒循环", title: "试穿成片", subtitle: "电商 · 3 秒循环" },
-  { src: "/assets/img/works-wall-v2/v16-icefilm.mp4", video: true, alt: "剧情成片：短剧 · 3 秒循环", title: "剧情成片", subtitle: "短剧 · 3 秒循环" }
+  { src: "/assets/img/works-wall-v2/v15-ecom.mp4", video: true, alt: "海外真人剧：真人剧 · 海外 · 3 秒循环", title: "海外真人剧", subtitle: "真人剧 · 海外 · 3 秒循环" },
+  { src: "/assets/img/works-wall-v2/v16-icefilm.mp4", video: true, alt: "海外口播：口播 · 海外 · 3 秒循环", title: "海外口播", subtitle: "口播 · 海外 · 3 秒循环" }
 ];
 
 const hiddenText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;";
