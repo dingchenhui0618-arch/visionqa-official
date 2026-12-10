@@ -21,7 +21,7 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 | 区块 | 内容 |
 | --- | --- |
 | Hero（白底） | 居中标题「每一帧，都有依据。」+ 副标「六个工作面接成一条链，跑完一次能复用下一次；效果不靠感觉，靠播放说话。」+ 七张工作面卡片墙（两列错落 + 三张单卡）。指针在区域内移动时每张卡按距离做 rotateX / rotateY（±18°，弹簧插值），进场逐张上浮。**纯白底、只用黑白灰**，卡片去色；导航压在白底上时反色为黑字 |
-| 01 作品墙 | **第二个整屏区块**：WebGL 作品流从中心向外涌出，19 条作品（珠宝与食品静物 / 场景主图 / 服饰 lookbook / 4 条 3 秒无声循环；墙面同时 18 张，多出的一条在流里轮换），**每条按自己原始比例出卡（3:4、2:3、9:16、16:9 混排，不裁不压扁）**，图片 900 宽 webp，视频 720 宽 H.264、单条 ≤0.32 MB。可拖动、点击放大（Esc 关闭）、方向键推流、空格暂停（同时暂停视频）；滚轮不劫持，停在画面上也能直接滚到下一屏。数据在 `scripts/contact-sheet.src.ts` 的 `contactItems`（打包进 `assets/contact-sheet.js`），素材在 `assets/img/works-wall-v2/` |
+| 01 作品墙 | **第二个整屏区块**：WebGL 作品流从中心向外涌出，19 条作品（9 张作品图 + 10 条 3 秒无声循环；墙面同时 18 张，多出的一条在流里轮换），**每条按自己原始比例出卡（3:4、2:3、9:16、16:9 混排，不裁不压扁）**，图片 900 宽 webp，视频 720 宽 H.264、单条 ≤0.3 MB。可拖动、点击放大（Esc 关闭）、方向键推流、空格暂停（同时暂停视频）；滚轮不劫持，停在画面上也能直接滚到下一屏。数据在 `scripts/contact-sheet.src.ts` 的 `contactItems`（打包进 `assets/contact-sheet.js`），素材在 `assets/img/works-wall-v2/` |
 | 02 工作台 | **浅底、居中、单张大卡 + 六颗胶囊**（参照 DeepSeek 官网的功能展示写法）：六块**渲染界面**，版式各不相同——① 爆款雷达：检索结果 + 拆解任务（pending→parsing→ready，产出钩子·分镜·依据）；② 智能体接入：三个小组（电商选题 / 素材复刻 / 合规答疑）+ 配对码 + Claude Code / Codex / WorkBuddy / 豆包 / DeepSeek 的对话流；③ 快捷创作：一句话输入 + 参数条 + 六条样片（前五条是成片首帧带播放标识与时长，最后一条是三视图设定，只出图不出片、不挂播放键）；④ 无限画布：照真实画布渲染的状态条 + 工具轨 + 2×2 四张卡（左上角色·儿童、右上角色·工人、左下场景·室内、右下场景·站台）按原图比例 118×66 排布，四根虚线统一汇到右侧 104×150 的竖版成片节点（p4 当封面，只有封面与播放键）+ 缩放条；⑤ 合规评审：平台/类型/参数 + 判成三档 + 四条命中（带条款依据与整改建议）+ 最近判定；⑥ 数据看板：三格 KPI + 作品表现表 + 待确认候选 + 未采集，全部按真实页面口径 |
 | 03 链路 | **一条内容走完六个环节**：找参考 → 拆结构 → 一键复刻 → 出片 → 合规审核 → 看数据，六步串在同一条内容记录上（桌面 3×2） |
 | 04 一键复刻 | 左：一张单子四步落地（dry-run / 10 分钟租约 / 四重预算闸 / 交片校验）；右：`replicate-1 / spec.json` 真字段；底部如实写「执行器 v1 只出预览成片」 |
@@ -36,6 +36,8 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 ![六个工作面](docs/workbench-panels.png)
 
 ![作品墙](docs/gallery.png)
+
+2026-12-10 换片：作品墙的苹果首饰、黑裙 lookbook、法棍陈列、吐司海报、美妆侧脸、雪松香氛六格改成 3 秒无声循环（720 宽 H.264），登录页左侧卷轴同步换封面与视频，点开按原始比例播放；实拍见 [docs/login-video-open.png](docs/login-video-open.png)。
 
 ![06 关于：每一帧，可核对 / 有依据 / 能复现 / 说得清](docs/about.png)
 
@@ -75,8 +77,8 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
     og.html / og.png                1200×630 社交卡片（og.html 是源）
     assets/img/reel/*.svg           卡片墙的七张封面（程序化 SVG）
     assets/img/shots/*.webp         真实产品界面（已裁掉侧栏与账号）
-    assets/img/works-wall-v2/*.webp 作品墙 15 张作品图（900 宽，按各自原始比例）
-    assets/img/works-wall-v2/*.mp4  作品墙 4 条 3 秒无声循环（720 宽 H.264，单条 ≤0.32 MB）
+    assets/img/works-wall-v2/*.webp 作品墙 9 张作品图（900 宽，按各自原始比例）
+    assets/img/works-wall-v2/*.mp4  作品墙 10 条 3 秒无声循环（720 宽 H.264，单条 ≤0.3 MB）
     assets/contact-sheet.js         作品墙打包产物（esbuild，内含 three.js）
     assets/about-morph.js           关于页字形变形打包产物（esbuild，内含 three.js）
     scripts/about-morph.src.ts      about-13 的原生移植（WebGL 字形变形，无 React）
@@ -159,10 +161,12 @@ VisionQA 不是「再做一个内容工具」。它是一张内容合规工作�
 | `/api/me` | 401 `{"error":"未登录"}`（顶部按钮据此显示「登录」） |
 | 老链接 | `visionqa.cn/#/projects` 这类 hash 地址在 index.html 里 `location.replace('/workbench/' + hash)`，实测跳到 `/workbench/#/projects`；`#about` 这类锚点不受影响 |
 | 顶部登录态按钮 | 无会话：显示「登录」→ `/workbench/#/login`（headless 实测）；用户真实浏览器有会话：显示「进入工作台」→ `/workbench/`（`data-auth="in"`，2026-12-09 实测） |
-| `/assets/contact-sheet.js` | 200，500784 字节（版本号 `?v=7d97bbbc5a`） |
+| `/assets/contact-sheet.js` | 200，501094 字节（版本号 `?v=ea582c9bd5`） |
 | `/assets/img/works-wall-v2/p01-necklace.webp` | 200，103688 字节 |
 | `/assets/img/works-wall-v2/v13-skin.mp4` | 200（Range 206），118115 字节 |
 | `/assets/img/works-wall-v2/v16-icefilm.mp4` | 200（Range 206），174220 字节 |
+| `/assets/img/works-wall-v2/v20-apple.mp4` | 200，36972 字节（2026-12-10 换片） |
+| `/assets/img/works-wall-v2/v25-cedar.mp4` | 200，199430 字节（2026-12-10 换片） |
 | `/assets/about-morph.js` | 200，490789 字节（版本号 `?v=8eb94950c2`） |
 | 横向溢出 | 320 / 390 / 768 / 1024 / 1440 / 1920 六档均为 0 |
 | 控制台错误 / 失败请求 | 0 / 0；14 张 `<img>` 全部加载 |
