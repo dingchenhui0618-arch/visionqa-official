@@ -13,7 +13,7 @@ for (const file of ["index.html", "404.html", "og.html", "styles.css", "main.js"
 fs.cpSync(path.join(root, "assets"), path.join(dist, "assets"), { recursive: true });
 
 // 二级页面：pages/x.html -> /x/index.html（目录式 URL，nginx 的 $uri/ + index 直接命中）
-for (const [src2, out] of [["pages/docs.html", "docs/index.html"], ["pages/survey.html", "survey/index.html"]]) {
+for (const [src2, out] of [["pages/docs.html", "docs/index.html"], ["pages/survey.html", "survey/index.html"], ["pages/compliance.html", "compliance/index.html"]]) {
   const from = path.join(root, src2);
   if (!fs.existsSync(from)) continue;
   fs.mkdirSync(path.dirname(path.join(dist, out)), { recursive: true });
@@ -38,7 +38,7 @@ for (const group of ["studio", "origin"]) {
     assets["/" + url] = version(url);
   }
 }
-for (const page of ["index.html", "404.html", "og.html", "docs/index.html", "survey/index.html"]) {
+for (const page of ["index.html", "404.html", "og.html", "docs/index.html", "survey/index.html", "compliance/index.html"]) {
   const file = path.join(dist, page);
   if (!fs.existsSync(file)) continue;
   let html = fs.readFileSync(file, "utf8");
