@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#171b20"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+    <g id="mark" fill="none" stroke="#efc9a6" stroke-linecap="round" stroke-linejoin="round"><path d="M231 275h338l36 319a24 24 0 0 1-24 27H219a24 24 0 0 1-24-27z"/><path d="M311 328V221a89 89 0 0 1 178 0v107"/><path d="M313 393q86 197 174 0M392 497l-14 16q-8 14 22 36q30-22 22-36l-14-16z"/><circle cx="311" cy="328" r="8"/><circle cx="489" cy="328" r="8"/></g>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <use href="#mark" stroke-width="10" opacity=".5" filter="url(#glow)"/>
+  <use href="#mark" stroke-width="3"/>
+  <text x="400" y="748" text-anchor="middle" fill="#9aa0a8" font-family="monospace" font-size="22" letter-spacing="5">04 / COMMERCE</text>
+</svg>

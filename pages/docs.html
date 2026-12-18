@@ -4,22 +4,29 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>文档 · VisionQA</title>
-<meta name="description" content="VisionQA 文档：六个工作面怎么用、一键复刻的 Spec 与四步协议、合规审核判定口径、数据看板怎么算、积分与配额怎么走。" />
+<meta name="description" content="了解 VisionQA 七个工作面的用法。从爆款雷达、智能体接入、快捷创作和电商创作，到无限画布、合规评审与数据看板，按需查看操作步骤和积分记录。" />
 <meta name="theme-color" content="#080808" />
 <meta name="color-scheme" content="dark" />
 <link rel="canonical" href="https://visionqa.cn/docs/" />
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/favicon.svg?v=724178cbaa" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=724178cbaa" />
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="/styles.css" />
+<style>
+  .docs__main, .docs__main section { scroll-margin-top: var(--nav); }
+  .docs__main ol { list-style: decimal; }
+  .docs__main ul { list-style: disc; }
+  .docs__side { max-height: calc(100dvh - var(--nav) - var(--space-12)); overflow-y: auto; }
+</style>
 </head>
 <body class="doc-page">
 <a class="skip-link" href="#main">跳到正文</a>
 
 <header class="nav nav--page" data-nav>
   <div class="nav__inner">
-    <a class="brand" href="/" aria-label="VisionQA 首页"><svg class="brand__mark" viewBox="0 0 256 256" aria-hidden="true"><path d="M38 78V38h40v16H54v24Z" fill="currentColor"/><path d="M178 178h24v-24h16v40h-40Z" fill="currentColor"/><circle cx="136" cy="116" r="49" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="20"/><path d="M48 82h27l37 59 37-59h27l-52 90h-24Z" fill="currentColor"/><path d="M151 149l39 39-15 15-39-39Z" fill="currentColor"/></svg><span class="brand__word">VisionQA</span></a>
+    <a class="brand" href="/" aria-label="VisionQA 首页"><svg class="brand__mark" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M612.5 75.43L603.5 76.18L588.5 78.21L574.5 81.14L560.5 85.09L549.5 89.38L540.5 94.08L531.5 100.22L526.57 104.5L527.5 105.3L542.5 104.15L565.5 103.37L589.5 104.32L607.5 106.26L619.5 108.27L636.5 112.21L649.5 116.21L662.5 121.26L676.5 128.08L688.5 135.19L698.5 142.15L709.5 151.34L715.5 157.1L724.87 167.5L731.82 176.5L739.68 188.5L747.79 203.5L753.85 217.5L758.82 231.5L763.71 248.5L767.82 266.5L770.82 284.5L772.79 302.5L773.64 320.5L773.53 335.5L772.68 351.5L770.9 367.5L767.69 386.5L764.85 399.5L760.8 414.5L755.73 430.5L751.79 441.5L745.74 456.5L738.83 471.5L731.72 485.5L725.74 496.5L716.77 511.5L709.75 522.5L700.74 535.5L685.71 555.5L676.69 566.5L665.96 578.5L652.47 592.5L642.5 602L632.5 610.83L620.5 620.71L608.5 629.74L598.5 636.72L584.5 645.75L572.5 652.84L559.5 659.92L545.5 666.79L517.5 678.71L491.5 687.74L477.5 691.88L462.5 695.75L448.5 698.79L431.5 701.88L418.5 703.78L400.5 705.72L379.5 706.94L350.5 706.69L336.5 705.74L320.5 703.64L309.5 701.78L296.5 698.9L284.5 695.66L272.5 691.77L255.5 684.83L246.5 680.57L237.5 675.75L222.5 666.72L205.5 654.75L194.5 645.53L187.5 639.06L179.11 630.5L171.25 621.5L165.16 613.5L159.11 604.5L154.34 596.5L150.19 588.5L146.22 579.5L143.17 571.5L139.26 558.5L137.26 549.5L135.07 533.5L134.65 520.5L135.16 506.5L137.16 492.5L140.17 479.5L144.31 466.5L149.24 454.5L155.41 442.5L163.13 430.5L171.02 420.5L177.28 413.5L181.5 409.37L191.5 401.1L195.5 398.17L203.5 393.16L214.5 387.45L227.5 382.26L238.5 379.23L250.5 377.15L261.5 376.2L277.5 376.4L287.5 377.37L299.5 379.32L311.5 382.13L321.5 385.13L333.5 389.3L345.5 394.2L354.5 398.27L366.5 404.4L378.5 411.2L394.5 421.35L555.5 529.3L573.5 541.7L575.5 542.77L575.73 542.5L464.07 405.5L415.22 344.5L405.33 330.5L395.19 313.5L389.23 301.5L385.11 291.5L382.31 283.5L379.23 272.5L377.18 261.5L376.12 250.5L376.04 240.5L377.16 227.5L378.38 220.5L381.32 209.5L384.15 201.5L388.06 192.5L393.31 182.5L397.05 176.5L404.17 166.5L412.37 156.5L417.5 150.94L428.5 140.06L439.94 129.5L440.55 128.5L419.5 136.65L392.5 145.85L375.5 150.79L354.5 155.82L332.5 159.74L316.5 161.73L305.5 162.66L285.5 163.34L267.5 162.91L245.5 160.82L232.5 158.71L210.5 153.71L194.5 148.89L175.5 141.66L162.5 135.9L140.5 124.69L126.5 116.83L117.5 111.31L116.52 111.5L133.7 137.5L145.68 157.5L155.79 177.5L163.71 197.5L166.75 207.5L169.69 219.5L171.68 230.5L172.68 238.5L173.53 255.5L172.93 271.5L171.69 282.5L168.9 297.5L165.72 309.5L161.71 321.5L156.7 333.5L151.91 343.5L111.31 418.5L104.28 432.5L94.18 454.5L85.2 476.5L78.23 496.5L74.28 509.5L70.33 524.5L66.23 543.5L64.24 554.5L62.36 568.5L60.15 592.5L59.8 619.5L60.15 631.5L61.2 645.5L64.2 668.5L66.21 679.5L69.15 692.5L72.2 704.5L75.2 714.5L83.3 737.5L90.2 753.5L100.29 773.5L112.25 793.5L121.28 806.5L131.25 819.5L144.08 834.5L158.76 849.5L175.5 864.65L189.5 875.78L209.5 889.84L227.5 900.69L244.5 909.76L264.5 918.85L287.5 927.69L303.5 932.74L322.5 937.74L336.5 940.77L352.5 943.69L376.5 946.88L400.5 948.78L431.5 949.15L447.5 948.7L460.5 947.86L472.5 946.75L495.5 943.88L519.5 939.7L545.5 933.85L567.5 927.72L591.5 919.81L617.5 909.87L640.5 899.76L656.5 891.81L673.5 882.78L692.5 871.71L715.5 856.85L742.5 837.27L747.5 834.15L751.5 832.14L756.5 830.23L761.5 829.06L769.5 828.31L778.5 829.2L782.5 830.19L787.5 832.04L793.5 835.26L943.5 939.92L946.5 941.57L942.77 935.5L919.76 901.5L843.3 789.5L839.2 782.5L837.23 777.5L835.36 768.5L835.08 762.5L835.35 757.5L836.22 752.5L838.17 746.5L841.06 740.5L844.4 735.5L865.75 706.5L881.64 682.5L898.68 653.5L907.73 636.5L912.63 626.5L919.65 611.5L927.77 592.5L935.81 571.5L943.74 547.5L948.84 529.5L952.74 513.5L958.86 482.5L962.8 450.5L963.77 436.5L964.3 418.5L963.83 389.5L962.84 376.5L960.8 359.5L956.81 336.5L952.82 319.5L949.8 308.5L941.76 284.5L931.82 260.5L926.59 249.5L920.82 238.5L912.83 224.5L907.84 216.5L898.88 203.5L892.86 195.5L876.91 176.5L868.5 167.75L857.5 157.2L842.5 144.3L827.5 133.24L818.5 127.17L810.5 122.23L794.5 113.21L782.5 107.21L773.5 103.24L763.5 99.13L747.5 93.33L723.5 86.19L696.5 80.19L668.5 76.27L655.5 75.13L639.5 74.61L624.5 74.81Z"/></svg><span class="brand__word">VisionQA</span></a>
     <nav class="nav__links" aria-label="主导航">
       <a href="/#workbench">功能</a>
       <a href="/docs/" aria-current="true">文档</a>
@@ -42,131 +49,148 @@
   <aside class="docs__side" aria-label="文档目录">
     <p class="docs__group">开始</p>
     <a href="#start" data-doc-link>注册与进入</a>
-    <a href="#surfaces" data-doc-link>六个工作面</a>
+    <a href="#surfaces" data-doc-link>七个工作面</a>
 
-    <p class="docs__group">机制</p>
-    <a href="#replicate" data-doc-link>一键复刻</a>
-    <a href="#compliance" data-doc-link>合规审核</a>
-    <a href="#metrics" data-doc-link>数据看板口径</a>
-    <a href="#credits" data-doc-link>积分与配额</a>
+    <p class="docs__group">使用指南</p>
+    <a href="#replicate" data-doc-link>拆解与复刻</a>
+    <a href="#rooms" data-doc-link>智能体接入</a>
+    <a href="#commerce" data-doc-link>电商创作</a>
+    <a href="#compliance" data-doc-link>合规评审</a>
+    <a href="#metrics" data-doc-link>数据看板</a>
+    <a href="#credits" data-doc-link>任务与积分</a>
 
     <p class="docs__group">帮助</p>
     <a href="#faq" data-doc-link>常见问题</a>
-    <a href="#limits" data-doc-link>边界与安全</a>
+    <a href="#limits" data-doc-link>素材与授权</a>
     <a class="docs__cta" href="/survey/">填一份调研问卷 →</a>
   </aside>
 
   <main class="docs__main" id="main">
     <p class="docs__kicker">VISIONQA · 文档</p>
     <h1>文档</h1>
-    <p class="docs__lede">工作台的每一屏在做什么、判定怎么出、积分怎么算。看完这一页，你能把一条内容从找参考跑到看数据。</p>
-    <p class="docs__meta">公开测试 · 文档随产品更新 · 最后更新 2026-12-08</p>
+    <p class="docs__lede">第一次做商品图，可以先看<a href="#commerce">电商创作</a>。已经发布了作品，可以直接去<a href="#metrics">数据看板</a>，从收藏和评论里找下一组图的方向。</p>
+    <p class="docs__meta">公开测试 · 更新于 2026-12-16</p>
 
     <section id="start">
       <h2>注册与进入</h2>
-      <ul>
-        <li>用邮箱或手机号注册，验证码一次性有效、有冷却与试错上限；建议顺手开两步验证。</li>
-        <li>登录后进的是<b>工作台首页</b>，六个入口在同一屏：爆款雷达、模板库、快捷创作、无限画布、合规审核、数据看板。</li>
-        <li>这里还有一个房间可以接入你自己的智能体：8 位配对码换令牌，智能体按只读 / 写操作分级，写操作要你逐次批准。</li>
-      </ul>
+      <ol>
+        <li>打开<a href="/workbench/">工作台</a>。已有账号可用邮箱或手机号和密码登录，开启两步验证后还需输入验证码。</li>
+        <li>新用户可在登录页选择「注册」。注册入口、手机号注册和短信登录是否开放，以页面显示为准。</li>
+        <li>登录后，侧栏的「创作」里有快捷创作、电商创作和无限画布。要找已有的作品、商品档案或模板，请展开「资源」。</li>
+      </ol>
     </section>
 
     <section id="surfaces">
-      <h2>六个工作面</h2>
+      <h2>七个工作面</h2>
+      <p>可以从任一环节开始。点击下方的工作面名称，进入工作台对应页面。</p>
       <table class="doc-table">
-        <thead><tr><th>工作面</th><th>做什么</th><th>产出</th></tr></thead>
+        <thead><tr><th scope="col">工作面</th><th scope="col">可以做什么</th><th scope="col">侧栏位置</th></tr></thead>
         <tbody>
-          <tr><td>爆款雷达</td><td>按平台与关键词检索公开内容，看标题、作者、时长、播放、点赞、评论、转发、收藏</td><td>链接与拆解结果（不下载、不转存原片）</td></tr>
-          <tr><td>模板库</td><td>把内容拆成脚本骨架与分镜：段落、时长、台词、画面、运镜；保留版本历史与公共模板</td><td>可复用的脚本与分镜，可直接开成作品</td></tr>
-          <tr><td>一键复刻</td><td>写一张 Spec 下单，本机执行器领任务、逐步上报</td><td>成片 + manifest 清单</td></tr>
-          <tr><td>快捷创作</td><td>一句话出图出视频，比例、画质、时长、分辨率都能改；参考图可沿用</td><td>图片 / 视频素材</td></tr>
-          <tr><td>无限画布</td><td>素材自由摆放，出图出片就地发生</td><td>画布与节点产物</td></tr>
-          <tr><td>合规审核</td><td>选平台、填内容，按平台规则逐条判定</td><td>判定 + 依据 + 整改建议</td></tr>
+          <tr><td><a href="/workbench/#/radar">爆款雷达</a></td><td>在抖音、小红书找参考，把开场、台词和分镜整理成模板。</td><td>工具</td></tr>
+          <tr><td><a href="/workbench/#/rooms">智能体接入</a></td><td>在房间里接入自己的 AI 助手，分配职责，讨论并提交创作草稿。</td><td>模型与接入</td></tr>
+          <tr><td><a href="/workbench/#/agents">快捷创作</a></td><td>用对话写脚本、修改参考图，或用一张首帧图制作短视频。</td><td>创作</td></tr>
+          <tr><td><a href="/workbench/#/commerce">电商创作</a></td><td>用商品图制作套图和详情页分屏，参考构图、替换场景或替换产品。</td><td>创作</td></tr>
+          <tr><td><a href="/workbench/#/board">无限画布</a></td><td>把图片、文字和视频放在同一张画布上，连接节点，沿用素材继续创作。</td><td>创作</td></tr>
+          <tr><td><a href="/workbench/#/review">合规评审</a></td><td>按目标平台检查标题、正文和视频规格，单独查看视频抽帧的评审结果。</td><td>工具</td></tr>
+          <tr><td><a href="/workbench/#/metrics">数据看板</a></td><td>同步或导入作品数据，对比播放量、互动和粉丝变化，规划下一次创作。</td><td>工具</td></tr>
         </tbody>
       </table>
+      <p class="doc-note"><a href="/#workbench">官网交互演示</a>使用预制样片和示例数据。切换场景、试用对比滑杆或播放样片都不会提交生成任务，也不会扣除积分。</p>
     </section>
 
     <section id="replicate">
-      <h2>一键复刻</h2>
-      <p>复刻不是把别人的片子下下来改。平台侧写 Spec，本机执行器按这张单子干活，每一步都留记录。</p>
-      <h3>Spec 字段</h3>
+      <h2>拆解与复刻</h2>
+      <p>在「爆款雷达」找到参考作品后，根据手里的素材选择下一步。</p>
+      <ul>
+        <li><b>加入模板库</b>会保存原链接与互动数据，方便日后回看。</li>
+        <li><b>拆解</b>适合手里已有口播稿或分镜表的情况。粘贴内容，点击「保存素材并拆解」，完成后去<a href="/workbench/#/templates">模板库</a>查看开场和分镜。</li>
+        <li><b>一键复刻</b>会尝试解析视频，提取画面、脚本结构与分镜，保存为模板。手里已有可解析的视频链接时，也可以点「拆自己的链接」。</li>
+      </ul>
+      <p>例如，参考视频先给出吊坠特写，再展示佩戴效果。你可以保留这两个镜头的先后顺序，换上自己的商品和文案，从模板新建作品。</p>
+      <p class="doc-note">在雷达里拆解参考，无需编写 Spec。接入本机执行器时，才会用到这种任务说明，约定来源、步骤、预算和交付要求。</p>
+    </section>
+
+    <section id="rooms">
+      <h2>智能体接入</h2>
+      <p>打开「模型与接入」里的<a href="/workbench/#/rooms">智能体接入</a>（Beta）。房主在房间的成员面板里选择「接入我的智能体」，复制含配对码的接入指令，交给可信的助手。</p>
+      <ul>
+        <li><b>已配对</b>表示已授权。外部助手需要持续接收消息才会显示「正在监听」。如果它没有回复，先检查外部客户端是否还在运行。</li>
+        <li>房主可设置成员职责、生成范围和单个委派任务的积分上限。只想讨论创意时，选择「仅讨论和草稿」。聊天费用另计。</li>
+      </ul>
+    </section>
+
+    <section id="commerce">
+      <h2>电商创作</h2>
+      <p>以官网演示中的草莓珍珠项链为例，先准备一张能看清整条项链的商品图，再补一张吊坠特写。</p>
+      <h3>选对模式</h3>
       <table class="doc-table">
-        <thead><tr><th>字段</th><th>含义</th></tr></thead>
+        <thead><tr><th scope="col">模式</th><th scope="col">适合的任务</th></tr></thead>
         <tbody>
-          <tr><td><code>source</code></td><td>来源平台与时长，只能引用公开链接</td></tr>
-          <tr><td><code>intent</code></td><td>想复刻成什么，一句话写清楚</td></tr>
-          <tr><td><code>budget</code></td><td>这次允许多少积分、多少次工具调用</td></tr>
-          <tr><td><code>steps</code></td><td>要跑的步骤（分镜 / 出帧 / 预览…）</td></tr>
-          <tr><td><code>deliverables</code></td><td>交付物（final.mp4、manifest.json）</td></tr>
-          <tr><td><code>accept</code></td><td>验收断言：步数、体积上限、容器、首帧非黑</td></tr>
+          <tr><td>商品套图</td><td>为同一商品制作可独立使用的白底主图、氛围场景和细节特写。</td></tr>
+          <tr><td>商品详情页</td><td>按首屏、卖点、材质、尺寸等模块分别出图，方便纵向拼接。</td></tr>
+          <tr><td>图片复刻</td><td>沿用最后一张参考图的构图、留白和光线，展示第一张图中的商品。</td></tr>
+          <tr><td>场景替换</td><td>保留首图商品，按参考场景调整周围环境。</td></tr>
+          <tr><td>产品替换</td><td>把首图商品放到最后一张场景底图里，替换原有商品。</td></tr>
         </tbody>
       </table>
-      <h3>四步落地</h3>
+      <h3>从商品基准图到成图</h3>
       <ol>
-        <li><b>写 Spec，先 dry-run</b>：全 strict 校验、错误带 path；写错在 dry-run 就被挡下——不开任务、不扣费、不落盘。</li>
-        <li><b>执行器领任务，租约 10 分钟</b>：配对码换令牌后领任务；租约超时自动回收，重领有上限。</li>
-        <li><b>逐步上报，四重预算闸</b>：claim / heartbeat / step / tools 四个接口；工具调用受「注册表开关 + spec 白名单 + 次数上限 + 积分预算」四重约束。</li>
-        <li><b>交片校验，过了才收</b>：前 5 步必须完成、≤ 64 MB、mp4 / h264、时长与比例、首帧非黑。</li>
+        <li>进入<a href="/workbench/#/commerce">电商创作</a>，上传商品图或从<a href="/workbench/#/assets">我的资产</a>选择商品档案。第一张图是商品基准，补图时留意每张缩略图下方的用途。</li>
+        <li>在「创作要求」中写清要保留的特征。例如「只保留一颗红色草莓吊坠，珠链为米白色，连接件形状与原图一致」。需要参考其他图片的光线与色调时，可在套图模式下补图并指定「风格参考」。</li>
+        <li>选择目标平台、图片文案语言、比例和出图模块。做套图时，可以先选白底主图、氛围场景、细节特写各一张。</li>
+        <li>展开「商品保护与风格」，按需选择主体、配色、结构和文字。生成后仍要对照实物核查细节。</li>
+        <li>点击「预览方案」，逐张核对提示词，再确认模型、尺寸、张数与费用。点击「确认生成」后才会提交任务。</li>
+        <li>在「最近生成」里查看成图，下载或点击「继续改图」。交付前，请对照原图核对吊坠的数量、配色、材质和文字。</li>
       </ol>
-      <p class="doc-note">执行器 v1 只出预览成片：分镜图定帧拼接，不是动效引擎——manifest 里如实写 <code>renderer=preview-montage</code>。执行器跑在你自己的机器上，不持有任何模型密钥。</p>
+      <p class="doc-note">「免费初检」会比较轮廓、颜色和边缘变化。若页面提供「视觉复核」，确认扣费后会把原图和成图发给视觉模型，进一步核对文字、数量和结构。</p>
     </section>
 
     <section id="compliance">
-      <h2>合规审核</h2>
-      <p>选平台 → 填内容 → 判定能不能发。<b>这里只给判定，发不发由你决定</b>；选「仍要发布」会留痕。</p>
-      <h3>查什么</h3>
-      <ul>
-        <li><b>红线词</b>：按平台profile 的违禁词表逐条对，命中的词会直接标出来。</li>
-        <li><b>违禁表述</b>：绝对化用语、承诺性表述一类。</li>
-        <li><b>站外导流</b>：加微、私信领券这类写进画面或口播的行为。</li>
-        <li><b>AI 标识</b>：AI 生成内容需要显著标识。</li>
-        <li><b>时长与比例</b>：超出平台规格的会先被拦。</li>
-      </ul>
-      <h3>判定怎么给</h3>
-      <p>结论只有三种：<b>通过 / 需人工确认 / 不通过</b>。每条判断要指到画面上的具体区域；指不到证据的一律写「无法判断」，不给模糊结论。平台规则带版本，改版后旧判定标「需复核」，不自动改写历史结论。</p>
+      <h2>合规评审</h2>
+      <p>先选目标平台和内容类型。文案和视频画面需要分别发起检查，结果独立显示。</p>
+      <h3>检查文案</h3>
+      <p>填写标题或正文，补充口播稿、时长、比例、AI 标识和素材授权情况。点击「检查文案」，查看<b>可发布、需修改、不可发布</b>三种结果之一。若有命中项，按页面列出的依据和建议修改后再检查。</p>
+      <h3>检查视频画面</h3>
+      <p>上传视频后，页面会列出抽取的画面和对应时间。核对采样帧数及积分，再单独发起视觉评审。检查范围只覆盖列出的画面，不含音频。需要检查口播时，请把台词粘贴到文案栏。</p>
+      <p class="doc-note">评审供发布前自查。选择「按建议改」或「我知道风险，仍要发布」会记录你的决定。实际发布仍需你在目标平台完成，审核结果由该平台决定。</p>
     </section>
 
     <section id="metrics">
-      <h2>数据看板口径</h2>
+      <h2>数据看板</h2>
       <ol>
-        <li>先<b>登记上线链接</b>（抖音、B站走登录态采集，知乎、头条、公众号粘贴后台表格，其余走浏览器扩展）。</li>
-        <li>平台按天采公开指标：总播放、总互动、粉丝合计，以及采集到的成本。</li>
-        <li>算<b>每万播放成本</b> = 花的积分 / 播放量 × 10000。播放为 0 或未采集时不算这个数。</li>
-        <li>采不到就写「未采集」，<b>不填 0、不估算</b>；候选匹配要先人工确认，避免把别人的数据算进自己的账。</li>
+        <li><b>添加账号。</b>在<a href="/workbench/#/metrics">数据看板</a>里选择发布平台。安装浏览器采集端后，可在支持的平台登录并同步。也可以直接导入创作后台的作品表格。</li>
+        <li><b>核对数据。</b>根据已有记录查看播放量、互动量、粉丝数、互动率和发布数。互动率按互动量除以播放量计算，缺少必要数据或播放量为零时显示「—」。</li>
+        <li><b>从作品继续创作。</b>打开已采集数据的作品，对比最近两次采集之间的互动变化。例如收藏增长较多时，可以点击「制作同系列商品图」，带着建议回到电商创作，再补一组商品细节图。</li>
       </ol>
+      <p class="doc-note">自动同步需要单独开启，依赖浏览器运行和平台登录状态。部分平台仍标注「自动同步待验证」。请核对上次采集时间，缺少数据时可改用表格导入。</p>
     </section>
 
     <section id="credits">
-      <h2>积分与配额</h2>
+      <h2>任务与积分</h2>
       <ul>
-        <li>积分账本记充值、扣费与退款，账目可逐笔对；跑失败的调用<b>全额退回</b>。</li>
-        <li>每月有额度上限，另有并发闸门，避免一个任务把额度吃光。</li>
-        <li>检索、拆解、出片、复刻各自有单价；Spec 里写死的 budget 是这次调用的硬上限。</li>
+        <li><b>提交前看费用。</b>检索、复刻、生成和视觉评审的计费方式不同，请先看对应页面的报价。若电商方案标明使用自己的模型密钥，费用由模型供应商结算。</li>
+        <li><b>提交后看进度。</b>打开<a href="/workbench/#/tasks">任务中心</a>查看图片和视频任务。电商任务按批次展示，暂停只影响尚未提交的项目。重试单张图片时需重新确认。</li>
+        <li><b>遇到失败先核账。</b>展开任务查看扣除、退回和净支出，再到<a href="/workbench/#/runs">积分记录</a>核对明细。若仍有差异，请保留任务编号并联系支持。</li>
       </ul>
     </section>
 
     <section id="faq">
       <h2>常见问题</h2>
-      <h3>要自己拍吗？</h3>
-      <p>要。模板库给的是脚本与分镜结构，出成片要你用自己的素材拍或生成；平台不搬别人的原片。</p>
-      <h3>能自动发到平台吗？</h3>
-      <p>不能，也不打算做。工作台只到「能不能发」这一步，发布由你操作。</p>
-      <h3>数据多久回填？</h3>
-      <p>按天回填；当天采不到就是「未采集」，第二天补上，不会插值。</p>
-      <h3>可以把智能体接进来吗？</h3>
-      <p>可以。房间里用配对码换令牌，支持长轮询收件箱与 MCP 端点；写操作需要你逐次批准。</p>
+      <h3>只想替换商品背景，能保留原图吗？</h3>
+      <p>在「商品套图」或「场景替换」里，使用透明背景的商品 PNG 作为首图，勾选「透明 PNG 只换背景」。系统生成背景后再合成原商品图。</p>
+      <h3>详情页生成后会直接上架吗？</h3>
+      <p>电商创作输出详情页的分屏图片。选择目标平台只用于设定创作要求。请核对图片和商品信息，再到店铺后台上架。</p>
+      <h3>还没有作品数据，可以先看看吗？</h3>
+      <p>空白看板提供「查看示例看板」。要分析自己的作品，请切回实际账号并完成同步或导入。</p>
     </section>
 
     <section id="limits">
-      <h2>边界与安全</h2>
+      <h2>素材与授权</h2>
       <ul>
-        <li><b>密钥只在服务端</b>：上游密钥加密落库，接口只回掩码；执行器不持有模型密钥。</li>
-        <li><b>不转存原片</b>：只保存链接与结构，不下载、不转存来源平台的原片。</li>
-        <li><b>执行器 v1 只出预览成片</b>：分镜定帧拼接，不是动效引擎。</li>
-        <li><b>工作流仍是 Beta</b>：节点编排目前仅管理员可用。</li>
-        <li><b>不承诺 SLA</b>：公开测试阶段，可用性与数据保留以实际部署为准。</li>
+        <li>请使用自己制作或已获授权的素材。参考其他作品的构图和节奏时，用自己的商品、文案与标识完成创作。</li>
+        <li>配对码和接入指令仅交给可信的助手。提交反馈时，请隐去账号、密钥、验证码和客户资料。</li>
       </ul>
-      <p class="doc-note">有问题或建议：开 <a href="https://github.com/dingchenhui0618-arch/VisionQA/issues" target="_blank" rel="noreferrer">GitHub Issue</a>，或发邮件到 <a href="mailto:dingchenhui0618@gmail.com">dingchenhui0618@gmail.com</a>。</p>
+      <p class="doc-note">有问题或建议，欢迎<a href="/survey/">填写调研问卷</a>或发邮件至 <a href="mailto:dingchenhui0618@gmail.com">dingchenhui0618@gmail.com</a>。</p>
     </section>
   </main>
 </div>
@@ -188,15 +212,32 @@
   }
   var links = Array.prototype.slice.call(document.querySelectorAll("[data-doc-link]"));
   var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
-  if ("IntersectionObserver" in window && secs.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var id = "#" + en.target.id;
-        links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === id ? "true" : "false"); });
+  if (secs.length) {
+    var current, frame;
+    function highlight() {
+      frame = 0;
+      var bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      var selected = secs[0];
+      secs.forEach(function (section) {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.2) selected = section;
       });
-    }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
-    secs.forEach(function (s) { io.observe(s); });
+      // The last two headings can share the same scroll position on tall screens.
+      if (bottom) {
+        selected = secs.find(function (section) {
+          return "#" + section.id === location.hash && section.getBoundingClientRect().top >= 0;
+        }) || secs[secs.length - 1];
+      }
+      if (selected === current) return;
+      current = selected;
+      links.forEach(function (a) {
+        a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false");
+      });
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(highlight); }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    schedule();
   }
 })();
 </script>

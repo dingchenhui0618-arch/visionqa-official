@@ -30,6 +30,14 @@ const assets = {
   "/assets/contact-sheet.js": version("assets/contact-sheet.js"),
   "/assets/about-morph.js": version("assets/about-morph.js"),
 };
+// The workbench is split by scene. Invalidate browser caches independently.
+for (const group of ["studio", "origin"]) {
+  for (const file of fs.readdirSync(path.join(dist, "assets", group))) {
+    if (!/\.(css|js)$/.test(file)) continue;
+    const url = "assets/" + group + "/" + file;
+    assets["/" + url] = version(url);
+  }
+}
 for (const page of ["index.html", "404.html", "og.html", "docs/index.html", "survey/index.html"]) {
   const file = path.join(dist, page);
   if (!fs.existsSync(file)) continue;

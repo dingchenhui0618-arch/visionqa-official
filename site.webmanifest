@@ -1,10 +1,10 @@
 {
   "name": "VisionQA",
   "short_name": "VisionQA",
-  "description": "内容团队的判断层。",
+  "description": "面向短视频与电商内容团队的创作工作台。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#07080a",
   "theme_color": "#07080a",
-  "icons": [{ "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [{ "src": "/assets/favicon.svg?v=724178cbaa", "sizes": "any", "type": "image/svg+xml" }]
 }

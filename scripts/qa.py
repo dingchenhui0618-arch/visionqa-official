@@ -100,9 +100,13 @@ async def main():
           return b - a;
         }""")
 
-        # 02 工作台：六颗胶囊必须能真的切面板（活的前端示意，不是截图）
+        # 02 工作台：七颗胶囊必须能真的切面板（活的前端示意，不是截图）
         await page.evaluate("document.querySelector('#workbench').scrollIntoView()")
         await page.wait_for_timeout(500)
+        # Keep automatic scene changes from interrupting the manual pointer checks.
+        play = page.locator(".vs-play")
+        if await play.get_attribute("aria-label") == "暂停演示":
+            await play.click()
         before = await page.evaluate("document.querySelector('[data-mock-title]').textContent.trim()")
         tabs = await page.query_selector_all("[data-wb-tab]")
         if tabs:
@@ -122,16 +126,21 @@ async def main():
           };
         }""")
         results["workbench_tabs"]["before"] = before
-        # 跟手卡片：指针移动后必须有 transform，离开归零
+        # 标题栏跟随指针倾斜。商品图、按钮和画布等交互区域应当保持静止。
         card = await page.query_selector("[data-wb-tilt]")
         if card:
-            cb = await card.bounding_box()
+            await page.evaluate("document.querySelector('#workbench').scrollIntoView({behavior:'instant'})")
+            await page.wait_for_timeout(500)
+            cb = await page.locator(".wb__bar").bounding_box()
             await page.mouse.move(cb["x"] + cb["width"] * 0.3, cb["y"] + cb["height"] * 0.3)
-            await page.mouse.move(cb["x"] + cb["width"] * 0.7, cb["y"] + cb["height"] * 0.6, steps=6)
-            await page.wait_for_timeout(240)
+            await page.mouse.move(cb["x"] + cb["width"] * 0.63, cb["y"] + cb["height"] * 0.5, steps=6)
+            await page.wait_for_timeout(400)
             moved = await page.evaluate("getComputedStyle(document.querySelector('[data-wb-tilt]')).transform")
             await page.mouse.move(8, 8)
-            await page.wait_for_timeout(420)
+            await page.wait_for_function("""() => {
+                const t = getComputedStyle(document.querySelector('[data-wb-tilt]')).transform;
+                return t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)';
+            }""", timeout=4500)
             after = await page.evaluate("getComputedStyle(document.querySelector('[data-wb-tilt]')).transform")
             results["workbench_tilt"] = {"moved": moved != "none" and "matrix" in moved, "reset": after == "none" or after == "matrix(1, 0, 0, 1, 0, 0)", "value": moved[:60]}
 

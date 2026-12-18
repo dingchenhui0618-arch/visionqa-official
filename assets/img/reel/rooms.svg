@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#171b20"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+    <g id="mark" fill="none" stroke="#9cc0ff" stroke-linecap="round" stroke-linejoin="round" transform="translate(40 54) scale(.9 .77)"><rect x="179" y="290" width="288" height="180" rx="38"/><path d="M333 490v18q0 32 34 32h149l64 44v-44h10q31 0 31-32V364q0-32-31-32h-95"/><path d="M239 374h1m76 0h1m76 0h1" stroke-width="19"/><path d="M506 409h54m-54 42h31"/></g>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <use href="#mark" stroke-width="10" opacity=".5" filter="url(#glow)"/>
+  <use href="#mark" stroke-width="3"/>
+  <text x="400" y="551" text-anchor="middle" fill="#9aa0a8" font-family="monospace" font-size="22" letter-spacing="5">02 / AGENTS</text>
+</svg>

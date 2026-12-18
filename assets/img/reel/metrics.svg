@@ -5,6 +5,7 @@
   <filter id="grainmetrics"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.04"/></feComponentTransfer><feBlend in="SourceGraphic" mode="overlay"/></filter>
 </defs>
 <rect width="800" height="800" fill="url(#bgmetrics)"/>
+<g transform="translate(80 160) scale(.8 .56)">
 <g filter="url(#glowmetrics)" opacity="0.55">
    <g fill="#8b93ff" opacity="0.95">
      <rect x="170" y="430" width="64" height="170" rx="6"/>
@@ -25,6 +26,7 @@
    </g>
    <path d="M170 400 L300 330 L400 250 L500 290 L620 180" fill="none" stroke="#e9e7df" stroke-width="3" opacity="0.7"/>
 </g>
+</g>
 <rect width="800" height="800" filter="url(#grainmetrics)" opacity="0.4"/>
-<text x="400" y="748" text-anchor="middle" fill="#9aa0a8" font-family="monospace" font-size="22" letter-spacing="5">06 / METRICS</text>
+<text x="400" y="546" text-anchor="middle" fill="#9aa0a8" font-family="monospace" font-size="22" letter-spacing="5">07 / METRICS</text>
 </svg>

@@ -4,24 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>VisionQA — 每一帧，都有依据。</title>
-<meta name="description" content="VisionQA 把内容从找参考跑到看数据：爆款雷达、模板库、一键复刻、快捷创作、无限画布、合规审核、数据看板。每条判断带区域证据，采不到的指标写「未采集」。" />
+<meta name="description" content="VisionQA 面向短视频与电商内容团队。用爆款雷达找参考，接入智能体，在快捷创作、电商创作与无限画布中制作图片和视频，再用合规评审与数据看板检查、复盘。" />
 <meta name="theme-color" content="#080808" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="VisionQA — 每一帧，都有依据。" />
-<meta property="og:description" content="六个工作面接成一条链，跑完一次能复用下一次；效果不靠感觉，靠播放说话。" />
-<meta property="og:image" content="https://visionqa.cn/og.png" />
+<meta property="og:description" content="从一张商品图做出套图和短片，发布前查文案，发布后看表现。" />
+<meta property="og:image" content="https://visionqa.cn/og.png?v=da6999018d" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="VisionQA — 让风险在发布前，先被看见。" />
+<meta property="og:image:alt" content="VisionQA — 每一帧，都有依据。电商创作演示。" />
 <meta property="og:url" content="https://visionqa.cn/" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:site_name" content="VisionQA" />
 <meta name="color-scheme" content="dark" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/favicon.svg?v=724178cbaa" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=724178cbaa" />
 <link rel="canonical" href="https://visionqa.cn/" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VisionQA","applicationCategory":"BusinessApplication","operatingSystem":"Web, Windows, macOS","description":"面向短视频与电商内容团队的全链路创作工作台：找参考、拆结构、一键复刻出片、合规审核、数据看板。","url":"https://visionqa.cn","version":"0.9.425","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VisionQA","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"面向短视频与电商内容团队的创作工作台。支持参考拆解、智能体协作、商品套图与详情页、图片与视频生成、合规评审和数据复盘。","url":"https://visionqa.cn/"}</script>
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
 <script>document.documentElement.classList.add("js");</script>
@@ -31,6 +33,20 @@
   if (location.hash.indexOf("#/") === 0) location.replace("/workbench/" + location.hash);
 </script>
 <link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/assets/studio/studio.css" />
+<link rel="stylesheet" href="/assets/studio/discover.css" />
+<link rel="stylesheet" href="/assets/studio/make.css" />
+<link rel="stylesheet" href="/assets/studio/canvas.css" />
+<link rel="stylesheet" href="/assets/studio/review.css" />
+<script src="/assets/studio/icons.js" defer></script>
+<script src="/assets/studio/studio.js" defer></script>
+<script src="/assets/studio/discover.js" defer></script>
+<script src="/assets/studio/make.js" defer></script>
+<script src="/assets/studio/canvas.js" defer></script>
+<script src="/assets/studio/review.js" defer></script>
+<link rel="stylesheet" href="/assets/origin/chapters.css" />
+<script src="/assets/origin/copy-check.js" defer></script>
+<script src="/assets/origin/chapters.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -39,13 +55,7 @@
 <header class="nav" data-nav>
   <div class="nav__inner">
     <a class="brand" href="#top" aria-label="VisionQA 首页">
-      <svg class="brand__mark" viewBox="0 0 256 256" aria-hidden="true">
-        <path d="M38 78V38h40v16H54v24Z" fill="currentColor"/>
-        <path d="M178 178h24v-24h16v40h-40Z" fill="currentColor"/>
-        <circle cx="136" cy="116" r="49" fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="20"/>
-        <path d="M48 82h27l37 59 37-59h27l-52 90h-24Z" fill="currentColor"/>
-        <path d="M151 149l39 39-15 15-39-39Z" fill="currentColor"/>
-      </svg>
+      <svg class="brand__mark" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M612.5 75.43L603.5 76.18L588.5 78.21L574.5 81.14L560.5 85.09L549.5 89.38L540.5 94.08L531.5 100.22L526.57 104.5L527.5 105.3L542.5 104.15L565.5 103.37L589.5 104.32L607.5 106.26L619.5 108.27L636.5 112.21L649.5 116.21L662.5 121.26L676.5 128.08L688.5 135.19L698.5 142.15L709.5 151.34L715.5 157.1L724.87 167.5L731.82 176.5L739.68 188.5L747.79 203.5L753.85 217.5L758.82 231.5L763.71 248.5L767.82 266.5L770.82 284.5L772.79 302.5L773.64 320.5L773.53 335.5L772.68 351.5L770.9 367.5L767.69 386.5L764.85 399.5L760.8 414.5L755.73 430.5L751.79 441.5L745.74 456.5L738.83 471.5L731.72 485.5L725.74 496.5L716.77 511.5L709.75 522.5L700.74 535.5L685.71 555.5L676.69 566.5L665.96 578.5L652.47 592.5L642.5 602L632.5 610.83L620.5 620.71L608.5 629.74L598.5 636.72L584.5 645.75L572.5 652.84L559.5 659.92L545.5 666.79L517.5 678.71L491.5 687.74L477.5 691.88L462.5 695.75L448.5 698.79L431.5 701.88L418.5 703.78L400.5 705.72L379.5 706.94L350.5 706.69L336.5 705.74L320.5 703.64L309.5 701.78L296.5 698.9L284.5 695.66L272.5 691.77L255.5 684.83L246.5 680.57L237.5 675.75L222.5 666.72L205.5 654.75L194.5 645.53L187.5 639.06L179.11 630.5L171.25 621.5L165.16 613.5L159.11 604.5L154.34 596.5L150.19 588.5L146.22 579.5L143.17 571.5L139.26 558.5L137.26 549.5L135.07 533.5L134.65 520.5L135.16 506.5L137.16 492.5L140.17 479.5L144.31 466.5L149.24 454.5L155.41 442.5L163.13 430.5L171.02 420.5L177.28 413.5L181.5 409.37L191.5 401.1L195.5 398.17L203.5 393.16L214.5 387.45L227.5 382.26L238.5 379.23L250.5 377.15L261.5 376.2L277.5 376.4L287.5 377.37L299.5 379.32L311.5 382.13L321.5 385.13L333.5 389.3L345.5 394.2L354.5 398.27L366.5 404.4L378.5 411.2L394.5 421.35L555.5 529.3L573.5 541.7L575.5 542.77L575.73 542.5L464.07 405.5L415.22 344.5L405.33 330.5L395.19 313.5L389.23 301.5L385.11 291.5L382.31 283.5L379.23 272.5L377.18 261.5L376.12 250.5L376.04 240.5L377.16 227.5L378.38 220.5L381.32 209.5L384.15 201.5L388.06 192.5L393.31 182.5L397.05 176.5L404.17 166.5L412.37 156.5L417.5 150.94L428.5 140.06L439.94 129.5L440.55 128.5L419.5 136.65L392.5 145.85L375.5 150.79L354.5 155.82L332.5 159.74L316.5 161.73L305.5 162.66L285.5 163.34L267.5 162.91L245.5 160.82L232.5 158.71L210.5 153.71L194.5 148.89L175.5 141.66L162.5 135.9L140.5 124.69L126.5 116.83L117.5 111.31L116.52 111.5L133.7 137.5L145.68 157.5L155.79 177.5L163.71 197.5L166.75 207.5L169.69 219.5L171.68 230.5L172.68 238.5L173.53 255.5L172.93 271.5L171.69 282.5L168.9 297.5L165.72 309.5L161.71 321.5L156.7 333.5L151.91 343.5L111.31 418.5L104.28 432.5L94.18 454.5L85.2 476.5L78.23 496.5L74.28 509.5L70.33 524.5L66.23 543.5L64.24 554.5L62.36 568.5L60.15 592.5L59.8 619.5L60.15 631.5L61.2 645.5L64.2 668.5L66.21 679.5L69.15 692.5L72.2 704.5L75.2 714.5L83.3 737.5L90.2 753.5L100.29 773.5L112.25 793.5L121.28 806.5L131.25 819.5L144.08 834.5L158.76 849.5L175.5 864.65L189.5 875.78L209.5 889.84L227.5 900.69L244.5 909.76L264.5 918.85L287.5 927.69L303.5 932.74L322.5 937.74L336.5 940.77L352.5 943.69L376.5 946.88L400.5 948.78L431.5 949.15L447.5 948.7L460.5 947.86L472.5 946.75L495.5 943.88L519.5 939.7L545.5 933.85L567.5 927.72L591.5 919.81L617.5 909.87L640.5 899.76L656.5 891.81L673.5 882.78L692.5 871.71L715.5 856.85L742.5 837.27L747.5 834.15L751.5 832.14L756.5 830.23L761.5 829.06L769.5 828.31L778.5 829.2L782.5 830.19L787.5 832.04L793.5 835.26L943.5 939.92L946.5 941.57L942.77 935.5L919.76 901.5L843.3 789.5L839.2 782.5L837.23 777.5L835.36 768.5L835.08 762.5L835.35 757.5L836.22 752.5L838.17 746.5L841.06 740.5L844.4 735.5L865.75 706.5L881.64 682.5L898.68 653.5L907.73 636.5L912.63 626.5L919.65 611.5L927.77 592.5L935.81 571.5L943.74 547.5L948.84 529.5L952.74 513.5L958.86 482.5L962.8 450.5L963.77 436.5L964.3 418.5L963.83 389.5L962.84 376.5L960.8 359.5L956.81 336.5L952.82 319.5L949.8 308.5L941.76 284.5L931.82 260.5L926.59 249.5L920.82 238.5L912.83 224.5L907.84 216.5L898.88 203.5L892.86 195.5L876.91 176.5L868.5 167.75L857.5 157.2L842.5 144.3L827.5 133.24L818.5 127.17L810.5 122.23L794.5 113.21L782.5 107.21L773.5 103.24L763.5 99.13L747.5 93.33L723.5 86.19L696.5 80.19L668.5 76.27L655.5 75.13L639.5 74.61L624.5 74.81Z"/></svg>
       <span class="brand__word">VisionQA</span>
     </a>
 
@@ -83,13 +93,13 @@
         <span class="hero__title-accent">都有依据。</span>
       </h1>
       <p class="hero__lede" data-reveal>
-        六个工作面接成一条链，跑完一次能复用下一次；效果不靠感觉，靠播放说话。
+        从一张商品图做出套图和短片，发布前查文案，发布后看表现。
       </p>
       <div class="hero__actions" data-reveal>
         <a class="btn btn--accent" href="/workbench/">进入工作台
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost" href="#workbench">看六个工作面
+        <a class="btn btn--ghost" href="#gallery">看作品示例
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -99,24 +109,24 @@
       <div class="hero__scroller">
         <div class="hero__grid">
           <div class="hero__col">
-            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/radar.svg" alt="爆款雷达" /></figure>
-            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/templates.svg" alt="模板库" /></figure>
+            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/radar.svg?v=7-1216" alt="爆款雷达" /></figure>
+            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/rooms.svg?v=7-1216" alt="智能体接入" /></figure>
           </div>
-          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/replicate.svg" alt="一键复刻" /></figure>
-          <figure class="hero__card hero__card--square" data-tilt><img src="/assets/img/reel/studio.svg" alt="快捷创作" /></figure>
-          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/review.svg" alt="合规审核" /></figure>
+          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/studio.svg?v=7-1216" alt="快捷创作" /></figure>
+          <figure class="hero__card hero__card--square" data-tilt><img src="/assets/img/reel/commerce.svg?v=7-1216" alt="电商创作" /></figure>
+          <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/canvas.svg?v=7-1216" alt="无限画布" /></figure>
           <div class="hero__col">
-            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/metrics.svg" alt="数据看板" /></figure>
-            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/delivery.svg" alt="交付清单" /></figure>
+            <figure class="hero__card hero__card--tall" data-tilt><img src="/assets/img/reel/review.svg?v=7-1216" alt="合规评审" /></figure>
+            <figure class="hero__card hero__card--short" data-tilt><img src="/assets/img/reel/metrics.svg?v=7-1216" alt="数据看板" /></figure>
           </div>
         </div>
       </div>
     </div>
 
     <dl class="shell hero__facts" data-reveal>
-      <div><dt>链路</dt><dd>6 个环节</dd></div>
-      <div><dt>结论</dt><dd>3 种</dd></div>
-      <div><dt>依据</dt><dd>条款 + 区域</dd></div>
+      <div><dt>核心模块</dt><dd>7 个</dd></div>
+      <div><dt>电商创作</dt><dd>5 种模式</dd></div>
+      <div><dt>文案评审</dt><dd>3 档结论</dd></div>
       <div><dt>状态</dt><dd>公开测试</dd></div>
     </dl>
   </section>
@@ -124,16 +134,16 @@
   <div class="fact-bar" aria-label="产品边界">
     <div class="shell fact-bar__inner">
       <span><i class="status-dot" aria-hidden="true"></i>公开测试</span>
-      <span>密钥只在服务端</span>
-      <span>每条结论带依据</span>
-      <span>不下载、不转存原片</span>
+      <span>商品方案可预览</span>
+      <span>任务进度可查看</span>
+      <span>未采集的指标留空</span>
     </div>
   </div>
 
   <section class="section section--gallery" id="gallery">
     <div class="shell gallery__label">
       <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>01 / WORKS</p>
-      <p class="gallery__note" data-reveal>工作台出的片：珠宝与食品静物、场景主图、服饰 lookbook，以及会自己播放的 3 秒成片循环。拖动换个角度，点一张看大图。</p>
+      <p class="gallery__note" data-reveal>从珠宝静物、服饰穿搭到短片片段。拖动作品墙换个角度，点开一张看细节。</p>
     </div>
     <div class="contact-sheet" data-contact-sheet role="region" aria-roledescription="gallery" aria-label="作品墙：十九条作品从中心向外流出，其中十条是三秒无声循环，拖动换个角度，点击一张查看作品名与形式" tabindex="0"></div>
     <noscript><p class="gallery__fallback shell">这里是一面可拖动的作品墙，需要开启 JavaScript。</p></noscript>
@@ -142,225 +152,198 @@
   <section class="section section--workbench" id="workbench">
     <div class="shell wb">
       <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>02 / WORKBENCH</p>
-      <h2 class="wb__title" data-reveal>不是一份 PDF 报告，<br />是全链路的创作平台。</h2>
-      <p class="wb__lede" data-reveal>找参考、拆结构、接智能体、快捷创作、无限画布、合规审核、数据看板都在同一个窗口里；数字来自接口，没有数据的区块写「还没有」——不拿示例冒充结论。</p>
-
-      <div class="wb__stage" data-reveal>
-        <div class="wb__card">
-          <div class="wb__frame" data-wb-tilt>
-          <div class="wb__bar">
-            <span class="wb__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="wb__crumbs">
-              <span class="wb__host">app.visionqa</span>
-              <span class="wb__slash" aria-hidden="true">/</span>
-              <span class="wb__page" data-wb-label>爆款雷达</span>
-            </span>
-            <span class="wb__ver">公开测试</span>
-          </div>
-
-          <div class="mock" data-wb-mock>
-            <div class="mock__head">
-              <div>
-                <p class="mock__kicker" data-mock-kicker>RADAR · 检索 + 拆解</p>
-                <h3 class="mock__title" data-mock-title>爆款雷达</h3>
+      <h2 class="wb__title" data-reveal>一件作品，<wbr>是怎样诞生的？</h2>
+      <p class="wb__lede" data-reveal>从珠宝到美妆、服饰，选一件喜欢的作品，试试从找参考到看数据的每一步。</p>
+      <div class="vs-anchor">
+        <div class="vs-deck">
+          <div class="wb__stage">
+            <div class="wb__card">
+              <div class="wb__frame" data-wb-tilt>
+                <div class="wb__bar">
+                  <span class="wb__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="wb__crumbs">
+                    <span class="wb__host">VisionQA</span>
+                    <span class="wb__slash" aria-hidden="true">/</span>
+                    <span class="wb__page" data-wb-label data-mock-title>爆款雷达</span>
+                  </span>
+                  <span class="vs-demo">交互演示</span>
+                  <button class="vs-play" type="button" aria-label="暂停演示"></button>
+                  <button class="vs-zoom" type="button" aria-label="放大窗口"></button>
+                </div>
+                <div class="vs-scenes" data-mock-body></div>
               </div>
-              <span class="mock__chip" data-mock-chip>检索 2 积分 / 次</span>
             </div>
-
-            <div class="mock__body" data-mock-body></div>
+            <button class="wb__step wb__step--prev" type="button" data-wb-prev aria-label="上一个模块"></button>
+            <button class="wb__step wb__step--next" type="button" data-wb-next aria-label="下一个模块"></button>
           </div>
+          <div class="vs-nav">
+            <div class="wb__tabs" role="tablist" aria-label="体验七个工作台模块">
+              <span class="vs-selection" aria-hidden="true"><i></i></span>
+              <button type="button" class="wb__tab" role="tab" aria-selected="true" data-wb-tab data-tab="0"><i>01</i>爆款雷达</button>
+              <button type="button" class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="1"><i>02</i>智能体接入</button>
+              <button type="button" class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="2"><i>03</i>快捷创作</button>
+              <button type="button" class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="3"><i>04</i>电商创作</button>
+              <button type="button" class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="4"><i>05</i>无限画布</button>
+              <button type="button" class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="5"><i>06</i>合规评审</button>
+              <button type="button" class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="6"><i>07</i>数据看板</button>
+            </div>
+            <div class="vs-preview" aria-hidden="true" hidden><img src="/assets/studio/preview-0.webp?v=origin-1" alt="" /></div>
           </div>
         </div>
-
-          <button class="wb__step wb__step--prev" type="button" data-wb-prev aria-label="上一块界面">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <button class="wb__step wb__step--next" type="button" data-wb-next aria-label="下一块界面">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
-        </div>
-
-        <div class="wb__tabs" role="tablist" aria-label="工作台的六个界面">
-          <button class="wb__tab" role="tab" aria-selected="true" data-wb-tab data-tab="0"><i>A1</i>爆款雷达</button>
-          <button class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="1"><i>A2</i>智能体接入</button>
-          <button class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="2"><i>A3</i>快捷创作</button>
-          <button class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="3"><i>B1</i>无限画布</button>
-          <button class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="4"><i>B2</i>合规评审</button>
-          <button class="wb__tab" role="tab" aria-selected="false" data-wb-tab data-tab="5"><i>B3</i>数据看板</button>
-        </div>
+      </div>
+      <dialog class="vs-theater" aria-label="工作台沉浸演示"></dialog>
+      <noscript><a href="/workbench/">打开 VisionQA 工作台</a></noscript>
 
         <div class="wb__stats" data-reveal>
         <article class="wb__stat">
-          <p class="wb__kicker">SAMPLES</p>
-          <h3>样本</h3>
-          <p>一条内容一条记录：来源、版本、送审人和评审单号；改一次留一版，不覆盖旧结论。</p>
+          <p class="wb__kicker">REFERENCE</p>
+          <h3>选对参考图</h3>
+          <p>商品主图交代外形，细节图补充结构。想借用另一张图的光线和构图，就把它设为风格参考。</p>
         </article>
         <article class="wb__stat">
-          <p class="wb__kicker">RULES</p>
-          <h3>规则库</h3>
-          <p>只存条款原文与平台规则，改版留痕；判定必须指到具体条款，不写「大概违规」。</p>
+          <p class="wb__kicker">PREVIEW</p>
+          <h3>先看方案，再生成</h3>
+          <p>一组套图里，主图、场景图和特写各拍什么？逐张检查提示词，核对张数、尺寸和费用，再确认生成。</p>
         </article>
         <article class="wb__stat">
-          <p class="wb__kicker">REVIEWS</p>
-          <h3>评审记录</h3>
-          <p>逐条命中状态、判定与耗时；同一份样本的两次评审可以逐条对照。</p>
+          <p class="wb__kicker">CHECK</p>
+          <h3>对照原图看细节</h3>
+          <p>放大看看吊坠的形状、珠子的颜色和连接处。发现差异，挑出需要调整的那一张继续改。</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section section--loop" id="pipeline">
+  <section class="section vqo vqo-cut" id="pipeline" aria-labelledby="cut-title">
     <div class="shell">
-      <div class="section__head section__head--wide">
-        <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>03 / PIPELINE</p>
-        <h2 class="h2" data-reveal>一条内容，<br />走完六个环节。</h2>
-        <p class="section__lede section__lede--wide" data-reveal>找参考 → 拆结构 → 一键复刻 → 出片 → 合规审核 → 看数据。六个环节串在同一条内容记录上，每一步的输入、依据和结论都能回看。</p>
-      </div>
-
-      <div class="loop loop--path" data-reveal>
-        <article class="loop__item loop__item--accent">
-          <span class="loop__no">01</span>
-          <h3>找参考</h3>
-          <p>按平台、品类、时长筛公开内容，看结构、节奏与数据；只存链接与拆解结果，不搬原片。</p>
-          <span class="loop__tag">RADAR</span>
-        </article>
-        <article class="loop__item">
-          <span class="loop__no">02</span>
-          <h3>拆结构</h3>
-          <p>把一条内容拆成脚本骨架与分镜：段落、时长、台词、画面、运镜；改一版留一版。</p>
-          <span class="loop__tag">TEMPLATES</span>
-        </article>
-        <article class="loop__item">
-          <span class="loop__no">03</span>
-          <h3>一键复刻</h3>
-          <p>写一张 Spec 下单，本机执行器领任务、逐步上报，交出成片与清单；预算与工具在服务端卡死。</p>
-          <span class="loop__tag">REPLICATE</span>
-        </article>
-        <article class="loop__item">
-          <span class="loop__no">04</span>
-          <h3>出片</h3>
-          <p>对话里改比例、时长、画质；画布上把素材摆好，出图出片就地发生。</p>
-          <span class="loop__tag">STUDIO</span>
-        </article>
-        <article class="loop__item">
-          <span class="loop__no">05</span>
-          <h3>合规审核</h3>
-          <p>按平台规则逐条对：红线词、违禁表述、站外导流、AI 标识、时长与比例；命中标区域、给整改建议。</p>
-          <span class="loop__tag">COMPLIANCE</span>
-        </article>
-        <article class="loop__item">
-          <span class="loop__no">06</span>
-          <h3>看数据</h3>
-          <p>登记上线链接，采公开指标，算每万播放成本；采不到就写「未采集」，不填 0、不估算。</p>
-          <span class="loop__tag">METRICS</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--replica" id="replicate">
-    <div class="shell">
-      <div class="section__head section__head--split">
+      <div class="o-head">
         <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>04 / REPLICATE</p>
-          <h2 class="h2" data-reveal>写一张 Spec，<br />机器照着做。</h2>
+          <p class="o-chapter">03 / PIPELINE</p>
+          <h2 id="cut-title">一条项链，五个镜头。</h2>
         </div>
-        <div class="section__side" data-reveal>
-          <p>复刻不是把别人的片子下下来改。你写清楚来源、意图、预算、步骤、交付物和验收断言，机器按这张单子一步步做，每一步都留下记录。</p>
-          <p>执行器跑在你自己的机器上，只按 spec 干活、不持有任何模型密钥；该花多少积分，平台侧先卡住。</p>
+        <p>从黑绒上的轮廓，到颈间的一颗草莓。拖动时间轴，看看五张商品图怎样剪成六秒短片。</p>
+      </div>
+      <div class="cut-bay">
+        <svg class="cut-thread" viewBox="0 0 1260 450" aria-hidden="true" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="pearl" cx=".34" cy=".26" r=".74"><stop stop-color="white"/><stop offset=".23" stop-color="#f6efe6"/><stop offset=".65" stop-color="#b6aa99"/><stop offset=".86" stop-color="#615953"/><stop offset="1" stop-color="#cfc7bf"/></radialGradient>
+          </defs>
+          <path d="M-18 286 C158 490 380 270 529 170 S844 -28 990 130 S1186 333 1282 197" />
+          <g></g>
+        </svg>
+        <div class="cut-frames" role="group" aria-label="选择珠宝分镜"></div>
+        <div class="cut-main">
+          <video muted playsinline preload="none" poster="/assets/studio/day.webp" src="/assets/studio/necklace.mp4" aria-label="草莓珍珠项链六秒预览片"></video>
+          <button class="cut-focus" type="button" aria-label="放大预览片" title="放大预览片" data-glyph="expand"></button>
+          <button class="cut-overlay" type="button" aria-label="播放预览片"></button>
+          <div class="cut-slate"><span>03 / 05</span><b>日光静物</b></div>
         </div>
       </div>
-
-      <div class="deliver deliver--replica" data-reveal>
-        <div class="deliver__checks">
-          <h3>一张单子，四步落地</h3>
-          <ul>
-            <li><i aria-hidden="true">01</i><div><b>写 Spec，先 dry-run</b><span>全 strict 校验、错误带 path；写错在 dry-run 就被挡下——不开任务、不扣费、不落盘。</span></div></li>
-            <li><i aria-hidden="true">02</i><div><b>执行器领任务，租约 10 分钟</b><span>房间配对码换令牌后领任务；租约到期自动回收，重领有上限，不丢单也不重复跑。</span></div></li>
-            <li><i aria-hidden="true">03</i><div><b>逐步上报，四重预算闸</b><span>claim / heartbeat / step / tools 四个接口；工具调用受「注册表开关 + spec 白名单 + 次数上限 + 积分预算」四重约束。</span></div></li>
-            <li><i aria-hidden="true">04</i><div><b>交片校验，过了才收</b><span>前 5 步必须完成、≤ 64 MB、mp4 / h264、时长与比例、首帧非黑；校验通过才收 final.mp4 与 manifest.json。</span></div></li>
-          </ul>
-          <p class="deliver__note">执行器 v1 只出预览成片：分镜图定帧拼接，不是动效引擎——manifest 里如实写 <code>renderer=preview-montage</code>。</p>
+      <div class="cut-console">
+        <button class="o-circle cut-toggle" type="button" aria-label="播放预览片" data-glyph="play"></button>
+        <div class="cut-seek"><div class="cut-ruler"></div><div class="cut-bars"></div><i></i>
+          <input type="range" min="0" max="599" value="295" aria-label="逐帧查看珠宝预览片">
         </div>
+        <div class="cut-time"><b>00:02.9</b><span> / 06.0</span></div>
+      </div>
+      <div class="cut-footer"><p><b>日光静物</b><span>让窗影带出珍珠表面的光泽。</span></p><small>分镜静帧剪辑 · 预览片</small></div>
+    </div>
+    <dialog class="cut-dialog" aria-label="珠宝预览片大图"><button type="button" class="o-circle" aria-label="关闭大图" data-glyph="x"></button><video controls playsinline muted preload="none" poster="/assets/studio/day.webp" src="/assets/studio/necklace.mp4"></video></dialog>
+  </section>
 
-        <div class="code-card deliver__spec">
-          <div class="code-card__bar">
-            <span>replicate-1 / spec.json</span>
-            <button class="copy-btn copy-btn--dark" type="button" data-copy='{"v":1,"source":{"platform":"douyin","duration":15},"intent":"复刻成自己的 9:16 竖版","budget":{"credits":120,"toolCalls":8},"steps":["storyboard","frames","preview"],"deliverables":["final.mp4","manifest.json"],"accept":{"steps_done":5,"max_mb":64,"container":"mp4/h264","first_frame":"not-black"}}'>复制</button>
+  <section class="section vqo vqo-plan" id="replicate" aria-labelledby="plan-title">
+    <div class="shell plan-shell">
+      <div class="plan-words">
+        <p class="o-chapter">04 / REPLICATE</p>
+        <h2 id="plan-title">一句话，<br>怎样变成分镜？</h2>
+        <p class="plan-text">“用这段<span>美妆特写</span>，做一条 <b data-length>15 秒</b>的<b data-format>竖版</b>短片。先看眼神，再让光落到脸颊。”</p>
+        <div class="plan-rows">
+          <div><span>画幅</span><div class="o-options" role="group" aria-label="选择短片画幅" data-ratios>
+            <button type="button" aria-pressed="true"><i></i>9:16</button><button type="button" aria-pressed="false"><i></i>1:1</button><button type="button" aria-pressed="false"><i></i>16:9</button>
+          </div></div>
+          <div><span>时长</span><div class="o-options" role="group" aria-label="选择目标时长" data-seconds>
+            <button type="button" aria-pressed="false">5 秒</button><button type="button" aria-pressed="false">10 秒</button><button type="button" aria-pressed="true">15 秒</button>
+          </div></div>
+        </div>
+        <button class="plan-open" type="button" aria-haspopup="dialog">查看执行计划 <span data-glyph="arrow-up-right"></span></button>
+      </div>
+      <div class="plan-light">
+        <div class="plan-view">
+          <div class="plan-cross" aria-hidden="true"></div>
+          <div class="plan-camera">
+            <video playsinline muted loop preload="none" poster="/assets/origin/skin.webp" src="/assets/img/works-wall-v2/v13-skin.mp4" aria-label="美妆肤质特写原始三秒样片"></video>
+            <div class="plan-guides" aria-hidden="true"></div>
+            <div class="plan-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <button type="button" aria-label="播放美妆素材" class="o-circle plan-play" data-glyph="play"></button>
           </div>
-          <pre><code><span class="c-p">{</span>
-  <span class="c-k">"v"</span><span class="c-p">:</span> <span class="c-n">1</span><span class="c-p">,</span>
-  <span class="c-k">"source"</span><span class="c-p">:</span> <span class="c-p">{</span> <span class="c-k">"platform"</span><span class="c-p">:</span> <span class="c-s">"douyin"</span><span class="c-p">,</span> <span class="c-k">"duration"</span><span class="c-p">:</span> <span class="c-n">15</span> <span class="c-p">},</span>
-  <span class="c-k">"intent"</span><span class="c-p">:</span> <span class="c-s">"复刻成自己的 9:16 竖版"</span><span class="c-p">,</span>
-  <span class="c-k">"budget"</span><span class="c-p">:</span> <span class="c-p">{</span> <span class="c-k">"credits"</span><span class="c-p">:</span> <span class="c-n">120</span><span class="c-p">,</span> <span class="c-k">"toolCalls"</span><span class="c-p">:</span> <span class="c-n">8</span> <span class="c-p">},</span>
-  <span class="c-k">"steps"</span><span class="c-p">:</span> <span class="c-p">[</span><span class="c-s">"storyboard"</span><span class="c-p">,</span> <span class="c-s">"frames"</span><span class="c-p">,</span> <span class="c-s">"preview"</span><span class="c-p">],</span>
-  <span class="c-k">"deliverables"</span><span class="c-p">:</span> <span class="c-p">[</span><span class="c-s">"final.mp4"</span><span class="c-p">,</span> <span class="c-s">"manifest.json"</span><span class="c-p">],</span>
-  <span class="c-k">"accept"</span><span class="c-p">:</span> <span class="c-p">{</span>
-    <span class="c-k">"steps_done"</span><span class="c-p">:</span> <span class="c-n">5</span><span class="c-p">,</span>
-    <span class="c-k">"max_mb"</span><span class="c-p">:</span> <span class="c-n">64</span><span class="c-p">,</span>
-    <span class="c-k">"container"</span><span class="c-p">:</span> <span class="c-s">"mp4/h264"</span><span class="c-p">,</span>
-    <span class="c-k">"first_frame"</span><span class="c-p">:</span> <span class="c-s">"not-black"</span>
-  <span class="c-p">}</span>
-<span class="c-p">}</span></code></pre>
+          <span class="plan-scale">9:16</span><span class="plan-source">原片节选 · 3 秒循环</span>
+        </div>
+        <div class="plan-story">
+          <div><span>分镜计划</span><span class="plan-counter">00 — 15 s</span></div>
+          <div class="plan-strip" role="group" aria-label="查看分镜重点">
+            <button type="button" aria-pressed="true"><b>眼神</b><small></small></button><button type="button" aria-pressed="false"><b>轮廓</b><small></small></button><button type="button" aria-pressed="false"><b>肌理</b><small></small></button>
+          </div>
         </div>
       </div>
     </div>
+    <dialog class="o-modal" aria-label="美妆短片执行计划">
+      <div class="o-modal-head"><b>美妆短片 · 执行计划示例</b><button type="button" class="o-circle" data-glyph="x" aria-label="关闭计划"></button></div>
+      <div class="o-modal-scroll">
+        <p class="plan-summary"></p>
+        <ol class="plan-steps"></ol>
+        <p class="o-small">上方是本地分镜演示。进阶执行器需单独配对，按任务单检查工具和预算，输出定帧预览。本页只展示试算参数，不会提交任务或扣费。</p>
+        <details class="o-spec"><summary>查看试算输入 <span>Spec / JSON</span></summary>
+          <div class="code-card"><div class="code-card__bar"><span>示例预算上限 20 积分</span><button type="button" class="copy-btn copy-btn--dark" data-copy='{"source":{"kind":"file","platform":"upload","durationSec":3},"intent":{"mode":"structure","targetDurationSec":15,"ratios":["9:16"]},"budget":{"credits":20,"maxCalls":{"source.inspect":1,"script.fromSource":1,"shots.plan":1}}}'>复制</button></div><pre><code></code></pre></div>
+        </details>
+      </div>
+    </dialog>
   </section>
 
-  <section class="section section--paper" id="compliance">
+  <section class="section vqo vqo-check" id="compliance" aria-labelledby="check-title">
     <div class="shell">
-      <div class="section__head section__head--split section__head--dark">
-        <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__square" aria-hidden="true"></span>05 / COMPLIANCE</p>
-          <h2 class="h2" data-reveal>交出去的不是一句<br />「应该没问题」。</h2>
-        </div>
-        <div class="section__side" data-reveal>
-          <p>评审按规则交单：结论、条款依据、整改建议写在同一份评审单上。平台规则改版后，旧评审单会自动标「需复核」，不拿旧结论糊弄人。</p>
-          <p>下面这段就是评审单本身。看不懂 JSON 也没关系，它只回答四件事：判成什么、依据哪条、哪里要改、谁来复查。</p>
+      <div class="o-head">
+        <div><p class="o-chapter">05 / COMPLIANCE</p><h2 id="check-title">每个判断，都有来由。</h2></div>
+        <div class="o-options check-tabs" role="group" aria-label="选择评审方式">
+          <button type="button" aria-pressed="true"><span data-glyph="type"></span>文案检查</button>
+          <button type="button" aria-pressed="false"><span data-glyph="film"></span>视频抽帧</button>
         </div>
       </div>
-
-      <div class="deliver" data-reveal>
-        <div class="code-card deliver__spec">
-          <div class="code-card__bar">
-            <span>review-1 / review.json</span>
-            <button class="copy-btn copy-btn--dark" type="button" data-copy='{"mode":"compliance-1","sample":"douyin/春日白色连衣裙","rules":["ad-law-9","ad-law-17","platform-douyin","industry-food"],"rules_version":"平台规则 v3.2 · 2026-12-07","verdict":"manual","hits":3,"accept":["evidence-with-region","clause-and-version","actionable-fix","recheck-record"]}'>复制</button>
+      <div class="check-body">
+        <div class="check-ad">
+          <div class="check-poster">
+            <img loading="lazy" src="/assets/img/works-wall-v2/p07-blackdress.webp" alt="黑色连衣裙的室内穿搭作品">
+            <div class="check-title">NOIR<small>THE DRESS EDIT</small></div>
+            <div class="check-campaign"><small>礼服系列 / 01</small><b>全网最低价格</b></div>
+            <i class="check-scan"></i>
           </div>
-          <pre><code><span class="c-p">{</span>
-  <span class="c-k">"mode"</span><span class="c-p">:</span> <span class="c-s">"compliance-1"</span><span class="c-p">,</span>
-  <span class="c-k">"sample"</span><span class="c-p">:</span> <span class="c-s">"douyin / 春日白色连衣裙"</span><span class="c-p">,</span>
-  <span class="c-k">"rules"</span><span class="c-p">:</span> <span class="c-p">[</span><span class="c-s">"ad-law-9"</span><span class="c-p">,</span> <span class="c-s">"ad-law-17"</span><span class="c-p">,</span> <span class="c-s">"platform-douyin"</span><span class="c-p">,</span> <span class="c-s">"industry-food"</span><span class="c-p">],</span>
-  <span class="c-k">"rules_version"</span><span class="c-p">:</span> <span class="c-s">"平台规则 v3.2 · 2026-12-07"</span><span class="c-p">,</span>
-  <span class="c-k">"recheck"</span><span class="c-p">:</span> <span class="c-s">"规则变更后自动进复核队列"</span><span class="c-p">,</span>
-  <span class="c-k">"verdict"</span><span class="c-p">:</span> <span class="c-s">"manual"</span><span class="c-p">,</span>
-  <span class="c-k">"hits"</span><span class="c-p">:</span> <span class="c-n">3</span><span class="c-p">,</span>
-  <span class="c-k">"accept"</span><span class="c-p">:</span> <span class="c-p">{</span>
-    <span class="c-k">"evidence"</span><span class="c-p">:</span> <span class="c-s">"每条结论带区域"</span><span class="c-p">,</span>
-    <span class="c-k">"clause"</span><span class="c-p">:</span> <span class="c-s">"条款 + 生效版本"</span><span class="c-p">,</span>
-    <span class="c-k">"fix"</span><span class="c-p">:</span> <span class="c-s">"整改建议可执行"</span><span class="c-p">,</span>
-    <span class="c-k">"recheck"</span><span class="c-p">:</span> <span class="c-s">"复查记录可追溯"</span>
-  <span class="c-p">}</span>
-<span class="c-p">}</span></code></pre>
-        </div>
-
-        <div class="deliver__checks">
-          <h3>交单时逐条校验</h3>
-          <ul>
-            <li><i aria-hidden="true">✓</i><div><b>每条结论必须带依据</b><span>引不到条款的判定，不算结论。</span></div></li>
-            <li><i aria-hidden="true">✓</i><div><b>违规点必须给出区域</b><span>没有坐标的命中，整改无法复核。</span></div></li>
-            <li><i aria-hidden="true">✓</i><div><b>条款与版本可点开</b><span>依据要能追溯到原文与生效版本。</span></div></li>
-            <li><i aria-hidden="true">✓</i><div><b>整改建议必须可执行</b><span>「注意合规」这类废话直接打回。</span></div></li>
-            <li><i aria-hidden="true">✓</i><div><b>规则随平台更新</b><span>平台改一条规则，相关评审单自动进复核队列。</span></div></li>
-          </ul>
-          <div class="deliver__manifest">
-            <span>manifest.json</span>
-            <code>rules=12 · 平台规则 v3.2 · 复核队列 3</code>
+          <div class="check-film" hidden>
+            <video muted playsinline preload="none" poster="/assets/origin/style-0.webp" src="/assets/img/works-wall-v2/v15-ecom.mp4" aria-label="休闲穿搭短片"></video>
+            <button type="button" class="o-circle check-play" aria-label="播放服饰短片" data-glyph="play"></button>
+            <div class="check-time"></div>
           </div>
-          <p class="deliver__note">评审器 v1 只给判定与整改建议，不替人签字；review.json 如实写 <code>reviewer=rule+vision</code>，人工复核意见单独记。</p>
         </div>
+        <div class="check-text">
+          <div class="o-options check-platform" role="group" aria-label="选择文案平台"><button type="button" aria-pressed="true">抖音</button><button type="button" aria-pressed="false">小红书</button><button type="button" aria-pressed="false">视频号</button></div>
+          <label class="check-field"><span data-glyph="pencil"></span><input type="text" maxlength="24" placeholder="输入一句服饰文案" aria-label="编辑服饰文案" value="全网最低价格" autocomplete="off"><small>6 / 24</small></label>
+          <div class="check-summary" aria-live="polite"></div>
+          <div class="check-hits"></div>
+          <div class="check-actions"><button type="button" class="check-fix">换成设计细节 <span data-glyph="arrow-right"></span></button><button type="button" class="check-reset" data-glyph="rotate-ccw" title="恢复原文" aria-label="恢复原文"></button></div>
+          <p class="o-small">仅在本页匹配 9 个示例词，输入不会上传。实际发布请结合语境和平台要求复核。</p>
+        </div>
+        <div class="check-samples" hidden>
+          <p class="check-meta">服饰短片 · 3 秒</p>
+          <h3>抽出五帧，<br>看看镜头里有什么。</h3>
+          <p class="sample-note">选择下方的时间点，查看对应的原始画面。</p>
+          <div class="sample-frames" role="group" aria-label="选择示例采样点"></div>
+          <div class="sample-track"><i></i></div>
+          <p class="sample-tip"></p>
+          <p class="o-small">此处演示抽帧范围。画面评审只覆盖送检的采样帧，不含帧间内容和音频。口播稿需另做文案检查。</p>
+        </div>
+        <svg class="check-connect" aria-hidden="true"><path/><circle r="3"/><circle r="3"/></svg>
       </div>
     </div>
   </section>
+
 
   <section class="section section--about" id="about">
     <div class="shell">
@@ -386,28 +369,28 @@
           <button type="button" class="about__item is-active" data-morph-item aria-pressed="true">
             <span class="about__track"><i class="about__bar" data-morph-bar aria-hidden="true"></i></span>
             <span class="about__name">爱较真</span>
-            <span class="about__line">一条片子能不能过，说清是哪一帧、哪一条规矩，不拿「差不多」糊过去。</span>
+            <span class="about__line">文案里哪个词需要核对，视频里检查了哪些画面，都要让你看得明白。</span>
           </button>
         </li>
         <li>
           <button type="button" class="about__item" data-morph-item aria-pressed="false">
             <span class="about__track"><i class="about__bar" data-morph-bar aria-hidden="true"></i></span>
             <span class="about__name">说实话</span>
-            <span class="about__line">能做到什么、做不到什么，事先讲清楚；做砸了也认，不绕弯子找理由。</span>
+            <span class="about__line">哪些环节需要确认，哪些操作会消耗积分，在你动手前讲清楚。</span>
           </button>
         </li>
         <li>
           <button type="button" class="about__item" data-morph-item aria-pressed="false">
             <span class="about__track"><i class="about__bar" data-morph-bar aria-hidden="true"></i></span>
             <span class="about__name">干细活</span>
-            <span class="about__line">六个工作面一个个抠：界面、文案、判定依据，都得经得起凑近看。</span>
+            <span class="about__line">从爆款雷达到电商创作，再到数据看板，七个核心模块里的每一步都值得打磨。</span>
           </button>
         </li>
         <li>
           <button type="button" class="about__item" data-morph-item aria-pressed="false">
             <span class="about__track"><i class="about__bar" data-morph-bar aria-hidden="true"></i></span>
             <span class="about__name">不糊弄</span>
-            <span class="about__line">预览片就标预览片，没跑通的环节不挂出来；结论都点得回原始画面和那版规则。</span>
+            <span class="about__line">预览片标清用途，演示数据写明来源。看板上缺少的数据，留空。</span>
           </button>
         </li>
       </ul>
@@ -419,8 +402,8 @@
     <div class="shell access">
       <div class="access__copy" data-reveal>
         <p class="eyebrow"><span class="eyebrow__square" aria-hidden="true"></span>07 / ACCESS</p>
-        <h2 class="h2">把下一次发布，<br />交给 VisionQA。</h2>
-        <p>公开测试中。注册 visionqa.cn 就能进工作台；问题与建议开 Issue，商务与授权直接找我们。</p>
+        <h2 class="h2">下一件作品，<br />从这里开始。</h2>
+        <p>VisionQA 正在公开测试。登录后进入工作台，或先读使用文档。遇到问题、想提建议，可以直接给我们发邮件。</p>
       </div>
       <div class="access__side" data-reveal>
         <p class="access__contact">
@@ -433,8 +416,8 @@
           进入工作台
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost btn--large" href="https://github.com/dingchenhui0618-arch/VisionQA" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="btn btn--ghost btn--large" href="https://github.com/dingchenhui0618-arch/VisionQA/issues/new" target="_blank" rel="noreferrer">反馈与建议</a>
+        <a class="btn btn--ghost btn--large" href="/docs/">使用文档</a>
+        <a class="btn btn--ghost btn--large" href="/survey/">调研问卷</a>
         </div>
       </div>
     </div>
@@ -450,5 +433,6 @@
 <script src="/main.js" defer></script>
 <script type="module" src="/assets/contact-sheet.js"></script>
 <script type="module" src="/assets/about-morph.js"></script>
+<script type="module" src="/assets/origin/support.js"></script>
 </body>
 </html>

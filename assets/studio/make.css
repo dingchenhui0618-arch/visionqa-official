@@ -1,0 +1,363 @@
+/* The two creation demos share typography and an in-window photo viewer. */
+.mk,.mk-viewer {
+  --mk-line:#e5e5e6;
+  --mk-paper:#fff;
+  --mk-gray:#f7f7f8;
+  --mk-ink:#151516;
+  --mk-sub:#66666b;
+  --mk-speed:cubic-bezier(.2,.78,.21,1);
+  font:400 14px/1.5 var(--font-sans);
+  text-align:left;
+  color:var(--mk-ink);
+}
+.mk { width:100%; height:100%; padding:24px; display:grid; gap:20px 24px; }
+.mk [hidden],.mk-viewer[hidden] { display:none!important }
+.mk button,.mk-viewer button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  cursor:pointer; font:inherit; color:inherit;
+  transition:color .18s,background-color .18s,border-color .18s,box-shadow .2s,transform .2s;
+}
+.mk button:active,.mk-viewer button:active { transform:scale(.98) }
+.mk svg,.mk-viewer svg { flex:none }
+.mk :is(button,div),.mk-viewer :is(button,div) { min-width:0; min-height:0 }
+.mk small,.mk-foot { color:var(--mk-sub); font-size:12px }
+.mk-header { display:flex; align-items:center; justify-content:space-between; grid-area:head; gap:12px }
+.mk-header h3 { font-size:24px; font-weight:650; line-height:1.26; letter-spacing:-.045em; white-space:nowrap }
+.mk b,.mk strong,.mk-viewer b { font-weight:600 }
+.mk .mk-primary {
+  background:var(--mk-ink); color:white; border-radius:9px; white-space:nowrap;
+  font-weight:550; padding:0 14px; height:40px; font-size:13px;
+}
+.mk .mk-primary:hover,.mk-compose button:hover { background:#343436; box-shadow:0 3px 9px #18181b20 }
+.mk-expand,.mk-caption,.mk-stage-note {
+  position:absolute; z-index:1; display:inline-flex; align-items:center; gap:6px;
+  background:#151516ae; color:white; border-radius:8px; backdrop-filter:blur(10px);
+  padding:6px 10px; bottom:14px; left:14px; font-size:12px; pointer-events:none;
+}
+.mk-expand { inset:12px 12px auto auto; padding:8px; background:#fffffff2; color:var(--mk-ink); border-radius:50% }
+.mk :is(.mk-art,.mk-shot,.mk-product button):hover img { scale:1.035 }
+
+/* Quick creation */
+.mk-quick { grid-template-columns:minmax(330px,38%) minmax(0,1fr); grid-template-rows:36px minmax(0,1fr); grid-template-areas:"head head" "chat output" }
+.mk-seg,.mk-ratios { display:flex; gap:2px; background:var(--mk-gray); padding:3px; border:1px solid #eeeef0; border-radius:11px }
+.mk-seg button,.mk-ratios button { font-size:13px; color:var(--mk-sub); border-radius:8px; padding:5px 12px; height:28px }
+.mk-seg button[aria-pressed=true],.mk-ratios button[aria-pressed=true] { color:var(--mk-ink); font-weight:550; background:#fff; box-shadow:0 1px 4px #14141622,0 0 1px #0001 }
+.mk-chat { grid-area:chat; display:flex; flex-direction:column; gap:14px; justify-content:space-between }
+.mk-ref { display:flex; align-items:center; gap:8px }
+.mk-ref>span { margin-right:4px; color:var(--mk-sub); font-size:13px }
+.mk-ref button { font-size:13px; padding:4px 9px 4px 4px; gap:8px; border:1px solid var(--mk-line); border-radius:10px }
+.mk-ref img { width:36px; height:36px; object-fit:cover; border-radius:6px }
+.mk-ref button[aria-pressed=true],.mk-looks button[aria-pressed=true] { border-color:#29292b; box-shadow:inset 0 0 0 .3px #29292b }
+.mk-ref button[aria-pressed=false] svg,.mk-looks button[aria-pressed=false] svg { opacity:0 }
+.mk-ref button:hover,.mk-looks button:hover,.mk-locked button:hover { background:var(--mk-gray) }
+.mk-speech {
+  align-self:flex-end; max-width:90%; border-radius:16px 16px 4px 16px; color:#252525;
+  background:#f3f3f4; padding:12px 16px; line-height:1.75; overflow-wrap:anywhere;
+}
+.mk-speech>span { text-wrap:balance; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
+.mk-speech strong { white-space:nowrap; font-weight:600 }
+.mk-quick[data-phase="0"] .mk-request::after { content:""; display:inline-block; vertical-align:middle; width:1.5px; height:1em; margin-left:3px; background:currentColor }
+.mk-reply,.mk-params { transition:transform .45s var(--mk-speed),opacity .35s }
+.mk-reply>span { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13px }
+.mk-params { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.mk-ratios { border:none; gap:0 }
+.mk-ratios button { height:32px; padding:0 9px; font-size:12px; font-variant-numeric:tabular-nums }
+.mk-ratios i { display:block; width:10px; height:13px; border:1.25px solid currentColor; border-radius:2px }
+.mk-ratios button:nth-child(2) i { height:10px }
+.mk-ratios button:last-child i { width:8px }
+.mk-quick[data-phase="0"] :is(.mk-reply,.mk-params) { opacity:0; transform:translateY(9px); pointer-events:none }
+.mk-compose {
+  display:flex; align-items:center; gap:8px; padding:10px 10px 10px 15px;
+  background:white; box-shadow:0 2px 8px #00000008; border:1px solid #dfdfe1; border-radius:14px;
+}
+.mk-compose:focus-within { border-color:#333 }
+.mk-compose input { font:inherit; min-width:0; flex:1; background:none; color:inherit; border:0; outline:0; padding:2px 0 }
+.mk-compose input::placeholder { color:#77777b }
+.mk-compose button { flex:none; border-radius:9px; color:#fff; background:#171718; width:34px; height:34px }
+.mk-output { grid-area:output; display:grid; grid-template-rows:minmax(0,1fr) 24px; gap:10px }
+.mk-pair { position:relative; display:flex; gap:10px; align-items:center; justify-content:center; overflow:hidden; border-radius:14px }
+.mk-pair .mk-shot,.mk-original,.mk-frames .mk-art {
+  display:block; position:relative; height:100%; flex:1; overflow:hidden; border-radius:14px; background:var(--mk-gray);
+}
+.mk-pair img,.mk-frames img,.mk-product img { width:100%; height:100%; object-fit:cover; transition:scale .64s var(--mk-speed),filter 1s,transform 1.3s var(--mk-speed) }
+.mk-pair .mk-shot + .mk-shot img { transition-delay:0s,.16s,.16s }
+.mk-quick[data-ratio="1"] .mk-shot { height:auto; aspect-ratio:1 }
+.mk-quick[data-ratio="1"] .mk-single .mk-shot { max-width:none; height:100%; flex:none; width:auto }
+.mk-single .mk-shot img { position:absolute; inset:0 }
+.mk-quick[data-ratio="2"] .mk-shot { flex:none; width:auto; aspect-ratio:9/16; max-width:49% }
+.mk-quick[data-ratio="2"] .mk-shot img { position:absolute; inset:0 }
+.mk-original { position:absolute; z-index:3; inset:0; pointer-events:none; opacity:0; transition:opacity .52s }
+.mk-original img { object-position:center 65% }
+.mk-original.mk-base { border:1px solid var(--mk-line); background:white }
+.mk-base img { object-fit:contain; padding:10px }
+.mk-quick:not([data-phase="2"]) .mk-shot :is(.mk-caption,.mk-expand) { visibility:hidden }
+.mk-single .mk-shot img { object-position:50% 60% }
+.mk-quick:not([data-phase="2"]) .mk-original { opacity:1; pointer-events:auto }
+.mk-quick:not([data-phase="2"]) .mk-shot img { filter:blur(14px); transform:scale(1.12) }
+.mk-shot::after,.mk-art::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(109deg,transparent 38%,#fff3 48%,#fff0 59%); transform:translateX(-110%);
+}
+.mk-quick[data-phase="2"] .mk-shot::after,.mk-shop[data-phase="2"] .mk-art::after { animation:mk-glint 1.45s .25s var(--mk-speed) both }
+.mk-quick[data-phase="2"] .mk-shot + .mk-shot::after { animation-delay:.58s }
+@keyframes mk-glint { to { transform:translateX(110%) } }
+.mk-foot { display:flex; align-items:center; justify-content:space-between }
+.mk-foot button { color:var(--mk-ink); font-size:13px; min-height:30px }
+.mk-foot button:hover { text-decoration:underline }
+.mk-movie { border-radius:14px; background:#121212; overflow:hidden }
+.mk-movie video { display:block; width:100%; height:100%; object-fit:contain }
+.mk-is-video .mk-params { justify-content:flex-end }
+.mk-is-video .mk-params::before { content:"预制片段"; color:var(--mk-sub); margin-right:auto; font-size:13px }
+
+/* Commerce */
+.mk-shop {
+  grid-template-areas:"head head head" "config shot plan"; grid-template-columns:23% minmax(0,1fr) 24%;
+  grid-template-rows:36px minmax(0,1fr); position:relative;
+}
+.mk-modes { display:flex; gap:4px }
+.mk-modes button { border-radius:8px; height:34px; padding:0 13px; font-size:14px; color:var(--mk-sub); white-space:nowrap }
+.mk-modes button:hover { background:var(--mk-gray) }
+.mk-modes button[aria-pressed=true] { background:#171718; color:white; font-weight:550 }
+.mk-modes button span+span { display:none }
+.mk-config { grid-area:config; display:grid; grid-template-rows:104px minmax(0,1fr); gap:22px }
+.mk-product { display:flex; align-items:center; gap:14px }
+.mk-product button { height:100%; width:min(44%,104px); border:1px solid var(--mk-line); border-radius:12px; overflow:hidden }
+.mk-product img { object-fit:contain }
+.mk-product>div { display:flex; flex-direction:column; gap:6px }
+.mk-product b { white-space:nowrap }
+.mk-palette { display:flex; gap:6px; margin-top:4px }
+.mk-palette i { display:block; border-radius:50%; background:#f8f0e9; width:17px; height:17px; box-shadow:inset 0 0 0 1px #0001 }
+.mk-palette i+i { background:#c6a068 }
+.mk-palette i:last-child { background:#ad2425 }
+.mk-locked { display:grid; grid-template-rows:auto minmax(0,1fr); gap:6px; padding-top:18px; border-top:1px solid var(--mk-line) }
+.mk-locked>div:first-child,.mk-look-title,.mk-plan>div { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.mk-locks { display:grid; grid-template-rows:repeat(4,1fr) }
+.mk-locks button { gap:8px; font-size:13px; justify-content:flex-start; border-radius:6px; white-space:nowrap }
+.mk-locks button>span { display:grid; place-items:center; width:25px; height:25px; border-radius:7px; background:#f0f0f1; transition:background .22s,color .22s }
+.mk-locks button[aria-pressed=true]>span { background:#181819; color:white }
+.mk-locks button[aria-pressed=true] svg+svg,.mk-locks button[aria-pressed=false] svg:first-child { display:none }
+.mk-locks button[aria-pressed=false] { color:var(--mk-sub) }
+.mk-locks button[aria-pressed=false] small { text-decoration:line-through }
+.mk-locks small { margin-left:auto }
+.mk-suite { position:absolute; bottom:12px; right:12px; display:flex; gap:5px; padding:4px; border-radius:11px; background:#171719a8; backdrop-filter:blur(8px) }
+.mk-suite button { border-radius:8px; padding:2px; box-shadow:inset 0 0 0 1px transparent }
+.mk-suite button[aria-pressed=true] { box-shadow:inset 0 0 0 1.5px #fff }
+.mk-suite img { width:42px; height:42px; object-fit:cover; border-radius:6px }
+.mk-frames .mk-art.mk-fit img { object-fit:contain; background:white; padding:8px }
+.mk-stage { grid-area:shot; position:relative; overflow:hidden; border-radius:15px; background:#f4f3f1 }
+.mk-frames { height:100%; overflow:hidden }
+.mk-guide{position:absolute;top:12px;left:12px;pointer-events:none;font-size:12px;color:#19191b;background:#fff;border-radius:9px;padding:4px;box-shadow:0 2px 12px #0002;text-align:center}
+.mk-guide img{width:74px;height:62px;object-fit:cover;border-radius:6px}
+.mk-guide b{display:block;margin-top:4px;font-weight:500}
+.mk-shop[data-phase="2"] .mk-guide{display:none}
+@container demo (max-width: 859px){.mk-guide img{width:58px;height:44px}}
+.mk-frames .mk-art { width:100%; border-radius:0; cursor:zoom-in }
+.mk-frames .mk-art img { object-position:50% 55%; animation:mk-develop .56s var(--mk-speed) }
+@keyframes mk-develop { from { opacity:.88; transform:scale(1.028) } }
+.mk-frames.mk-vertical { overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scroll-snap-type:y proximity }
+.mk-vertical .mk-art { height:86%; scroll-snap-align:start }
+.mk-corners { position:absolute; inset:20% 25%; pointer-events:none; color:#fff; filter:drop-shadow(0 1px 2px #0003) }
+.mk-corners i { position:absolute; width:16px; height:16px; border:1.5px solid; border-width:1.5px 0 0 1.5px }
+.mk-corners i:nth-child(2) { right:0; transform:rotate(90deg) }
+.mk-corners i:nth-child(3) { bottom:0; right:0; transform:rotate(180deg) }
+.mk-corners i:nth-child(4) { bottom:0; transform:rotate(270deg) }
+.mk-shop:is([data-phase="1"],[data-phase="2"]) .mk-corners,.mk-vertical + .mk-corners { opacity:0 }
+.mk-planner { grid-area:plan; display:flex; flex-direction:column; gap:14px }
+.mk-look-title small { text-align:right }
+.mk-looks { flex:1; display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); gap:10px }
+.mk-looks button { padding:9px; gap:12px; justify-content:flex-start; text-align:left; border:1px solid var(--mk-line); border-radius:12px }
+.mk-looks img { flex:none; width:33%; max-height:100%; aspect-ratio:1; border-radius:7px; object-fit:cover }
+.mk-looks span { display:flex; flex-direction:column; gap:3px; font-weight:550; white-space:nowrap; font-size:14px }
+.mk-looks small { font-weight:400 }
+.mk-looks svg { margin-left:auto }
+.mk-planner .mk-preview { width:100%; min-height:42px; gap:8px; flex:none }
+.mk-plan { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:16px; background:var(--mk-gray); padding:16px; border-radius:12px }
+.mk-plan>div { width:100% }
+.mk-plan button { width:28px; height:28px; background:#fff; border-radius:50% }
+.mk-plan strong { border-top:1px solid var(--mk-line); padding-top:16px; width:100% }
+.mk-plan p { line-height:1.7 }
+.mk-plan small { line-height:1.7 }
+.mk-brief { line-height:1.55; background:var(--mk-gray); padding:10px 12px; border-radius:10px; font-size:13px; overflow-wrap:anywhere }
+.mk-brief::before { content:"已带入创作要求"; display:block; color:var(--mk-sub); font-size:12px; margin-bottom:2px }
+
+/* Zoom and comparison */
+.mk-viewer {
+  position:absolute; z-index:10; inset:0; background:#141415; color:white;
+  display:grid; grid-template-rows:42px minmax(0,1fr) 54px; padding:8px 16px; gap:8px;
+}
+.mk-view-bar,.mk-view-bar>span,.mk-thumbnails { display:flex; align-items:center; gap:8px }
+.mk-view-bar>span { margin-right:auto; font-size:14px }
+.mk-view-bar button { height:34px; padding:0 12px; font-size:13px; border-radius:20px; background:#ffffff1a }
+.mk-view-bar .mk-close { padding:0; width:34px }
+.mk-view-bar button:hover { background:#ffffff32 }
+.mk-full { display:flex; justify-content:center; align-items:center; overflow:hidden }
+.mk-full>img { width:100%; height:100%; object-fit:contain; cursor:zoom-in; transform-origin:var(--target-x,50%) var(--target-y,58%); transition:scale .28s var(--mk-speed) }
+.mk-full.mk-magnified>img { cursor:zoom-out; scale:1.9 }
+.mk-viewer .mk-view-bar .mk-zoom { width:34px; padding:0 }
+.mk-compose button:disabled { background:#ececef; color:#66666b; box-shadow:none }
+.mk-thumbnails { justify-content:center }
+.mk-strip{display:flex;align-items:center;justify-content:center;gap:12px}
+.mk-strip .mk-origin{color:white;font-size:13px;padding:6px 12px;border:1px solid #fff5;border-radius:18px}
+.mk-strip .mk-origin:hover{background:#ffffff1a}
+.mk-viewer .mk-split.mk-raw img+img{width:100%;height:100%;top:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.mk-viewer .mk-split.mk-white img+img{object-fit:contain;background:white}
+.mk-thumbnails button { padding:2px; border:1px solid transparent; border-radius:8px; opacity:.65 }
+.mk-thumbnails img { width:40px; height:40px; border-radius:5px; object-fit:cover }
+.mk-thumbnails button[aria-pressed=true] { border-color:#fff; opacity:1 }
+.mk-split { --split:50%; position:relative; height:100%; max-width:100%; aspect-ratio:1; isolation:isolate; overflow:hidden }
+.mk-split img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.mk-split img+img { width:110%; height:110%; max-width:none; top:-8%; object-position:50% 60%; clip-path:inset(0 calc(100% - var(--split) / 1.1) 0 0) }
+.mk-split::before { content:""; position:absolute; width:2px; height:100%; z-index:1; background:white; left:var(--split) }
+.mk-split span { display:grid; place-items:center; background:white; color:#141415; border-radius:50%; width:36px; height:36px; position:absolute; left:var(--split); top:50%; transform:translate(-50%,-50%); z-index:1 }
+.mk-split input { position:absolute; inset:0; width:100%; height:100%; margin:0; cursor:ew-resize; z-index:2; opacity:0; touch-action:none }
+.mk-split:has(input:focus-visible) { outline:2px solid white; outline-offset:-3px }
+
+@container demo (max-width:930px) {
+  .mk-looks button { gap:8px; padding:7px }
+  .mk-looks span { font-size:13px }
+  .mk-looks small { font-size:12px }
+  .mk-ratios button { padding:0 7px }
+  .mk-product { gap:9px }
+}
+@container demo (max-width:859px) {
+  .mk { padding:16px; gap:12px }
+  .mk-header h3 { font-size:21px }
+  .mk-quick { grid-template-areas:"head head" "chat output"; grid-template-columns:minmax(285px,41%) minmax(0,1fr); grid-template-rows:36px minmax(0,1fr); gap:16px }
+  .mk-ref button { gap:5px; padding-right:6px }
+  .mk-ref>span { margin-right:0 }
+  .mk-speech { max-width:95%; padding:10px 14px }
+  .mk-ratios button { padding:0 6px; gap:4px }
+  .mk .mk-primary { padding:0 10px }
+  .mk-shop { grid-template-columns:minmax(0,1fr) 210px; grid-template-rows:36px 94px minmax(0,1fr); grid-template-areas:"head head" "config config" "shot plan" }
+  .mk-modes button { font-size:13px; padding:0 8px }
+  .mk-config { grid-template-rows:1fr; grid-template-columns:30% minmax(0,1fr); gap:16px; align-items:center }
+  .mk-product { height:79px }
+  .mk-locked { padding:0; border:none; gap:8px }
+  .mk-locks { display:flex; align-items:center; justify-content:space-between; gap:6px }
+  .mk-locks button { gap:4px; flex-direction:column; font-size:12px; min-width:34px; padding:2px }
+  .mk-locks small { display:none }
+  .mk-looks button { padding:8px; gap:10px }
+  .mk-planner { gap:10px }
+  .mk-looks { gap:8px }
+  .mk-shot .mk-caption { left:8px; bottom:8px }
+  .mk-viewer { padding-inline:12px }
+}
+@container demo (max-width:679px) {
+  .mk { padding:14px; gap:10px }
+  .mk-header h3 { font-size:20px }
+  .mk-quick {
+    grid-template-areas:"head" "ref" "speech" "output" "params" "compose";
+    grid-template-columns:minmax(0,1fr); grid-template-rows:34px 44px auto minmax(0,1fr) 40px 44px;
+  }
+  .mk-chat { display:contents }
+  .mk-seg button { height:26px; padding:4px 9px; font-size:12px }
+  .mk-ref { grid-area:ref; gap:8px }
+  .mk-ref>span { margin-right:auto }
+  .mk-ref img { height:32px; width:32px }
+  .mk-ref button { padding-right:10px; gap:7px }
+  .mk-speech { grid-area:speech; justify-self:end; max-width:100%; padding:8px 12px; line-height:1.55 }
+  .mk-reply { display:none }
+  .mk-output { gap:6px; grid-template-rows:minmax(0,1fr) 20px }
+  .mk-params { grid-area:params; gap:6px }
+  .mk-compose { grid-area:compose; border-radius:11px; padding:5px 6px 5px 12px }
+  .mk-compose button { height:32px; width:32px }
+  .mk-pair { gap:6px }
+  .mk-pair .mk-shot { border-radius:10px }
+  .mk-pair .mk-shot .mk-caption { font-size:12px; padding:4px 7px }
+  .mk-pair .mk-expand { padding:6px; inset:8px 8px auto auto }
+  .mk-quick[data-ratio="1"] .mk-shot { max-height:100%; max-width:48% }
+  .mk-view-bar button { padding-inline:9px; font-size:12px }
+  .mk-view-bar { gap:6px }
+  .mk-view-bar>span svg { display:none }
+  .mk-view-bar>span { font-size:13px }
+  .mk-view-bar .mk-compare svg { display:none }
+  .mk-split { height:auto; width:100%; max-height:100% }
+  .mk-shop {
+    grid-template-areas:"head" "config" "shot" "plan"; grid-template-columns:minmax(0,1fr);
+    grid-template-rows:72px 76px minmax(0,1fr) 122px;
+  }
+  .mk-shop .mk-header { align-items:flex-start; flex-direction:column; gap:4px }
+  .mk-modes { align-self:stretch; justify-content:space-between; gap:2px }
+  .mk-modes button { padding:0 5px; flex:1 }
+  .mk-modes button span:first-child { display:none }
+  .mk-modes button span+span { display:inline }
+  .mk-product { gap:6px; height:auto }
+  .mk-product button { width:60px; height:60px }
+  .mk-product>div { gap:3px }
+  .mk-product b { font-size:12px }
+  .mk-palette { margin:0; gap:4px }
+  .mk-palette i { width:12px; height:12px }
+  .mk-locked { gap:5px }
+  .mk-locked b { font-size:13px }
+  .mk-locks { gap:1px }
+  .mk-locks button { gap:3px; padding:0; min-width:28px }
+  .mk-locks button>span { width:23px; height:23px; border-radius:6px }
+  .mk-config { grid-template-columns:35% minmax(0,1fr); gap:10px }
+  .mk-look-title { display:none!important }
+  .mk-looks { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:1fr; gap:7px }
+  .mk-looks button { padding:4px; gap:5px; flex-direction:column; justify-content:center; position:relative }
+  .mk-looks img { width:100%; height:38px; object-position:center 69% }
+  .mk-looks span { font-size:12px; line-height:1.25 }
+  .mk-looks small,.mk-looks svg { display:none }
+  .mk-planner { gap:8px }
+  .mk-planner .mk-preview { min-height:40px }
+  .mk-brief,.mk-plan { position:absolute; z-index:2; left:14px; right:14px; bottom:146px; padding:14px }
+  .mk-brief { top:182px; bottom:auto; background:#fff; right:50px; left:24px; padding:7px 10px; box-shadow:0 1px 6px #0001 }
+  .mk-brief::before { display:inline; margin-right:5px }
+  .mk-shop[data-phase="2"] .mk-brief { display:none }
+  .mk-plan { top:182px; gap:14px; border:1px solid var(--mk-line) }
+  .mk-shop[data-phase="1"] .mk-planner { justify-content:flex-end }
+  .mk-shop[data-phase="1"] .mk-brief { display:none }
+  .mk-stage .mk-art img { object-position:center 71% }
+  .mk-view-bar .mk-compare { gap:4px; padding:0 8px }
+  .mk-plan { bottom:70px; gap:18px }
+  .mk-plan p { font-size:14px }
+  .mk-plan strong::before { content:""; display:block; height:88px; background:var(--mk-style) 50% 70% / cover; border-radius:8px; margin-bottom:10px }
+  .mk-stage .mk-expand { top:8px; right:8px }
+  .mk-stage-note { left:10px; bottom:10px }
+  .mk-suite { right:9px; bottom:9px; gap:3px; padding:3px; border-radius:9px }
+  .mk-suite img { width:33px; height:33px }
+  .mk-quick[data-ratio="1"] .mk-single .mk-shot { max-width:none; height:100%; flex:none; width:auto }
+  .mk-single .mk-shot img { position:absolute; inset:0 }
+  .mk-quick[data-ratio="2"] .mk-single .mk-shot .mk-caption { left:4px; right:4px; padding:4px 6px; justify-content:center }
+}
+@container demo (max-width:420px) {
+  .mk-config { grid-template-columns:30% minmax(0,1fr); gap:12px }
+  .mk-product { flex-direction:column; gap:2px }
+  .mk-product button { height:54px; width:54px }
+  .mk-product>div { align-items:center }
+  .mk-product small,.mk-product .mk-palette { display:none }
+  .mk-ratios button { padding:0 5px; gap:4px }
+  .mk .mk-confirm { padding-inline:9px; font-size:12px; gap:4px }
+  .mk-looks button { gap:4px }
+}
+/* Three example references stay legible in the compact workbench. */
+.mk-quick .mk-ref { gap:6px }
+.mk-quick .mk-ref button { position:relative; flex:1; padding:4px 6px 4px 4px; gap:7px; justify-content:flex-start; white-space:nowrap }
+.mk-quick .mk-ref button svg { margin-left:auto; width:12px }
+.mk-quick .mk-ref img { width:31px; height:31px; object-position:50% 35% }
+.mk-quick .mk-shot .mk-caption small { color:#fffd; font:10px/1 var(--font-mono); padding-right:6px; border-right:1px solid #fff6 }
+.mk-quick .mk-seg button:disabled { opacity:.5; cursor:default }
+.mk-quick .mk-single .mk-shot img { object-fit:contain; object-position:center }
+.mk-quick .mk-original img { object-position:50% 43% }
+.mk-quick[data-example="wear"] .mk-original img { object-position:50% 65% }
+.mk-quick .mk-shot img[data-sample="beauty"] { object-position:35% 40% }
+.mk-quick .mk-shot img[data-sample="skin"] { object-position:50% 43% }
+.mk-quick .mk-shot img:is([data-sample="gown"],[data-sample="blackdress"]) { object-position:50% 27% }
+.mk-quick:is([data-example="coffee"],[data-example="outdoor"]) .mk-original img { object-fit:contain }
+.mk-quick .mk-movie { position:relative }
+.mk-quick .mk-movie video { position:absolute; inset:0 }
+@container demo (max-width:949px){
+  .mk-quick .mk-ref>span { display:none }
+  .mk-quick .mk-ref button { gap:5px }
+}
+@container demo (max-width:370px){
+  .mk-quick .mk-ref button { padding-right:4px; gap:4px; font-size:12px }
+  .mk-quick .mk-ref img { width:26px; height:29px }
+  .mk-quick .mk-ref button svg { width:11px }
+  .mk-quick .mk-shot .mk-caption small { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mk *,.mk *::after,.mk-viewer * { animation:none!important; transition:none!important }
+}
+
