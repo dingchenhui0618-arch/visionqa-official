@@ -6,7 +6,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-for (const file of ["index.html", "404.html", "og.html", "styles.css", "main.js", "og.png", "robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest"]) {
+for (const file of ["index.html", "404.html", "og.html", "styles.css", "main.js", "og.png", "robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", "44e921ef38ca13d5a3292f230bda8c67.txt", "google3a2a13981e4e8e40.html"]) {
   const src = path.join(root, file);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dist, file));
 }
