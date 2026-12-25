@@ -6,6 +6,8 @@
 
 [品牌标志上线验收 · 官网首页 · 2026-12-15](docs/visionqa-brand-20261215.png)
 
+[访问统计接入验收（2026-12-25）](docs/analytics.md) · [Umami 后台截图](docs/umami-visionqa-stats.png)
+
 面向短视频和电商内容团队的 VisionQA 官网。静态站点，无运行时框架依赖。
 
 - 线上：https://visionqa.cn/（官网根路径）
@@ -68,7 +70,7 @@ VisionQA 的七个核心模块覆盖找参考、智能体协作、快捷创作�
 - **窗口跟随指针轻微倾斜**，离开后归位。操作图片、按钮、视频和画布时关闭倾斜，放大窗口或开启减少动态效果时同样关闭。
 - **静态资源版本号**：nginx 给 `styles.css` / `main.js` / `contact-sheet.js` 发的是 30 天 `immutable` 缓存，`scripts/build.mjs` 会给它们的 URL 加 `?v=<sha256 前 10 位>`——改完样式或脚本，用户刷新一次就能拿到新版本，不会被旧 bundle 卡住。
 - **页尾**：没有传统 footer。整行「VisionQA」是**实心大字**（8.5% 白、**不带描边**），`filter: blur(5px)` + `mask-image` 让它从 26% 往下逐渐化开（虚化明显、底边是渐隐不是硬裁），背后再垫一层 `blur(64px)` 的极淡径向光（`.site-end__haze`）。版权与备案号是**同一行 8px 灰字**，绝对定位在页脚最底部居中、压在化开的大字上：`© 2026 VisionQA · 浙ICP备2026105233号-1`（备案号链到 `beian.miit.gov.cn`）。
-- **404**：纯静态，无脚本。
+- **404**：静态页，保留与其他页面相同的统计脚本。
 
 ## 设计系统
 
@@ -159,6 +161,12 @@ VisionQA 的七个核心模块覆盖找参考、智能体协作、快捷创作�
 `deploy.sh` 用 `rsync -a --delete --exclude 'workbench/'` 铺到 `/www/wwwroot/visionqa.cn/site`，**不会碰工作台目录**，也不需要重载 nginx（vhost 由产品仓库模板渲染）。
 
 回滚：把上一版 `site-$ts.tgz` 再跑一次 `deploy.sh` 即可（工作台目录不受影响）。
+
+### 访问统计
+
+官网和工作台入口接入自托管 Umami（`data.wavisionai.cn`）。页面在 `<head>` 内加载 `https://data.wavisionai.cn/script.js`，用 `data-website-id` 指向 `visionqa.cn` 站点，并用 `data-domains="visionqa.cn"` 限定只在正式域名上报。2026-12-25 的接入范围、线上最小注入、回滚与三方验收见[访问统计接入验收](docs/analytics.md)。
+
+![Umami 中 visionqa.cn 的真实统计](docs/umami-visionqa-stats.png)
 
 ## 线上核验
 

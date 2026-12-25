@@ -6,3 +6,7 @@ dist/
 *.tgz
 *.log
 .DS_Store
+
+# Credentials and local environment files (never commit)
+.env
+.env.*
